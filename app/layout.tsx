@@ -1,36 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import Menu from "./menu";
 import { PRODUTO } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: `${PRODUTO.nome} | Contratações públicas com IA`,
+  title: { default: `${PRODUTO.nome} | Contratações seguras com IA`, template: `%s | ${PRODUTO.nome}` },
   description: PRODUTO.slogan,
+  icons: { icon: "/logo-csis.jpg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen flex flex-col">
-        <header className="bg-marinho text-white">
-          <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-3">
-              <img src="/csis-mark.svg" alt="CSIS" className="h-9 w-9 rounded-md bg-white p-0.5" />
-              <span className="font-semibold tracking-tight">{PRODUTO.nome}</span>
-            </Link>
-            <nav className="ml-auto flex gap-5 text-sm text-slate-200">
-              <Link href="/gerar" className="hover:text-white">Gerar artefato</Link>
-              <Link href="/lei" className="hover:text-white">Base legal</Link>
-            </nav>
+      <body className="min-h-screen md:grid md:grid-cols-[232px_1fr]">
+        <aside className="flex flex-col gap-1 bg-marinho px-3 py-4 text-[#cfd8e6] md:sticky md:top-0 md:h-screen">
+          <Link href="/" className="flex items-center gap-2.5 px-2.5 pb-4 pt-1 text-[17px] font-bold text-white">
+            <img src="/logo-csis.jpg" alt="CSIS" className="h-10 w-10 rounded-lg object-cover" />
+            <span>
+              {PRODUTO.nome}
+              <small className="block text-[11px] font-normal text-[#8fa0b8]">Contratações seguras com IA</small>
+            </span>
+          </Link>
+          <Menu />
+          <div className="mt-auto border-t border-[#22324d] px-2.5 pt-3 text-xs">
+            <a href="/proposta" className="block text-[#cfd8e6] hover:text-white">Proposta comercial ↗</a>
+            <span className="mt-2 block text-[11px] text-[#6f819c]">{PRODUTO.empresa} · {PRODUTO.cidade}</span>
           </div>
-        </header>
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-slate-200 bg-white text-xs text-slate-500">
-          <div className="mx-auto max-w-6xl px-4 py-4 flex flex-wrap gap-2 justify-between">
-            <span>{PRODUTO.empresa} · {PRODUTO.cidade}</span>
-            <span>A IA auxilia; a responsabilidade pelo documento é do agente público que o revisa e assina.</span>
-          </div>
-        </footer>
+        </aside>
+        <div className="flex min-w-0 flex-col">
+          <main className="flex-1 px-4 py-5 md:px-7">{children}</main>
+          <footer className="px-4 pb-4 text-[11px] text-mudo md:px-7">
+            A IA auxilia; a responsabilidade pelo documento é do agente público que o revisa e assina.
+          </footer>
+        </div>
       </body>
     </html>
   );

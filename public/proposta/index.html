@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CSIS | Proposta: Plataforma Segura de Contratações Públicas com IA</title>
+<link rel="icon" href="/logo-csis.jpg">
+<style>
+  :root{--navy:#0d1b2a;--navy2:#13263a;--cyan:#3fb4dc;--cyan2:#1d8fb8;--ink:#0d1b2a;--ink2:#41536a;--mute:#7a8aa0;--line:#e2e8ef;--bg:#f6f8fb;--ok:#0f7a5c;--okBg:#e4f5ee}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--cyan2)}
+  .top{position:sticky;top:0;z-index:5;background:rgba(13,27,42,.96);backdrop-filter:blur(6px);border-bottom:1px solid #1d3349}
+  .top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 24px}
+  .top img{width:38px;height:38px;border-radius:6px}
+  .top b{color:#fff;letter-spacing:.08em}
+  .top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+  .top nav a{color:#b9c8d8;text-decoration:none;font-size:14px} .top nav a:hover{color:var(--cyan)}
+  .hero{background:radial-gradient(1200px 500px at 70% -10%,#1b3b57 0,transparent 60%),var(--navy);color:#e6eef6}
+  .hero .in{max-width:1120px;margin:0 auto;padding:64px 24px 72px;display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-size:40px;line-height:1.15;margin:12px 0 18px;color:#fff}
+  .hero h1 span{color:var(--cyan)}
+  .hero p{color:#b9c8d8;font-size:18px;margin:0 0 26px}
+  .hero img{width:100%;max-width:400px;border-radius:16px;justify-self:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .badge{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid #2a5878;padding:4px 10px;border-radius:99px}
+  .cta{display:inline-flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--cyan2);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
+  .btn.ghost{background:transparent;border:1px solid #2a5878;color:#d6e6f2}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1d3349;margin-top:40px;border-radius:12px;overflow:hidden}
+  .meta div{background:var(--navy2);padding:14px 16px;font-size:13px;color:#9fb3c8} .meta b{display:block;color:#fff;font-size:15px}
+  main{max-width:1120px;margin:0 auto;padding:24px}
+  section{padding:40px 0;border-bottom:1px solid var(--line)} section:last-child{border:none}
+  h2{font-size:28px;margin:0 0 6px} h2 small{display:block;font-size:13px;color:var(--cyan2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  h3{font-size:18px;margin:26px 0 8px}
+  .lead{color:var(--ink2);font-size:17px;max-width:820px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+  .cards.c3{grid-template-columns:repeat(3,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card h3{margin-top:0} .card ul{margin:0;padding-left:18px} .card li{margin:4px 0}
+  .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--cyan);font-weight:700;font-size:14px;margin-right:8px}
+  .sec{border-top:3px solid var(--cyan)}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;margin-top:16px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600}
+  td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+  tr.total td{background:#eef8fc;font-weight:700}
+  td.r{text-align:right;white-space:nowrap}
+  .yes{color:var(--ok);font-weight:600}
+  .frame{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(13,27,42,.08)}
+  .frame .bar{background:var(--navy);color:#9fb3c8;font-size:12px;padding:8px 14px;display:flex;justify-content:space-between}
+  .frame iframe{display:block;width:100%;height:720px;border:0}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .shots a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+  .shots a b{display:block} .shots a span{font-size:13px;color:var(--mute)}
+  .note{background:#fff8e8;border:1px solid #f3dca5;border-radius:10px;padding:12px 16px;font-size:14px;color:#7a5a12;margin-top:16px}
+  footer{background:var(--navy);color:#9fb3c8;font-size:14px}
+  footer .in{max-width:1120px;margin:0 auto;padding:32px 24px;display:flex;gap:18px;align-items:center}
+  footer img{width:56px;border-radius:8px}
+  @media (max-width:860px){.hero .in{grid-template-columns:1fr}.hero h1{font-size:30px}.meta,.cards,.cards.c3,.shots{grid-template-columns:1fr}.top nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="/logo-csis.jpg" alt="CSIS"><b>CSIS</b>
+  <nav><a href="#escopo">Escopo</a><a href="#seguranca">Segurança</a><a href="#comparativo">Comparativo</a><a href="#preco">Preço</a><a href="#sla">SLA</a><a href="#telas">Telas</a></nav>
+</div></header>
+
+<div class="hero"><div class="in">
+  <div>
+    <span class="badge">Proposta técnica e comercial · versão preliminar</span>
+    <h1>Plataforma segura de <span>contratações públicas</span> com inteligência artificial</h1>
+    <p>Do PCA ao encerramento do contrato: elaboração, gestão, versionamento, acompanhamento e auditoria dos artefatos da Lei nº 14.133/2021, com segurança verificável em cada etapa.</p>
+    <div class="cta"><a class="btn" href="#telas">Ver as telas</a><a class="btn ghost" href="/prototipo">Abrir protótipo em tela cheia</a></div>
+  </div>
+  <img src="/logo-csis.jpg" alt="CSIS: CyberNorte Secure Intelligence Services">
+</div>
+<div style="max-width:1120px;margin:0 auto;padding:0 24px 48px"><div class="meta">
+  <div>Órgão<b>IOEPA</b></div>
+  <div>Proponente<b>CSIS: CyberNorte Secure Intelligence Services</b></div>
+  <div>Implantação<b>até 10 dias úteis</b></div>
+  <div>Validade da proposta<b>90 dias</b></div>
+</div></div></div>
+
+<main>
+<section id="objeto">
+  <h2><small>Objeto</small>Contratação de solução SaaS com IA</h2>
+  <p class="lead">Contratação de solução de software como serviço (SaaS), com recursos de inteligência artificial, destinada ao apoio à elaboração, gestão, versionamento, acompanhamento e auditoria dos artefatos relacionados às fases de planejamento das contratações públicas e de execução contratual.</p>
+  <p class="lead">A CSIS é <b>desenvolvedora direta</b> da plataforma, sem intermediação de revenda. Isso garante interlocução técnica direta, evolução do produto conforme a realidade paraense e responsabilidade integral pelo código, pelos dados e pela segurança. A solução é construída com <b>segurança por padrão</b>: cada documento é versionado, assinado, carimbado no tempo e registrado em trilha de auditoria imutável.</p>
+</section>
+
+<section id="escopo">
+  <h2><small>Escopo funcional</small>Quatro módulos, um ciclo completo</h2>
+  <div class="cards">
+    <div class="card"><h3><span class="num">1</span>Planejamento Inteligente</h3><ul>
+      <li><b>PCA</b>: consolidação das demandas e alinhamento ao orçamento (art. 12, VII)</li>
+      <li>Geração assistida por IA de DFD, ETP, Mapa de Riscos, TR, Projeto Básico, Edital, minutas de Contrato e ARP, apoio ao Parecer Jurídico, respostas a impugnações, ofícios e justificativas</li>
+      <li>Modelos parametrizáveis com as minutas e padrões do órgão</li>
+      <li>Checklists automáticos de conformidade (ex.: art. 18, §1º)</li>
+      <li><b>IA com citação obrigatória</b>: toda afirmação normativa traz a fonte, e trecho sem fonte é sinalizado</li></ul></div>
+    <div class="card"><h3><span class="num">2</span>Pesquisa de Preços</h3><ul>
+      <li>Busca em fontes oficiais: PNCP, Painel de Preços e contratações similares (art. 23)</li>
+      <li>Saneamento estatístico: média, mediana, descarte de inexequíveis e excessivos</li>
+      <li>Memória de cálculo exportável e relatório pronto para o processo</li></ul></div>
+    <div class="card"><h3><span class="num">3</span>Gestão, Versionamento e Fluxo</h3><ul>
+      <li>Workflow configurável: etapas, responsáveis, prazos e alertas</li>
+      <li><b>Versionamento completo</b>: quem mudou, o quê, quando e por quê, com comparação e restauração</li>
+      <li>Aprovações com assinatura eletrônica avançada ou qualificada</li>
+      <li>Painéis gerenciais e segregação de funções por perfil</li></ul></div>
+    <div class="card"><h3><span class="num">4</span>Execução Contratual</h3><ul>
+      <li>Alertas de vigência, garantia, reajuste e repactuação</li>
+      <li>Diário do fiscal com evidências e Relatório de Fiscalização gerado por IA</li>
+      <li>Medições, atestes e controle de saldo</li>
+      <li>Termos aditivos e apostilamentos (arts. 124 a 136) e rito de penalidades (art. 158)</li></ul></div>
+  </div>
+  <h3>Integrações</h3>
+  <p class="lead">PNCP nativo (art. 174) · API REST documentada (OpenAPI) · login gov.br e AD/LDAP · exportação do processo completo em PDF/A.</p>
+</section>
+
+<section id="seguranca">
+  <h2><small>O diferencial</small>Segurança da informação verificável</h2>
+  <p class="lead">A plataforma garante a tríade <b>CID (Confidencialidade, Integridade e Disponibilidade)</b> e acrescenta <b>Autenticidade, Não Repúdio e Rastreabilidade</b>, com controles concretos e auditáveis.</p>
+  <div class="cards c3">
+    <div class="card sec"><h3>Confidencialidade</h3><ul><li>TLS 1.3 em trânsito e AES-256 em repouso, com chaves em KMS</li><li>MFA obrigatório para quem aprova</li><li>RBAC e menor privilégio, com acesso por processo</li><li>Dados hospedados no Brasil e <b>não usados para treinar IA</b></li><li>LGPD: DPO, RIPD, mascaramento de dados pessoais</li></ul></div>
+    <div class="card sec"><h3>Integridade</h3><ul><li>Hash SHA-256 por versão, sem sobrescrita</li><li>Trilha <i>append-only</i> encadeada por hashes</li><li>Raiz ancorada diariamente com carimbo do tempo ICP-Brasil</li><li>Verificador de hash para auditores</li></ul></div>
+    <div class="card sec"><h3>Disponibilidade</h3><ul><li>SLA de 99,5% com glosa</li><li>Infraestrutura redundante, WAF e anti-DDoS</li><li>Backups diários criptografados</li><li>RPO ≤ 24 h · RTO ≤ 4 h · teste de restauração semestral</li></ul></div>
+    <div class="card sec"><h3>Autenticidade e Não Repúdio</h3><ul><li>Atos decisórios com assinatura ICP-Brasil ou gov.br (Lei 14.063/2020; MP 2.200-2/2001)</li><li>A assinatura fica vinculada ao <b>hash exato</b> da versão, com carimbo do tempo</li><li>Ninguém pode negar que aprovou, nem alegar que aprovou outro texto</li></ul></div>
+    <div class="card sec"><h3>Rastreabilidade</h3><ul><li>Registro de criação, edição, acesso, download, assinatura e permissões</li><li><b>Rastreabilidade da IA</b>: prompt, modelo, fontes e decisão humana</li><li>Exportação para controle interno, CGE, TCE-PA e MP</li></ul></div>
+    <div class="card sec"><h3>Governança e Saída</h3><ul><li>Política alinhada às normas ISO/IEC 27001 e 27701</li><li>Pentest anual independente</li><li>Incidentes comunicados ao órgão em até 24 h</li><li><b>Plano de saída</b>: devolução de todos os dados em formato aberto</li></ul></div>
+  </div>
+</section>
+
+<section id="comparativo">
+  <h2><small>Comparativo</small>O que o objeto pede e o que a CSIS entrega</h2>
+  <table>
+    <tr><th>Requisito</th><th>Oferta típica de mercado</th><th>CSIS</th></tr>
+    <tr><td>Artefatos com IA</td><td>Sim</td><td class="yes">Sim, com citação obrigatória de fontes</td></tr>
+    <tr><td>PCA</td><td>Nem sempre</td><td class="yes">Sim</td></tr>
+    <tr><td>Pesquisa de preços</td><td>Sim</td><td class="yes">Sim, com memória de cálculo e saneamento estatístico</td></tr>
+    <tr><td>Versionamento</td><td>Pouco detalhado</td><td class="yes">Hash, comparação e restauração</td></tr>
+    <tr><td>Auditoria</td><td>"Trilhas de auditoria"</td><td class="yes">Cadeia de hashes, carimbo do tempo e exportação ao TCE</td></tr>
+    <tr><td>Execução contratual</td><td>Relatórios e aditivos</td><td class="yes">Módulo completo: vigência, garantias, medições, penalidades</td></tr>
+    <tr><td>Não repúdio</td><td>Não</td><td class="yes">Assinatura ICP-Brasil vinculada ao hash</td></tr>
+    <tr><td>SLA de disponibilidade</td><td>Não</td><td class="yes">99,5% com glosa</td></tr>
+    <tr><td>Integração PNCP</td><td>"Quando disponível"</td><td class="yes">Nativa</td></tr>
+    <tr><td>Uso de dados para treinar IA</td><td>Não informado</td><td class="yes">Proibido em contrato</td></tr>
+    <tr><td>Portabilidade dos dados</td><td>Não</td><td class="yes">Sim, em formato aberto</td></tr>
+  </table>
+</section>
+
+<section id="preco">
+  <h2><small>Preço</small>Licenciamento por perfil, sem limite de documentos</h2>
+  <table>
+    <tr><th>Item</th><th>Descrição</th><th>Qtd.</th><th class="r">Valor mensal</th></tr>
+    <tr><td>01</td><td>Módulo 1: Planejamento Inteligente</td><td>1</td><td class="r">R$ 4.900,00</td></tr>
+    <tr><td>02</td><td>Módulo 2: Pesquisa de Preços</td><td>1</td><td class="r">R$ 2.400,00</td></tr>
+    <tr><td>03</td><td>Módulo 3: Gestão, Versionamento, Fluxo e Painéis</td><td>1</td><td class="r">R$ 3.300,00</td></tr>
+    <tr><td>04</td><td>Módulo 4: Execução Contratual</td><td>1</td><td class="r">R$ 2.300,00</td></tr>
+    <tr><td>05</td><td>Camada de Segurança, Auditoria e Não Repúdio</td><td>–</td><td class="r">Incluso</td></tr>
+    <tr><td>06</td><td>Implantação, migração de modelos e treinamento (presencial em Belém + EAD)</td><td>1</td><td class="r">Incluso</td></tr>
+    <tr><td>07</td><td>Suporte técnico N1/N2 e atualização normativa</td><td>Contínuo</td><td class="r">Incluso</td></tr>
+    <tr class="total"><td colspan="3">Total mensal</td><td class="r">R$ 12.900,00</td></tr>
+    <tr class="total"><td colspan="3">Total em 12 meses</td><td class="r">R$ 154.800,00</td></tr>
+  </table>
+  <p class="lead" style="margin-top:14px">Modelo modular fundamentado no art. 40, V, "b" (parcelamento), no art. 18, §1º, VIII (motivação no ETP), na Súmula 247/TCU e nos princípios do art. 5º. A camada de segurança acompanha todos os módulos.</p>
+</section>
+
+<section id="sla">
+  <h2><small>Níveis de serviço</small>SLA com glosa</h2>
+  <table>
+    <tr><th>Indicador</th><th>Meta</th><th>Glosa por descumprimento</th></tr>
+    <tr><td>Disponibilidade mensal</td><td>≥ 99,5%</td><td>2% da mensalidade a cada 0,5 p.p. abaixo</td></tr>
+    <tr><td>Incidente crítico</td><td>Início do atendimento em até 1 h e solução em até 4 h</td><td>1% por hora excedente</td></tr>
+    <tr><td>Incidente de segurança</td><td>Comunicação em até 24 h</td><td>5%</td></tr>
+    <tr><td>Chamado comum</td><td>Resposta em até 8 h úteis</td><td>0,5% por dia</td></tr>
+    <tr><td>Atualização normativa relevante</td><td>Até 15 dias após a publicação</td><td>1%</td></tr>
+  </table>
+  <p class="lead" style="margin-top:14px"><b>Prazos:</b> implantação em até 10 dias úteis · treinamento por perfil · vigência de 12 meses, prorrogável (arts. 106 e 107).</p>
+</section>
+
+<section id="telas">
+  <h2><small>Protótipo</small>Telas da plataforma</h2>
+  <p class="lead">Protótipo navegável com dados fictícios. Use o menu lateral para navegar.</p>
+  <div class="shots">
+    <a href="/prototipo#painel"><b>Painel</b><span>KPIs, fases, alertas e integridade da trilha</span></a>
+    <a href="/prototipo#editor"><b>Artefatos com IA</b><span>ETP com citações e checklist do art. 18</span></a>
+    <a href="/prototipo#auditoria"><b>Auditoria e versões</b><span>Cadeia de hashes, carimbo do tempo e comparação</span></a>
+  </div>
+  <div class="frame"><div class="bar"><span>CSIS Contrata+ · protótipo</span><a href="/prototipo" style="color:var(--cyan)">tela cheia ↗</a></div>
+    <iframe src="/prototipo" title="Protótipo CSIS Contrata+" loading="lazy"></iframe></div>
+</section>
+</main>
+
+<footer><div class="in">
+  <img src="/logo-csis.jpg" alt="CSIS">
+  <div><b style="color:#fff">CSIS: CyberNorte Secure Intelligence Services</b><br>Belém/PA · Documento preliminar para apresentação; não substitui a proposta formal assinada digitalmente.</div>
+</div></footer>
+</body>
+</html>

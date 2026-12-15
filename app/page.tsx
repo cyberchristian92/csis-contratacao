@@ -1,57 +1,70 @@
 import Link from "next/link";
 import { LISTA_ARTEFATOS } from "@/lib/artefatos";
-import { PRODUTO } from "@/lib/config";
+import { DISPOSITIVOS } from "@/lib/corpus";
 
-export default function Inicio() {
+const FLUXO: [string, "real" | "demo" | "breve"][] = [
+  ["DFD", "real"],
+  ["Pesquisa de preços", "demo"],
+  ["ETP", "real"],
+  ["Mapa de riscos", "real"],
+  ["TR", "real"],
+  ["Parecer jurídico", "breve"],
+  ["Edital", "breve"],
+  ["PNCP", "breve"],
+  ["Contrato", "demo"],
+];
+
+export default function Painel() {
   return (
     <div>
-      <section className="bg-marinho text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 grid gap-8 md:grid-cols-[1.4fr_1fr] items-center">
-          <div>
-            <p className="text-sm uppercase tracking-widest text-teal-300">Lei nº 14.133/2021</p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight">{PRODUTO.slogan}</h1>
-            <p className="mt-4 text-slate-300 max-w-xl">
-              DFD, ETP, Termo de Referência e Mapa de Riscos redigidos com IA. Cada parágrafo mostra o dispositivo da lei
-              ou o dado do processo que o sustenta. O que não tem fonte fica destacado para revisão.
-            </p>
-            <div className="mt-8 flex gap-3">
-              <Link href="/gerar" className="rounded-md bg-teal-500 px-5 py-2.5 font-medium text-marinho hover:bg-teal-400">
-                Gerar um artefato
-              </Link>
-              <Link href="/lei" className="rounded-md border border-slate-500 px-5 py-2.5 hover:bg-marinho-2">
-                Ver a base legal
-              </Link>
-            </div>
-          </div>
-          <img src="/csis-mark.svg" alt="" className="hidden md:block w-56 justify-self-center rounded-2xl bg-white p-4" />
+      <header className="mb-4.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-[21px] font-bold">Painel de contratações</h1>
+          <div className="text-[13px] text-mudo">Planejamento da Lei 14.133/2021 com IA que cita a fonte de cada trecho</div>
         </div>
-      </section>
+        <Link href="/gerar" className="rounded-lg bg-rio px-3.5 py-2 font-semibold text-white hover:bg-rio-escuro">+ Nova contratação</Link>
+      </header>
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="text-xl font-semibold">Artefatos disponíveis</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {LISTA_ARTEFATOS.map((a) => (
-            <Link key={a.tipo} href={`/gerar?tipo=${a.tipo}`} className="rounded-lg border border-slate-200 bg-white p-5 hover:border-rio hover:shadow-sm">
-              <div className="text-xs font-semibold text-rio">{a.sigla}</div>
-              <div className="mt-1 font-medium">{a.nome}</div>
-              <p className="mt-2 text-sm text-slate-600">{a.descricao}</p>
-            </Link>
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {LISTA_ARTEFATOS.map((a) => (
+          <Link key={a.tipo} href={`/gerar?tipo=${a.tipo}`} className="rounded-xl border border-linha bg-white p-4 hover:border-rio">
+            <div className="text-xs text-mudo">{a.sigla}</div>
+            <div className="mt-0.5 text-[17px] font-bold">{a.nome}</div>
+            <p className="mt-1.5 text-[13px] text-tinta-2">{a.descricao}</p>
+            <span className="mt-2 inline-flex rounded-full bg-rio-claro px-2 py-0.5 text-[11px] font-semibold text-rio-escuro">Gerar com IA →</span>
+          </Link>
+        ))}
+      </div>
+
+      <div className="mt-3.5 rounded-xl border border-linha bg-white p-4">
+        <h3 className="mb-2.5 text-sm font-semibold">Fluxo da contratação</h3>
+        <div className="flex flex-wrap gap-1.5">
+          {FLUXO.map(([etapa, estado]) => (
+            <span
+              key={etapa}
+              className={`rounded-md px-2.5 py-1 text-xs ${estado === "real" ? "bg-rio text-white" : estado === "demo" ? "bg-rio-claro text-rio-escuro" : "bg-linha text-tinta-2"}`}
+            >
+              {estado === "real" ? "✓ " : ""}{etapa}{estado === "demo" ? " (demo)" : estado === "breve" ? " (em breve)" : ""}
+            </span>
           ))}
         </div>
-      </section>
+        <p className="mt-2.5 text-xs text-mudo">
+          Em azul, o que já funciona com IA. "Demo" abre o <a href="/prototipo" className="text-rio underline">protótipo navegável</a>, com dados fictícios.
+        </p>
+      </div>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 grid gap-6 md:grid-cols-3">
+      <div className="mt-3.5 grid gap-3.5 md:grid-cols-3">
         {[
-          ["Citação obrigatória", "O modelo só pode citar dispositivos que estão na base, com o texto literal do Planalto. Citações inventadas são descartadas automaticamente."],
-          ["Revisão humana registrada", "Cada seção precisa ser marcada como revisada antes da exportação. O documento sai com o hash SHA-256 e o modelo usado."],
-          ["Feito para o Norte", "Considera logística fluvial, sazonalidade e as peculiaridades do local de execução que o art. 23 manda observar."],
+          ["Citação verificável", `A IA só pode citar os ${DISPOSITIVOS.length.toLocaleString("pt-BR")} dispositivos da Lei 14.133 que estão na base, com o texto literal do Planalto. Citação inventada é descartada.`],
+          ["Revisão humana registrada", "Cada seção precisa ser marcada como revisada antes de exportar. O documento sai com hash SHA-256, modelo e horário."],
+          ["Feito para o Norte", "Considera logística fluvial, sazonalidade e as peculiaridades do local de execução, quando os dados do processo indicam."],
         ].map(([t, d]) => (
-          <div key={t} className="rounded-lg bg-white border border-slate-200 p-5">
-            <div className="font-medium">{t}</div>
-            <p className="mt-2 text-sm text-slate-600">{d}</p>
+          <div key={t} className="rounded-xl border border-[#c3e6f3] bg-gradient-to-b from-[#eef9fd] to-white p-4">
+            <h3 className="text-sm font-semibold">{t}</h3>
+            <p className="mt-1.5 text-[13px] text-tinta-2">{d}</p>
           </div>
         ))}
-      </section>
+      </div>
     </div>
   );
 }
