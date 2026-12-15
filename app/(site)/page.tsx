@@ -4,156 +4,149 @@ import { LISTA_ARTEFATOS } from "@/lib/artefatos";
 import { PRODUTO } from "@/lib/config";
 import VitrineModulos from "./vitrine-modulos";
 
-// Página inicial institucional da CSIS Contrata+.
-// Todos os números e recursos listados refletem exatamente o que existe na plataforma.
+// Página inicial estruturada em funil progressivo:
+// 1. Topo do funil: ganho de tempo, redução de retrabalho e tranquilidade ao assinar (linguagem de gestor/pregoeiro).
+// 2. Meio do funil: como o fluxo funciona na rotina e vitrine prática das 4 frentes do produto.
+// 3. Fundo do funil: engenharia jurídica, estatística (art. 23) e cibersegurança verificável (SHA-256, LGPD, ICP-Brasil).
 
-const PILARES = [
+const VALORES = [
   {
-    titulo: "Conformidade verificável",
-    texto: "A IA consulta dispositivos reais da Lei nº 14.133/2021. Qualquer citação fora da base oficial é descartada antes da exibição.",
+    titulo: "Agilidade sem improviso",
+    texto: "Saia da página em branco em minutos com minutas completas de DFD, ETP, Riscos, TR e Edital.",
   },
   {
-    titulo: "Segurança por desenho",
-    texto: "Versões imutáveis com SHA-256, trilha encadeada (hash chain), segregação de funções por perfil e zero sobrescrita.",
+    titulo: "Tranquilidade jurídica",
+    texto: "Chega de medo de a IA inventar artigos: cada trecho cita apenas a base oficial ou dados do próprio processo.",
   },
   {
-    titulo: "Transparência da IA",
-    texto: "Cada parágrafo exibe a norma ou dado informado que o sustenta. Trechos sem fonte ficam destacados para revisão humana.",
+    titulo: "Menos processos devolvidos",
+    texto: "Checklists conferem os itens obrigatórios antes de enviar para o jurídico, evitando idas e vindas que travam a compra.",
   },
   {
-    titulo: "Realidade amazônica",
-    texto: "Projetada em Belém/PA para considerar logística fluvial, sazonalidade de cheias e condições locais de entrega e mercado.",
+    titulo: "Parceria próxima no Norte",
+    texto: "Desenvolvida em Belém/PA considerando entregas fluviais, cheia/vazante e a realidade de órgãos e prefeituras da Amazônia.",
   },
 ];
 
-const FLUXO: { n: number; titulo: string; texto: string; href: string; badge: string; pronto: boolean }[] = [
+const FLUXO: { n: number; titulo: string; texto: string; href: string; acao: string }[] = [
   {
     n: 1,
-    titulo: "Formalize a demanda (DFD e PCA)",
-    texto: "Registre a necessidade, quantidades e alinhamento ao Plano de Contratações Anual (arts. 12, VII e 18).",
+    titulo: "Inicie a demanda",
+    texto: "Formalize o DFD e alinhe ao PCA em minutos, registrando justificativa, prioridade e quantidade.",
     href: "/gerar?tipo=dfd",
-    badge: "IA + Base legal",
-    pronto: true,
+    acao: "Criar DFD →",
   },
   {
     n: 2,
-    titulo: "Pesquise preços oficiais",
-    texto: "Consulte o Compras.gov.br (CATMAT), detecte itens divergentes e gere memória de cálculo saneada (art. 23).",
+    titulo: "Apure os preços oficiais",
+    texto: "Consulte compras públicas reais, limpe preços distorcidos e gere a memória de cálculo pronta para o processo.",
     href: "/precos",
-    badge: "API + Saneamento",
-    pronto: true,
+    acao: "Pesquisar preços →",
   },
   {
     n: 3,
-    titulo: "Elabore o ETP completo",
-    texto: "Estruture os 13 elementos do art. 18, § 1º, com destaque automático aos 5 obrigatórios do § 2º.",
+    titulo: "Comprove a viabilidade (ETP)",
+    texto: "Gere os 13 elementos do Estudo Técnico Preliminar com destaque automático para os pontos obrigatórios.",
     href: "/gerar?tipo=etp",
-    badge: "13 seções",
-    pronto: true,
+    acao: "Gerar ETP →",
   },
   {
     n: 4,
-    titulo: "Mapeie e aloque os riscos",
-    texto: "Identifique riscos do planejamento e da execução (incluindo logística regional) nos termos dos arts. 18, X e 22.",
+    titulo: "Antecipe os riscos",
+    texto: "Monte o Mapa de Riscos da licitação e da execução — incluindo prazos e logística regional quando aplicável.",
     href: "/gerar?tipo=riscos",
-    badge: "Matriz de riscos",
-    pronto: true,
+    acao: "Mapear riscos →",
   },
   {
     n: 5,
-    titulo: "Redija o Termo de Referência",
-    texto: "Gere as 10 seções do art. 6º, XXIII e art. 40, § 1º integradas à estimativa de valor da pesquisa de preços.",
+    titulo: "Defina o Termo de Referência",
+    texto: "Estruture especificações, critérios de medição e valor estimado conectado à pesquisa de preços.",
     href: "/gerar?tipo=tr",
-    badge: "IA + Exportação",
-    pronto: true,
+    acao: "Gerar TR →",
   },
   {
     n: 6,
-    titulo: "Prepare Edital e apoio Jurídico",
-    texto: "Estruture a minuta de edital (art. 25) e gere nota de conferência prévia para a assessoria jurídica (art. 53).",
+    titulo: "Prepare Edital e Parecer",
+    texto: "Gere a minuta de edital e uma nota de conferência prévia para acelerar a análise da assessoria jurídica.",
     href: "/gerar?tipo=parecer",
-    badge: "Checklist art. 53",
-    pronto: true,
+    acao: "Apoio jurídico →",
   },
   {
     n: 7,
-    titulo: "Controle versões e aprovações",
-    texto: "Compare minutas linha a linha (diff), aplique segregação de funções e registre aprovações vinculadas ao SHA-256.",
+    titulo: "Revise e aprove com histórico",
+    texto: "Compare versões lado a lado, garanta revisão humana obrigatória e registre quem aprovou cada etapa.",
     href: "/auditoria",
-    badge: "Hash chain",
-    pronto: true,
+    acao: "Ver versões →",
   },
   {
     n: 8,
-    titulo: "Gerencie a execução contratual",
-    texto: "Controle vigências, garantias, saldo e diário do fiscal com hash de evidências, aditivos (art. 124) e rito do art. 158.",
+    titulo: "Acompanhe o contrato",
+    texto: "Controle prazos de vigência, garantias, saldo e ocorrências no diário do fiscal sem planilhas soltas.",
     href: "/contratos",
-    badge: "Diário do fiscal",
-    pronto: true,
+    acao: "Abrir contratos →",
   },
   {
     n: 9,
-    titulo: "Preste contas e integre ao órgão",
-    texto: "Exporte trilhas completas para controle interno/TCE em JSON/PDF e conecte ICP-Brasil, gov.br e PNCP na implantação dedicada.",
+    titulo: "Preste contas sem sustos",
+    texto: "Exporte documentos revisados, memória de cálculo e trilha completa pronta para controle interno e TCE.",
     href: "/auditoria",
-    badge: "Integração institucional",
-    pronto: false,
+    acao: "Exportar trilha →",
   },
 ];
 
-const SEGURANCA = [
+const CAMADA_TECNICA = [
   {
-    titulo: "Citação conferida em base oficial",
-    texto: "O servidor valida cada dispositivo retornado pela IA contra o JSON literal do Planalto e descarta citações inexistentes.",
+    titulo: "Conferência determinística de citações",
+    texto: "O servidor valida cada ID retornado pela IA (L14133.* e INFO.*) contra o texto literal do Planalto e os fatos informados. Citações inexistentes são descartadas antes da renderização.",
     estado: "ativo",
   },
   {
-    titulo: "Trilha append-only (hash chain)",
-    texto: "Cada evento referencia o SHA-256 do anterior; o verificador integrado detecta imediatamente qualquer alteração retroativa.",
+    titulo: "Saneamento estatístico (Compras.gov.br)",
+    texto: "Consumo da API de Dados Abertos por CATMAT e UF, isolamento automático de itens divergentes no PDM, filtro Tukey IQR para outliers e escolha orientada por CV (IN SEGES 65/2021).",
     estado: "ativo",
   },
   {
-    titulo: "Versionamento sem sobrescrita",
-    texto: "Edições manuais ou por IA criam novas versões (v1, v2...) com diff linha a linha e impressão digital individual.",
+    titulo: "Trilha append-only em Hash Chain (SHA-256)",
+    texto: "Todo evento referencia criptograficamente o hash do evento anterior. O verificador integrado recalcula a cadeia de ponta a ponta e detecta qualquer adulteração retroativa.",
     estado: "ativo",
   },
   {
-    titulo: "Segregação de funções (RBAC)",
-    texto: "Perfis distintos para requisitante, planejamento, pesquisa de preços, jurídico, fiscal e auditor somente leitura.",
+    titulo: "Versionamento imutável com diff",
+    texto: "Edições manuais ou por IA geram novas versões (v1, v2...) sem sobrescrever as anteriores, com comparação linha a linha e hash próprio do documento.",
     estado: "ativo",
   },
   {
-    titulo: "LGPD e processamento no Brasil",
-    texto: "Aplicação configurada na região gru1 (São Paulo), orientação de não envio de dados pessoais e sem treino de modelos com dados do órgão.",
+    titulo: "Segregação de funções (RBAC) e LGPD",
+    texto: "Perfis separados por papel no processo (inclusive Auditor somente leitura), hospedagem configurada em São Paulo (gru1) e política de não retenção/treino na versão contratada.",
     estado: "ativo",
   },
   {
-    titulo: "ICP-Brasil, gov.br e banco dedicado",
-    texto: "Em implantação contratada: autenticação gov.br/AD com MFA, carimbo do tempo ICP-Brasil, PostgreSQL e assinatura A3 em nuvem.",
+    titulo: "Implantação dedicada no órgão",
+    texto: "Integração com banco PostgreSQL dedicado, login gov.br / Active Directory com MFA, assinatura ICP-Brasil A3 com carimbo do tempo e envio ao PNCP (art. 174).",
     estado: "implantacao",
   },
 ];
 
 const FAQ: [string, string][] = [
   [
+    "Quanto tempo a equipe realmente economiza no dia a dia?",
+    "Em vez de passar dias ou semanas pesquisando artigos da Lei 14.133, juntando cotações em planilhas e montando DFD, ETP, Riscos e TR do zero, o servidor gera uma primeira minuta fundamentada e a memória de cálculo em poucos minutos — concentrando o esforço humano na conferência estratégica e na decisão.",
+  ],
+  [
     "A IA substitui o servidor ou a assessoria jurídica?",
-    "Não. A plataforma acelera a pesquisa normativa, a apuração de preços e a redação inicial, mas exige marcação de revisão humana seção por seção antes de exportar. A responsabilidade decisória permanece integralmente com o agente público.",
+    "Não. A plataforma prepara o rascunho técnico e aponta exatamente de onde veio cada afirmação, mas exige confirmação de revisão humana seção por seção antes de exportar. A responsabilidade final continua sendo do agente público.",
   ],
   [
-    "Como a plataforma evita alucinação jurídica?",
-    "Todo parágrafo gerado precisa informar os IDs das fontes (dispositivos L14133.* da base oficial ou dados INFO.* do processo). Citações inventadas são descartadas automaticamente pelo backend, e parágrafos sem fonte ficam destacados em amarelo.",
+    "E se a IA tentar inventar um artigo de lei ou um dado?",
+    "Nosso backend confere automaticamente todas as citações contra a base oficial indexada e os dados que você informou. Se o modelo inventar um artigo, a citação é descartada e o trecho fica destacado em amarelo para você revisar ou remover.",
   ],
   [
-    "De onde vêm os preços na Pesquisa de Preços?",
-    "O módulo consulta a API oficial de Dados Abertos do Compras.gov.br por código CATMAT e UF, detecta itens divergentes no PDM, aplica saneamento estatístico (média, mediana, CV e outliers) e gera memória de cálculo pronta para o ETP e o TR.",
+    "Os dados do órgão são usados para treinar inteligência artificial?",
+    "Na implantação contratada, a operação utiliza provedores com cláusula contratual de zero retenção e não treinamento com os dados do órgão. Na demonstração pública aberta, recomendamos testar com dados públicos ou fictícios.",
   ],
   [
-    "Os dados do órgão treinam modelos de inteligência artificial?",
-    "Na versão dedicada ao órgão, os provedores operam com política contratual de não retenção e não treinamento sobre os dados enviados. Na demonstração pública, recomendamos usar apenas dados fictícios ou públicos.",
-  ],
-  [
-    "Como o órgão público pode contratar a solução?",
-    "A CSIS é desenvolvedora direta (sem intermediários de revenda). A contratação pode ocorrer por pregão eletrônico, adesão a ata de registro de preços, dispensa dentro do limite legal ou Contrato Público para Solução Inovadora (LC 182/2021), conforme parecer do órgão.",
+    "Como o órgão pode contratar a CSIS Contrata+?",
+    "A CSIS é desenvolvedora direta, sem intermediários de revenda. O órgão pode contratar por pregão eletrônico, adesão a ata, dispensa dentro do limite legal ou Contrato Público para Solução Inovadora (LC 182/2021), conforme parecer jurídico local.",
   ],
 ];
 
@@ -163,22 +156,22 @@ export default function Inicio() {
 
   return (
     <div className="bg-white text-marinho">
-      {/* Navbar institucional */}
+      {/* Navbar simples e direta */}
       <header className="sticky top-0 z-30 border-b border-[#1d3349] bg-marinho/95 text-white backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
             <img src="/logo-csis.jpg" alt="CSIS" className="h-9 w-9 rounded-lg object-cover" />
             <span>
               {PRODUTO.nome}
-              <span className="hidden text-[11px] font-normal text-[#8fa0b8] sm:block">CyberNorte Secure Intelligence Services</span>
+              <span className="hidden text-[11px] font-normal text-[#8fa0b8] sm:block">Contratações públicas com IA</span>
             </span>
           </Link>
 
           <nav className="ml-auto hidden items-center gap-6 text-[13.5px] text-[#cfd8e6] lg:flex">
-            <a href="#sobre" className="hover:text-white">Sobre</a>
+            <a href="#beneficios" className="hover:text-white">Benefícios</a>
             <a href="#fluxo" className="hover:text-white">Fluxo</a>
-            <a href="#modulos" className="hover:text-white">Módulos</a>
-            <a href="#seguranca" className="hover:text-white">Segurança</a>
+            <a href="#solucoes" className="hover:text-white">Soluções</a>
+            <a href="#arquitetura" className="hover:text-white">Segurança e Técnica</a>
             <a href="#perguntas" className="hover:text-white">FAQ</a>
           </nav>
 
@@ -193,31 +186,32 @@ export default function Inicio() {
               href="/painel"
               className="rounded-lg bg-rio px-4 py-2 text-xs font-semibold text-white hover:bg-rio-escuro sm:text-sm"
             >
-              Acessar plataforma
+              Acessar sistema
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero */}
+      {/* =================================================================== */}
+      {/* 1. TOPO DO FUNIL — Dor, Economia de Tempo e Segurança para Assinar  */}
+      {/* =================================================================== */}
       <section className="relative overflow-hidden bg-marinho text-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-40"
-          style={{ background: "radial-gradient(900px 420px at 78% -5%, #1d8fb8 0%, transparent 65%)" }}
+          style={{ background: "radial-gradient(950px 440px at 78% -5%, #1d8fb8 0%, transparent 65%)" }}
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 md:grid-cols-[1.15fr_1fr] md:pt-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#2a4766] bg-marinho-2/80 px-3 py-1 text-xs text-[#9fdcf2]">
               <span className="h-2 w-2 rounded-full bg-[#3fb4dc]" />
-              Lei nº 14.133/2021 · Desenvolvida por especialistas em cibersegurança
+              Para pregoeiros, equipes de planejamento e gestores públicos
             </span>
             <h1 className="mt-5 text-4xl font-bold leading-[1.12] tracking-tight md:text-[46px]">
-              Do DFD à execução contratual com <span className="text-[#7fd3f0]">IA que prova cada fonte</span>.
+              Gere ETP, Termo de Referência e pesquisa de preços <span className="text-[#7fd3f0]">em minutos — com segurança para assinar</span>.
             </h1>
             <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#d6e3f0]">
-              Elabore DFD, PCA, ETP, Mapa de Riscos, TR, Edital e Pareceres apoiados pelos{" "}
-              <b>{totalDispositivos} dispositivos literais</b> da Lei nº 14.133/2021, pesquise preços reais no Compras.gov.br
-              e mantenha trilha de auditoria encadeada por SHA-256.
+              Reduza o tempo gasto montando documentos do zero e evite devoluções do jurídico ou dos órgãos de controle.
+              A IA redige todo o planejamento na Lei 14.133, busca preços oficiais e mostra exatamente a fonte de cada parágrafo.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -225,81 +219,71 @@ export default function Inicio() {
                 href="/gerar?tipo=etp"
                 className="rounded-lg bg-rio px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-rio/20 hover:bg-rio-escuro"
               >
-                Gerar um ETP agora
+                Gerar um ETP em minutos
               </Link>
               <Link
-                href="/precos"
+                href="/painel"
                 className="rounded-lg border border-[#355275] bg-marinho-2/70 px-5 py-3 text-sm font-semibold text-white hover:border-rio"
               >
-                Testar Pesquisa de Preços
+                Explorar o sistema completo
               </Link>
             </div>
             <p className="mt-3 text-xs text-[#8fa0b8]">
-              Ambiente aberto para demonstração · Sem cadastro · Utilize apenas dados públicos ou fictícios.
+              Teste gratuito e aberto, sem cadastro · Feita no Pará com foco em segurança jurídica.
             </p>
           </div>
 
-          {/* Card de prova técnica ao vivo */}
+          {/* Card visual focado em GANHO PRÁTICO (linguagem simples de topo de funil) */}
           <div className="rounded-2xl border border-[#2a4766] bg-white p-5 text-marinho shadow-2xl">
-            <div className="flex items-center justify-between border-b border-linha pb-3 text-xs">
+            <div className="flex items-center justify-between border-b border-linha pb-3">
               <div>
-                <b className="text-[13px]">ETP 2027/014 · Papel offset 75g</b>
-                <div className="text-[11px] text-mudo">Conferência automática antes da exportação</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-rio-escuro">Na prática da sua equipe</div>
+                <b className="text-[15px]">Do pedido inicial ao TR pronto para licitar</b>
               </div>
               <span className="rounded-full bg-rio-claro px-2.5 py-0.5 text-[11px] font-semibold text-rio-escuro">
-                v2 · revisado
+                Fluxo guiado
               </span>
             </div>
 
-            <div className="mt-3.5 space-y-3 font-serif text-[13.5px] leading-relaxed">
-              <div>
-                <div className="font-sans text-[10.5px] font-semibold uppercase tracking-wider text-tinta-2">
-                  VI. Estimativa do valor (art. 23)
-                </div>
-                <p className="mt-1">
-                  Pesquisa saneada no Compras.gov.br (CATMAT 461819) apontou mediana de R$ 28,40/resma{" "}
-                  <span className="whitespace-nowrap rounded bg-[#e8efff] px-1.5 py-0.5 font-sans text-[11px] text-[#1d4ed8]">
-                    Informado: valor
-                  </span>{" "}
-                  <span className="whitespace-nowrap rounded bg-rio-claro px-1.5 py-0.5 font-sans text-[11px] text-rio-escuro">
-                    Lei 14.133, art. 23, § 1º, I
-                  </span>
+            <div className="mt-4 space-y-3 text-[13.5px]">
+              <div className="rounded-xl border border-linha bg-fundo p-3.5">
+                <div className="text-xs font-semibold text-mudo">ANTES (processo manual)</div>
+                <p className="mt-1 text-tinta-2">
+                  Semanas copiando minutas antigas, buscando preços um a um em sites diferentes e correndo risco de artigo revogado voltar do jurídico.
                 </p>
               </div>
 
-              <div>
-                <div className="font-sans text-[10.5px] font-semibold uppercase tracking-wider text-tinta-2">
-                  VIII. Justificativa do parcelamento
+              <div className="rounded-xl border border-[#b5e1f1] bg-[#eef9fd] p-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-rio-escuro">AGORA COM {PRODUTO.nome.toUpperCase()}</span>
+                  <span className="text-[11px] font-semibold text-rio-escuro">Minutos</span>
                 </div>
-                <p className="mt-1">
-                  Recomenda-se adjudicação por item e entregas mensais, por ser técnica e economicamente viável{" "}
-                  <span className="whitespace-nowrap rounded bg-rio-claro px-1.5 py-0.5 font-sans text-[11px] text-rio-escuro">
-                    Lei 14.133, art. 40, V, b
-                  </span>
-                </p>
-              </div>
-
-              <div className="rounded-lg border-b-2 border-dashed border-alerta-borda bg-alerta px-3 py-2">
-                Trecho sem fonte verificada fica sinalizado automaticamente para revisão ou remoção pelo servidor.
+                <ul className="mt-2 space-y-1.5 text-marinho">
+                  <li>✓ Preços pesquisados em compras oficiais com média e mediana prontas</li>
+                  <li>✓ Minutas completas com a fonte legal clicável em cada parágrafo</li>
+                  <li>✓ Alerta automático antes de exportar se faltar algum item obrigatório</li>
+                </ul>
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-linha pt-3 text-[11px] text-mudo">
-              <span><b className="text-marinho">0</b> citações inventadas aceitas</span>
-              <span className="font-mono">SHA-256 7c1e…f04b</span>
+            <div className="mt-4 flex items-center justify-between border-t border-linha pt-3 text-xs text-mudo">
+              <span>Cada aprovação fica registrada com segurança</span>
+              <Link href="/precos" className="font-semibold text-rio hover:underline">
+                Ver pesquisa de preços →
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Faixa de métricas verificáveis da própria plataforma */}
+      {/* Faixa de impacto prático no topo do funil */}
       <section className="border-b border-linha bg-fundo">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-9 text-center sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl gap-4 px-4 py-8 text-center sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [totalDispositivos, "dispositivos literais da Lei 14.133/2021 na base oficial"],
-            [String(totalArtefatos), "artefatos suportados do DFD à execução contratual"],
-            ["100%", "das citações verificadas contra a base antes da exibição"],
-            ["SHA-256", "em versões, diário do fiscal e trilha encadeada"],
+            ["Minutos", "em vez de semanas para montar DFD, ETP, Riscos e Termo de Referência"],
+            ["9 etapas", "do pedido inicial à fiscalização do contrato num único fluxo"],
+            ["0", "artigos inventados pela IA chegam ao documento final do órgão"],
+            ["100%", "revisão humana obrigatória e registro de quem alterou ou aprovou"],
           ].map(([v, l]) => (
             <div key={l} className="rounded-xl border border-linha bg-white p-4">
               <div className="text-3xl font-bold text-rio-escuro">{v}</div>
@@ -309,129 +293,156 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Sobre a CSIS & Pilares */}
-      <section id="sobre" className="mx-auto max-w-6xl px-4 py-16">
+      {/* Benefícios & Valores (linguagem de gestor público) */}
+      <section id="beneficios" className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-rio">Sobre a plataforma</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-rio">Por que modernizar agora</p>
             <h2 className="mt-2 text-3xl font-bold leading-snug">
-              Engenharia direta e cibersegurança aplicadas às compras públicas
+              Sua equipe dedica menos horas a papelada e mais tempo às decisões estratégicas da compra
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-tinta-2">
-              A <b>CSIS (CyberNorte Secure Intelligence Services)</b> desenvolve diretamente o {PRODUTO.nome} em Belém/PA,
-              sem intermediação de revenda. Em vez de um chat genérico que inventa artigos de lei, construímos um fluxo
-              auditável de ponta a ponta para pregoeiros, equipes de planejamento, jurídicos e fiscais de contrato.
+              Desenvolvido pela <b>CSIS</b> em Belém/PA, o {PRODUTO.nome} une agilidade de inteligência artificial com rigor de
+              cibersegurança para tirar o peso operacional das contratações — sem colocar quem assina em risco.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
-              <Link href="/lei" className="rounded-lg border border-linha px-3.5 py-2 hover:border-rio">
-                Consultar Base Legal ({totalDispositivos} dispositivos)
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/painel" className="rounded-lg bg-marinho px-4 py-2.5 text-xs font-semibold text-white hover:bg-marinho-2">
+                Conhecer o painel →
               </Link>
-              <a href="/proposta" className="rounded-lg border border-linha px-3.5 py-2 hover:border-rio">
-                Ler Proposta Técnica
+              <a href="/proposta" className="rounded-lg border border-linha px-4 py-2.5 text-xs font-semibold hover:border-rio">
+                Ver proposta para órgãos públicos
               </a>
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {PILARES.map((p) => (
-              <div key={p.titulo} className="rounded-xl border border-linha bg-fundo/60 p-5">
-                <h3 className="font-bold text-marinho">{p.titulo}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-tinta-2">{p.texto}</p>
+            {VALORES.map((v) => (
+              <div key={v.titulo} className="rounded-xl border border-linha bg-fundo/60 p-5">
+                <h3 className="font-bold text-marinho">{v.titulo}</h3>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-tinta-2">{v.texto}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Comparativo objetivo */}
-      <section className="border-y border-linha bg-fundo/70 py-14">
+      {/* =================================================================== */}
+      {/* 2. MEIO DO FUNIL — Fluxo de 9 Etapas + Soluções na Rotina           */}
+      {/* =================================================================== */}
+      <section id="fluxo" className="border-y border-linha bg-fundo py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-rio">Por que não usar IA genérica</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-rio">Do pedido ao contrato</p>
+          <h2 className="mt-2 text-3xl font-bold">Um fluxo integrado para acelerar toda a licitação</h2>
+          <p className="mt-2.5 max-w-2xl text-[15px] text-tinta-2">
+            Sem planilhas paralelas ou documentos perdidos em pastas. Cada etapa alimenta a seguinte — clique em qualquer passo para testar no sistema.
+          </p>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FLUXO.map((e) => (
+              <Link
+                key={e.n}
+                href={e.href}
+                className="group flex flex-col justify-between rounded-xl border border-linha bg-white p-5 transition-colors hover:border-rio"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-marinho text-xs font-bold text-white group-hover:bg-rio">
+                      {e.n}
+                    </span>
+                    <span className="text-xs font-semibold text-rio group-hover:underline">{e.acao}</span>
+                  </div>
+                  <h3 className="mt-3 font-bold text-marinho group-hover:text-rio-escuro">{e.titulo}</h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-tinta-2">{e.texto}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Vitrine interativa das soluções */}
+      <section id="solucoes" className="mx-auto max-w-6xl px-4 py-16">
+        <p className="text-xs font-semibold uppercase tracking-widest text-rio">Soluções da plataforma</p>
+        <h2 className="mt-2 text-3xl font-bold">Veja como cada módulo economiza tempo com respaldo</h2>
+        <p className="mt-2 max-w-2xl text-[15px] text-tinta-2">
+          Alterne entre as quatro frentes do sistema e veja como o resultado prático se conecta à garantia técnica.
+        </p>
+        <VitrineModulos />
+      </section>
+
+      {/* Comparativo direto antes de entrar no detalhe técnico */}
+      <section className="border-t border-linha bg-fundo/80 py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-rio">Por que não usar uma IA comum</p>
           <h2 className="mt-2 max-w-3xl text-3xl font-bold">
-            Texto bonito sem lastro normativo não se sustenta diante do Controle Interno ou do TCE.
+            IA genérica inventa resposta para parecer convincente. Compra pública exige prova.
           </h2>
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-linha bg-white p-6">
-              <h3 className="font-semibold text-tinta-2">Chat de IA genérico</h3>
+              <h3 className="font-semibold text-tinta-2">Chat de IA comum</h3>
               <ul className="mt-3 space-y-2.5 text-[14px] text-tinta-2">
-                <li>✗ Pode citar artigo inexistente, revogado ou de lei antiga</li>
-                <li>✗ Mistura dados do processo com estimativas inventadas</li>
-                <li>✗ Não saneia pesquisa de preços nem detecta item CATMAT trocado</li>
-                <li>✗ Sem trilha de auditoria, versionamento ou segregação de perfis</li>
+                <li>✗ Pode citar artigo revogado ou inventado da Lei 8.666 / 14.133</li>
+                <li>✗ Preenche números ou justificativas sem lastro no processo</li>
+                <li>✗ Não pesquisa preços reais nem separa itens divergentes</li>
+                <li>✗ Não registra versões nem quem revisou antes de assinar</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-[#c3e6f3] bg-gradient-to-b from-[#eef9fd] to-white p-6">
               <h3 className="font-bold text-marinho">{PRODUTO.nome}</h3>
               <ul className="mt-3 space-y-2.5 text-[14px]">
-                <li>✓ Cita apenas dispositivos reais da Lei nº 14.133/2021 e dados informados</li>
-                <li>✓ O que não foi informado vira pendência <code className="rounded bg-white px-1 text-xs">[A COMPLETAR]</code></li>
-                <li>✓ Consulta real ao Compras.gov.br com saneamento estatístico (art. 23)</li>
-                <li>✓ Versionamento com diff, hash SHA-256 encadeado e diário do fiscal</li>
+                <li>✓ Conferência obrigatória de cada citação contra a Lei nº 14.133/2021</li>
+                <li>✓ O que falta nos autos vira pendência <code className="rounded bg-white px-1 text-xs">[A COMPLETAR]</code></li>
+                <li>✓ Pesquisa oficial no Compras.gov.br com saneamento e memória de cálculo</li>
+                <li>✓ Versionamento, comparação de alterações e trilha pronta para auditoria</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Fluxo integrado em 9 etapas */}
-      <section id="fluxo" className="mx-auto max-w-6xl px-4 py-16">
-        <p className="text-xs font-semibold uppercase tracking-widest text-rio">Orquestração ponta a ponta</p>
-        <h2 className="mt-2 text-3xl font-bold">Do DFD à prestação de contas, em 9 etapas integradas</h2>
-        <p className="mt-2.5 max-w-2xl text-[15px] text-tinta-2">
-          Clique em qualquer etapa para abrir o módulo correspondente diretamente na plataforma.
-        </p>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FLUXO.map((e) => (
+      {/* =================================================================== */}
+      {/* 3. FUNDO DO FUNIL — Engenharia Jurídica, Dados e Cibersegurança     */}
+      {/* =================================================================== */}
+      <section id="arquitetura" className="bg-marinho py-16 text-white">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#7fd3f0]">
+                Para TI, Jurídico e Auditoria (detalhes técnicos)
+              </p>
+              <h2 className="mt-2 max-w-3xl text-3xl font-bold">
+                Arquitetura verificável: como garantimos conformidade, integridade e não repúdio
+              </h2>
+            </div>
             <Link
-              key={e.n}
-              href={e.href}
-              className="group rounded-xl border border-linha bg-white p-5 transition-colors hover:border-rio"
+              href="/auditoria"
+              className="rounded-lg border border-[#355275] bg-marinho-2 px-4 py-2 text-xs font-semibold text-[#9fdcf2] hover:border-rio"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-marinho text-xs font-bold text-white group-hover:bg-rio">
-                  {e.n}
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                    e.pronto ? "bg-rio-claro text-rio-escuro" : "bg-linha text-tinta-2"
-                  }`}
-                >
-                  {e.badge}
-                </span>
-              </div>
-              <h3 className="mt-3 font-bold text-marinho group-hover:text-rio-escuro">{e.titulo}</h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-tinta-2">{e.texto}</p>
+              Testar verificador SHA-256 →
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
 
-      {/* Vitrine interativa de módulos */}
-      <section id="modulos" className="border-t border-linha bg-fundo py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-rio">Módulos da plataforma</p>
-          <h2 className="mt-2 text-3xl font-bold">Explore cada módulo funcionando agora</h2>
-          <p className="mt-2 max-w-2xl text-[15px] text-tinta-2">
-            Planejamento com IA verificável, pesquisa de preços oficial, auditoria criptográfica e fiscalização contratual no mesmo ambiente.
-          </p>
-          <VitrineModulos />
-        </div>
-      </section>
-
-      {/* Segurança */}
-      <section id="seguranca" className="bg-marinho py-16 text-white">
-        <div className="mx-auto max-w-6xl px-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#7fd3f0]">Cibersegurança verificável</p>
-          <h2 className="mt-2 max-w-3xl text-3xl font-bold">
-            Agilidade na contratação pública sem abrir mão de integridade e não repúdio
-          </h2>
-          <p className="mt-3 max-w-2xl text-[15px] text-[#cfd8e6]">
-            Separamos com transparência os controles já executados na plataforma daqueles que dependem de credenciais institucionais do órgão na implantação dedicada.
+          <p className="mt-3 max-w-3xl text-[15px] text-[#cfd8e6]">
+            Abaixo está o detalhamento técnico do que já roda em produção na plataforma e do que integra às credenciais do órgão na implantação dedicada.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SEGURANCA.map((s) => (
+          {/* Números técnicos precisos (no fundo do funil) */}
+          <div className="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              [totalDispositivos, "Dispositivos da Lei 14.133/2021 indexados (arts. 1º a 194)"],
+              [String(totalArtefatos), "Esquemas estruturados de artefatos com validação Zod"],
+              ["BM25 + Regex", "Recuperação normativa e filtro determinístico de citações"],
+              ["SHA-256", "Hash chain append-only e integridade de evidências fiscais"],
+            ].map(([k, d]) => (
+              <div key={k} className="rounded-xl border border-[#22324d] bg-[#0b1724] p-4">
+                <div className="font-mono text-lg font-bold text-[#7fd3f0]">{k}</div>
+                <div className="mt-1 text-xs text-[#b9c8d8]">{d}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CAMADA_TECNICA.map((s) => (
               <div key={s.titulo} className="rounded-xl border border-[#22324d] bg-marinho-2 p-5">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-semibold">⛨ {s.titulo}</h3>
@@ -447,40 +458,14 @@ export default function Inicio() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Fontes Oficiais & Região Norte */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="grid gap-10 md:grid-cols-2 md:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-rio">Fontes e integração</p>
-            <h2 className="mt-2 text-3xl font-bold">Construída para os desafios logísticos da Amazônia</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-tinta-2">
-              Planilhas e modelos genéricos ignoram o transporte fluvial, a sazonalidade de cheia e vazante e a restrição de fornecedores locais.
-              O {PRODUTO.nome} incorpora essas variáveis nos ETPs, Mapas de Riscos e Termos de Referência sempre que os dados do processo indicarem.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs">
-              {["Planalto · Lei 14.133/2021", "Compras.gov.br · CATMAT/Preços", "PNCP (art. 174)", "ICP-Brasil & gov.br"].map((tag) => (
-                <span key={tag} className="rounded-full border border-linha bg-fundo px-3 py-1 font-medium text-tinta-2">
-                  {tag}
-                </span>
-              ))}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#22324d] bg-[#0b1724] p-5">
+            <div className="text-xs text-[#cfd8e6]">
+              <b className="text-white">Fontes e padrões suportados:</b> Planalto (Lei 14.133/2021) · API Compras.gov.br (CATMAT/Preços) · PNCP (art. 174) · Exportação `.doc`, `.md`, JSON e Impressão/PDF · Pronto para `gov.br` e ICP-Brasil.
             </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3.5">
-            {[
-              ["Logística fluvial", "Considera fretes por balsa, prazos estendidos e entrega fracionada."],
-              ["Sazonalidade", "Reflete janelas de cheia e vazante no cronograma e nos riscos."],
-              ["Mercado regional", "Apoia justificativa de parcelamento por lote/item (Súmula 247/TCU)."],
-              ["Suporte próximo", `Equipe técnica baseada em ${PRODUTO.cidade} para implantação e treinamento.`],
-            ].map(([t, d]) => (
-              <div key={t} className="rounded-xl border border-linha bg-fundo p-4">
-                <div className="font-bold text-marinho">{t}</div>
-                <div className="mt-1 text-[13px] text-tinta-2">{d}</div>
-              </div>
-            ))}
+            <Link href="/lei" className="shrink-0 text-xs font-semibold text-[#7fd3f0] hover:underline">
+              Consultar base legal completa →
+            </Link>
           </div>
         </div>
       </section>
@@ -489,7 +474,7 @@ export default function Inicio() {
       <section id="perguntas" className="border-t border-linha bg-fundo py-16">
         <div className="mx-auto max-w-3xl px-4">
           <p className="text-center text-xs font-semibold uppercase tracking-widest text-rio">Dúvidas frequentes</p>
-          <h2 className="mt-2 text-center text-3xl font-bold">Perguntas sobre conformidade, IA e contratação</h2>
+          <h2 className="mt-2 text-center text-3xl font-bold">Perguntas de gestores, jurídicos e auditores</h2>
           <div className="mt-8 space-y-3">
             {FAQ.map(([p, r]) => (
               <details key={p} className="rounded-xl border border-linha bg-white p-4">
@@ -504,29 +489,29 @@ export default function Inicio() {
       {/* CTA Final */}
       <section className="bg-marinho py-14 text-center text-white">
         <div className="mx-auto max-w-4xl px-4">
-          <h2 className="text-3xl font-bold">Teste o fluxo completo agora, sem cadastro</h2>
+          <h2 className="text-3xl font-bold">Veja em poucos minutos quanto tempo sua equipe pode economizar</h2>
           <p className="mx-auto mt-3 max-w-xl text-[15px] text-[#cfd8e6]">
-            Pesquise preços no Compras.gov.br, gere um ETP com citações conferidas na Lei nº 14.133/2021 e valide a trilha SHA-256 na hora.
+            Entre no painel, pesquise um item real no Compras.gov.br ou gere um Estudo Técnico Preliminar com citações conferidas — sem cadastro.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/painel" className="rounded-lg bg-rio px-5 py-3 text-sm font-semibold text-white hover:bg-rio-escuro">
-              Abrir Painel da Plataforma
+            <Link href="/gerar?tipo=etp" className="rounded-lg bg-rio px-5 py-3 text-sm font-semibold text-white hover:bg-rio-escuro">
+              Gerar ETP agora
             </Link>
-            <Link href="/gerar?tipo=etp" className="rounded-lg border border-[#355275] px-5 py-3 text-sm font-semibold hover:bg-marinho-2">
-              Gerar ETP com IA
+            <Link href="/painel" className="rounded-lg border border-[#355275] px-5 py-3 text-sm font-semibold hover:bg-marinho-2">
+              Acessar o Painel
             </Link>
             <a href="/proposta" className="rounded-lg border border-[#355275] px-5 py-3 text-sm font-semibold hover:bg-marinho-2">
-              Ver Proposta Comercial
+              Proposta Comercial e SLA
             </a>
           </div>
         </div>
       </section>
 
-      {/* Rodapé institucional em colunas */}
+      {/* Rodapé institucional */}
       <footer className="border-t border-[#1d3349] bg-[#091420] text-[#8fa0b8]">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2.5 text-white font-bold">
+            <div className="flex items-center gap-2.5 font-bold text-white">
               <img src="/logo-csis.jpg" alt="CSIS" className="h-7 w-7 rounded object-cover" />
               {PRODUTO.nome}
             </div>
@@ -534,7 +519,7 @@ export default function Inicio() {
               {PRODUTO.empresa} · {PRODUTO.cidade}. Desenvolvedora direta de soluções seguras para contratações públicas sob a Lei nº 14.133/2021.
             </p>
           </div>
-          <div className="text-xs space-y-2">
+          <div className="space-y-2 text-xs">
             <div className="font-semibold text-white">Módulos da plataforma</div>
             <div className="grid grid-cols-2 gap-1.5">
               <Link href="/painel" className="hover:text-white">Painel</Link>
@@ -545,7 +530,7 @@ export default function Inicio() {
               <Link href="/auditoria" className="hover:text-white">Auditoria e Diff</Link>
             </div>
           </div>
-          <div className="text-xs space-y-2">
+          <div className="space-y-2 text-xs">
             <div className="font-semibold text-white">Referências e transparência</div>
             <div className="flex flex-col gap-1.5">
               <Link href="/lei" className="hover:text-white">Base oficial da Lei 14.133/2021</Link>
