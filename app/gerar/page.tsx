@@ -3,16 +3,21 @@ import Gerador from "./gerador";
 import { LISTA_ARTEFATOS } from "@/lib/artefatos";
 import { CAMPOS } from "@/lib/entrada";
 import { MODELOS } from "@/lib/config";
+import { provedorAtivo, resolverModelo } from "@/lib/provedor";
 
 export const metadata = { title: "Gerar artefato" };
 
+export const dynamic = "force-dynamic";
+
 export default function Pagina() {
+  // Fora do AI Gateway só há um modelo (o da chave gratuita configurada).
+  const modelos = provedorAtivo() === "gateway" ? [...MODELOS] : [{ id: "direto", nome: resolverModelo(undefined).nome }];
   return (
     <Suspense>
       <Gerador
         artefatos={LISTA_ARTEFATOS}
         campos={[...CAMPOS]}
-        modelos={[...MODELOS]}
+        modelos={modelos}
       />
     </Suspense>
   );

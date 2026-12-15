@@ -5,7 +5,7 @@ import { buscar } from "@/lib/busca";
 import { buscarDispositivo, type Dispositivo } from "@/lib/corpus";
 import { verificarDocumento } from "@/lib/citacoes";
 import { fatosInformados, type Entrada } from "@/lib/entrada";
-import { modeloPermitido } from "@/lib/config";
+import { resolverModelo } from "@/lib/provedor";
 import { sha256 } from "@/lib/integridade";
 
 const SaidaSchema = z.object({
@@ -63,10 +63,10 @@ export function montarPrompt(entrada: Entrada) {
 }
 
 export async function gerarArtefato(entrada: Entrada) {
-  const modelo = modeloPermitido(entrada.modelo);
+  const { model, nome: modelo } = resolverModelo(entrada.modelo);
   const { system, prompt, art, fatos } = montarPrompt(entrada);
   const inicio = Date.now();
-  const { object, usage } = await generateObject({ model: modelo, schema: SaidaSchema, system, prompt, temperature: 0.2 });
+  const { object, usage } = await generateObject({ model, schema: SaidaSchema, system, prompt, temperature: 0.2 });
 
   // Garante a ordem e a presença de todas as seções esperadas.
   const porId = new Map(object.secoes.map((s) => [s.id, s]));
