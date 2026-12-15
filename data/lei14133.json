@@ -1,0 +1,487 @@
+{
+ "fonte": "Lei nº 14.133, de 1º de abril de 2021 (texto compilado do Planalto)",
+ "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+ "coletadoEm": "2026-12-15",
+ "dispositivos": [
+  {
+   "id": "L14133.art5",
+   "rotulo": "Lei 14.133/2021, art. 5º",
+   "texto": "Na aplicação desta Lei, serão observados os princípios da legalidade, da impessoalidade, da moralidade, da publicidade, da eficiência, do interesse público, da probidade administrativa, da igualdade, do planejamento, da transparência, da eficácia, da segregação de funções, da motivação, da vinculação ao edital, do julgamento objetivo, da segurança jurídica, da razoabilidade, da competitividade, da proporcionalidade, da celeridade, da economicidade e do desenvolvimento nacional sustentável, assim como as disposições do Decreto-Lei nº 4.657, de 4 de setembro de 1942 (Lei de Introdução às Normas do Direito Brasileiro).",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art5"
+  },
+  {
+   "id": "L14133.art6-XIII",
+   "rotulo": "Lei 14.133/2021, art. 6º, XIII",
+   "texto": "bens e serviços comuns: aqueles cujos padrões de desempenho e qualidade podem ser objetivamente definidos pelo edital, por meio de especificações usuais de mercado;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XV",
+   "rotulo": "Lei 14.133/2021, art. 6º, XV",
+   "texto": "serviços e fornecimentos contínuos: serviços contratados e compras realizadas pela Administração Pública para a manutenção da atividade administrativa, decorrentes de necessidades permanentes ou prolongadas;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XX",
+   "rotulo": "Lei 14.133/2021, art. 6º, XX",
+   "texto": "estudo técnico preliminar: documento constitutivo da primeira etapa do planejamento de uma contratação que caracteriza o interesse público envolvido e a sua melhor solução e dá base ao anteprojeto, ao termo de referência ou ao projeto básico a serem elaborados caso se conclua pela viabilidade da contratação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII",
+   "texto": "termo de referência: documento necessário para a contratação de bens e serviços, que deve conter os seguintes parâmetros e elementos descritivos:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-a",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"a\"",
+   "texto": "definição do objeto, incluídos sua natureza, os quantitativos, o prazo do contrato e, se for o caso, a possibilidade de sua prorrogação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-b",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"b\"",
+   "texto": "fundamentação da contratação, que consiste na referência aos estudos técnicos preliminares correspondentes ou, quando não for possível divulgar esses estudos, no extrato das partes que não contiverem informações sigilosas;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-c",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"c\"",
+   "texto": "descrição da solução como um todo, considerado todo o ciclo de vida do objeto;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-d",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"d\"",
+   "texto": "requisitos da contratação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-e",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"e\"",
+   "texto": "modelo de execução do objeto, que consiste na definição de como o contrato deverá produzir os resultados pretendidos desde o seu início até o seu encerramento;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-f",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"f\"",
+   "texto": "modelo de gestão do contrato, que descreve como a execução do objeto será acompanhada e fiscalizada pelo órgão ou entidade;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-g",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"g\"",
+   "texto": "critérios de medição e de pagamento;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-h",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"h\"",
+   "texto": "forma e critérios de seleção do fornecedor;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-i",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"i\"",
+   "texto": "estimativas do valor da contratação, acompanhadas dos preços unitários referenciais, das memórias de cálculo e dos documentos que lhe dão suporte, com os parâmetros utilizados para a obtenção dos preços e para os respectivos cálculos, que devem constar de documento separado e classificado;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXIII-j",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXIII, \"j\"",
+   "texto": "adequação orçamentária;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXVII",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXVII",
+   "texto": "matriz de riscos: cláusula contratual definidora de riscos e de responsabilidades entre as partes e caracterizadora do equilíbrio econômico-financeiro inicial do contrato, em termos de ônus financeiro decorrente de eventos supervenientes à contratação, contendo, no mínimo, as seguintes informações:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XXVII-a",
+   "rotulo": "Lei 14.133/2021, art. 6º, XXVII, \"a\"",
+   "texto": "listagem de possíveis eventos supervenientes à assinatura do contrato que possam causar impacto em seu equilíbrio econômico-financeiro e previsão de eventual necessidade de prolação de termo aditivo por ocasião de sua ocorrência;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XLI",
+   "rotulo": "Lei 14.133/2021, art. 6º, XLI",
+   "texto": "pregão: modalidade de licitação obrigatória para aquisição de bens e serviços comuns, cujo critério de julgamento poderá ser o de menor preço ou o de maior desconto;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-XLV",
+   "rotulo": "Lei 14.133/2021, art. 6º, XLV",
+   "texto": "sistema de registro de preços: conjunto de procedimentos para realização, mediante contratação direta ou licitação nas modalidades pregão ou concorrência, de registro formal de preços relativos a prestação de serviços, a obras e a aquisição e locação de bens para contratações futuras;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art6-LVI",
+   "rotulo": "Lei 14.133/2021, art. 6º, LVI",
+   "texto": "sobrepreço: preço orçado para licitação ou contratado em valor expressivamente superior aos preços referenciais de mercado, seja de apenas 1 (um) item, se a licitação ou a contratação for por preços unitários de serviço, seja do valor global do objeto, se a licitação ou a contratação for por tarefa, empreitada por preço global ou empreitada integral, semi-integrada ou integrada;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art6"
+  },
+  {
+   "id": "L14133.art7-p1",
+   "rotulo": "Lei 14.133/2021, art. 7º, § 1º",
+   "texto": "A autoridade referida no caput deste artigo deverá observar o princípio da segregação de funções, vedada a designação do mesmo agente público para atuação simultânea em funções mais suscetíveis a riscos, de modo a reduzir a possibilidade de ocultação de erros e de ocorrência de fraudes na respectiva contratação.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art7"
+  },
+  {
+   "id": "L14133.art18",
+   "rotulo": "Lei 14.133/2021, art. 18, caput",
+   "texto": "A fase preparatória do processo licitatório é caracterizada pelo planejamento e deve compatibilizar-se com o plano de contratações anual de que trata o inciso VII do caput do art. 12 desta Lei, sempre que elaborado, e com as leis orçamentárias, bem como abordar todas as considerações técnicas, mercadológicas e de gestão que podem interferir na contratação, compreendidos:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-I",
+   "rotulo": "Lei 14.133/2021, art. 18, I",
+   "texto": "a descrição da necessidade da contratação fundamentada em estudo técnico preliminar que caracterize o interesse público envolvido;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-II",
+   "rotulo": "Lei 14.133/2021, art. 18, II",
+   "texto": "a definição do objeto para o atendimento da necessidade, por meio de termo de referência, anteprojeto, projeto básico ou projeto executivo, conforme o caso;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-III",
+   "rotulo": "Lei 14.133/2021, art. 18, III",
+   "texto": "a definição das condições de execução e pagamento, das garantias exigidas e ofertadas e das condições de recebimento;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-IV",
+   "rotulo": "Lei 14.133/2021, art. 18, IV",
+   "texto": "o orçamento estimado, com as composições dos preços utilizados para sua formação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-V",
+   "rotulo": "Lei 14.133/2021, art. 18, V",
+   "texto": "a elaboração do edital de licitação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-VI",
+   "rotulo": "Lei 14.133/2021, art. 18, VI",
+   "texto": "a elaboração de minuta de contrato, quando necessária, que constará obrigatoriamente como anexo do edital de licitação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-VII",
+   "rotulo": "Lei 14.133/2021, art. 18, VII",
+   "texto": "o regime de fornecimento de bens, de prestação de serviços ou de execução de obras e serviços de engenharia, observados os potenciais de economia de escala;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-VIII",
+   "rotulo": "Lei 14.133/2021, art. 18, VIII",
+   "texto": "a modalidade de licitação, o critério de julgamento, o modo de disputa e a adequação e eficiência da forma de combinação desses parâmetros, para os fins de seleção da proposta apta a gerar o resultado de contratação mais vantajoso para a Administração Pública, considerado todo o ciclo de vida do objeto;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-IX",
+   "rotulo": "Lei 14.133/2021, art. 18, IX",
+   "texto": "a motivação circunstanciada das condições do edital, tais como justificativa de exigências de qualificação técnica, mediante indicação das parcelas de maior relevância técnica ou valor significativo do objeto, e de qualificação econômico-financeira, justificativa dos critérios de pontuação e julgamento das propostas técnicas, nas licitações com julgamento por melhor técnica ou técnica e preço, e justificativa das regras pertinentes à participação de empresas em consórcio;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-X",
+   "rotulo": "Lei 14.133/2021, art. 18, X",
+   "texto": "a análise dos riscos que possam comprometer o sucesso da licitação e a boa execução contratual;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-XI",
+   "rotulo": "Lei 14.133/2021, art. 18, XI",
+   "texto": "a motivação sobre o momento da divulgação do orçamento da licitação, observado o art. 24 desta Lei.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º",
+   "texto": "O estudo técnico preliminar a que se refere o inciso I do caput deste artigo deverá evidenciar o problema a ser resolvido e a sua melhor solução, de modo a permitir a avaliação da viabilidade técnica e econômica da contratação, e conterá os seguintes elementos:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-I",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, I",
+   "texto": "descrição da necessidade da contratação, considerado o problema a ser resolvido sob a perspectiva do interesse público;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-II",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, II",
+   "texto": "demonstração da previsão da contratação no plano de contratações anual, sempre que elaborado, de modo a indicar o seu alinhamento com o planejamento da Administração;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-III",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, III",
+   "texto": "requisitos da contratação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-IV",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, IV",
+   "texto": "estimativas das quantidades para a contratação, acompanhadas das memórias de cálculo e dos documentos que lhes dão suporte, que considerem interdependências com outras contratações, de modo a possibilitar economia de escala;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-V",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, V",
+   "texto": "levantamento de mercado, que consiste na análise das alternativas possíveis, e justificativa técnica e econômica da escolha do tipo de solução a contratar;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-VI",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, VI",
+   "texto": "estimativa do valor da contratação, acompanhada dos preços unitários referenciais, das memórias de cálculo e dos documentos que lhe dão suporte, que poderão constar de anexo classificado, se a Administração optar por preservar o seu sigilo até a conclusão da licitação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-VII",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, VII",
+   "texto": "descrição da solução como um todo, inclusive das exigências relacionadas à manutenção e à assistência técnica, quando for o caso;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-VIII",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, VIII",
+   "texto": "justificativas para o parcelamento ou não da contratação;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-IX",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, IX",
+   "texto": "demonstrativo dos resultados pretendidos em termos de economicidade e de melhor aproveitamento dos recursos humanos, materiais e financeiros disponíveis;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-X",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, X",
+   "texto": "providências a serem adotadas pela Administração previamente à celebração do contrato, inclusive quanto à capacitação de servidores ou de empregados para fiscalização e gestão contratual;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-XI",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, XI",
+   "texto": "contratações correlatas e/ou interdependentes;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-XII",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, XII",
+   "texto": "descrição de possíveis impactos ambientais e respectivas medidas mitigadoras, incluídos requisitos de baixo consumo de energia e de outros recursos, bem como logística reversa para desfazimento e reciclagem de bens e refugos, quando aplicável;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p1-XIII",
+   "rotulo": "Lei 14.133/2021, art. 18, § 1º, XIII",
+   "texto": "posicionamento conclusivo sobre a adequação da contratação para o atendimento da necessidade a que se destina.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art18-p2",
+   "rotulo": "Lei 14.133/2021, art. 18, § 2º",
+   "texto": "O estudo técnico preliminar deverá conter ao menos os elementos previstos nos incisos I, IV, VI, VIII e XIII do § 1º deste artigo e, quando não contemplar os demais elementos previstos no referido parágrafo, apresentar as devidas justificativas.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art18"
+  },
+  {
+   "id": "L14133.art22",
+   "rotulo": "Lei 14.133/2021, art. 22, caput",
+   "texto": "O edital poderá contemplar matriz de alocação de riscos entre o contratante e o contratado, hipótese em que o cálculo do valor estimado da contratação poderá considerar taxa de risco compatível com o objeto da licitação e com os riscos atribuídos ao contratado, de acordo com metodologia predefinida pelo ente federativo.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art22"
+  },
+  {
+   "id": "L14133.art22-p1",
+   "rotulo": "Lei 14.133/2021, art. 22, § 1º",
+   "texto": "A matriz de que trata o caput deste artigo deverá promover a alocação eficiente dos riscos de cada contrato e estabelecer a responsabilidade que caiba a cada parte contratante, bem como os mecanismos que afastem a ocorrência do sinistro e mitiguem os seus efeitos, caso este ocorra durante a execução contratual.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art22"
+  },
+  {
+   "id": "L14133.art23",
+   "rotulo": "Lei 14.133/2021, art. 23, caput",
+   "texto": "O valor previamente estimado da contratação deverá ser compatível com os valores praticados pelo mercado, considerados os preços constantes de bancos de dados públicos e as quantidades a serem contratadas, observadas a potencial economia de escala e as peculiaridades do local de execução do objeto.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art23-p1",
+   "rotulo": "Lei 14.133/2021, art. 23, § 1º",
+   "texto": "No processo licitatório para aquisição de bens e contratação de serviços em geral, conforme regulamento, o valor estimado será definido com base no melhor preço aferido por meio da utilização dos seguintes parâmetros, adotados de forma combinada ou não:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art23-p1-I",
+   "rotulo": "Lei 14.133/2021, art. 23, § 1º, I",
+   "texto": "composição de custos unitários menores ou iguais à mediana do item correspondente no painel para consulta de preços ou no banco de preços em saúde disponíveis no Portal Nacional de Contratações Públicas (PNCP);",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art23-p1-II",
+   "rotulo": "Lei 14.133/2021, art. 23, § 1º, II",
+   "texto": "contratações similares feitas pela Administração Pública, em execução ou concluídas no período de 1 (um) ano anterior à data da pesquisa de preços, inclusive mediante sistema de registro de preços, observado o índice de atualização de preços correspondente;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art23-p1-III",
+   "rotulo": "Lei 14.133/2021, art. 23, § 1º, III",
+   "texto": "utilização de dados de pesquisa publicada em mídia especializada, de tabela de referência formalmente aprovada pelo Poder Executivo federal e de sítios eletrônicos especializados ou de domínio amplo, desde que contenham a data e hora de acesso;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art23-p1-IV",
+   "rotulo": "Lei 14.133/2021, art. 23, § 1º, IV",
+   "texto": "pesquisa direta com no mínimo 3 (três) fornecedores, mediante solicitação formal de cotação, desde que seja apresentada justificativa da escolha desses fornecedores e que não tenham sido obtidos os orçamentos com mais de 6 (seis) meses de antecedência da data de divulgação do edital;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art23-p1-V",
+   "rotulo": "Lei 14.133/2021, art. 23, § 1º, V",
+   "texto": "pesquisa na base nacional de notas fiscais eletrônicas, na forma de regulamento.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art23-p3",
+   "rotulo": "Lei 14.133/2021, art. 23, § 3º",
+   "texto": "Nas contratações realizadas por Municípios, Estados e Distrito Federal, desde que não envolvam recursos da União, o valor previamente estimado da contratação, a que se refere o caput deste artigo, poderá ser definido por meio da utilização de outros sistemas de custos adotados pelo respectivo ente federativo.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art23"
+  },
+  {
+   "id": "L14133.art24",
+   "rotulo": "Lei 14.133/2021, art. 24, caput",
+   "texto": "Desde que justificado, o orçamento estimado da contratação poderá ter caráter sigiloso, sem prejuízo da divulgação do detalhamento dos quantitativos e das demais informações necessárias para a elaboração das propostas, e, nesse caso:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art24"
+  },
+  {
+   "id": "L14133.art25-p7",
+   "rotulo": "Lei 14.133/2021, art. 25, § 7º",
+   "texto": "Independentemente do prazo de duração do contrato, será obrigatória a previsão no edital de índice de reajustamento de preço, com data-base vinculada à data do orçamento estimado e com a possibilidade de ser estabelecido mais de um índice específico ou setorial, em conformidade com a realidade de mercado dos respectivos insumos.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art25"
+  },
+  {
+   "id": "L14133.art40",
+   "rotulo": "Lei 14.133/2021, art. 40, caput",
+   "texto": "O planejamento de compras deverá considerar a expectativa de consumo anual e observar o seguinte:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-I",
+   "rotulo": "Lei 14.133/2021, art. 40, I",
+   "texto": "condições de aquisição e pagamento semelhantes às do setor privado;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-II",
+   "rotulo": "Lei 14.133/2021, art. 40, II",
+   "texto": "processamento por meio de sistema de registro de preços, quando pertinente;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-III",
+   "rotulo": "Lei 14.133/2021, art. 40, III",
+   "texto": "determinação de unidades e quantidades a serem adquiridas em função de consumo e utilização prováveis, cuja estimativa será obtida, sempre que possível, mediante adequadas técnicas quantitativas, admitido o fornecimento contínuo;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-IV",
+   "rotulo": "Lei 14.133/2021, art. 40, IV",
+   "texto": "condições de guarda e armazenamento que não permitam a deterioração do material;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-V-a",
+   "rotulo": "Lei 14.133/2021, art. 40, V, \"a\"",
+   "texto": "da padronização, considerada a compatibilidade de especificações estéticas, técnicas ou de desempenho;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-V-b",
+   "rotulo": "Lei 14.133/2021, art. 40, V, \"b\"",
+   "texto": "do parcelamento, quando for tecnicamente viável e economicamente vantajoso;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-V-c",
+   "rotulo": "Lei 14.133/2021, art. 40, V, \"c\"",
+   "texto": "da responsabilidade fiscal, mediante a comparação da despesa estimada com a prevista no orçamento.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p1",
+   "rotulo": "Lei 14.133/2021, art. 40, § 1º",
+   "texto": "O termo de referência deverá conter os elementos previstos no inciso XXIII do caput do art. 6º desta Lei, além das seguintes informações:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p1-I",
+   "rotulo": "Lei 14.133/2021, art. 40, § 1º, I",
+   "texto": "especificação do produto, preferencialmente conforme catálogo eletrônico de padronização, observados os requisitos de qualidade, rendimento, compatibilidade, durabilidade e segurança;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p1-II",
+   "rotulo": "Lei 14.133/2021, art. 40, § 1º, II",
+   "texto": "indicação dos locais de entrega dos produtos e das regras para recebimentos provisório e definitivo, quando for o caso;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p1-III",
+   "rotulo": "Lei 14.133/2021, art. 40, § 1º, III",
+   "texto": "especificação da garantia exigida e das condições de manutenção e assistência técnica, quando for o caso.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p2",
+   "rotulo": "Lei 14.133/2021, art. 40, § 2º",
+   "texto": "Na aplicação do princípio do parcelamento, referente às compras, deverão ser considerados:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p2-I",
+   "rotulo": "Lei 14.133/2021, art. 40, § 2º, I",
+   "texto": "a viabilidade da divisão do objeto em lotes;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p2-II",
+   "rotulo": "Lei 14.133/2021, art. 40, § 2º, II",
+   "texto": "o aproveitamento das peculiaridades do mercado local, com vistas à economicidade, sempre que possível, desde que atendidos os parâmetros de qualidade; e",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p2-III",
+   "rotulo": "Lei 14.133/2021, art. 40, § 2º, III",
+   "texto": "o dever de buscar a ampliação da competição e de evitar a concentração de mercado.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p3",
+   "rotulo": "Lei 14.133/2021, art. 40, § 3º",
+   "texto": "O parcelamento não será adotado quando:",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p3-I",
+   "rotulo": "Lei 14.133/2021, art. 40, § 3º, I",
+   "texto": "a economia de escala, a redução de custos de gestão de contratos ou a maior vantagem na contratação recomendar a compra do item do mesmo fornecedor;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p3-II",
+   "rotulo": "Lei 14.133/2021, art. 40, § 3º, II",
+   "texto": "o objeto a ser contratado configurar sistema único e integrado e houver a possibilidade de risco ao conjunto do objeto pretendido;",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  },
+  {
+   "id": "L14133.art40-p3-III",
+   "rotulo": "Lei 14.133/2021, art. 40, § 3º, III",
+   "texto": "o processo de padronização ou de escolha de marca levar a fornecedor exclusivo.",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art40"
+  }
+ ]
+}
