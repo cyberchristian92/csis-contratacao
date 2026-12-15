@@ -11,7 +11,7 @@ descartadas automaticamente e parágrafos sem fonte ficam destacados para revis�
 
 ```bash
 npm install
-cp .env.example .env.local   # preencha AI_GATEWAY_API_KEY, ou use `vercel env pull`
+cp .env.example .env.local   # preencha GOOGLE_GENERATIVE_AI_API_KEY (Gemini grátis) ou outra chave
 npm run dev
 ```
 
@@ -24,18 +24,22 @@ npm test          # vitest
 npm run typecheck
 ```
 
+## Módulos
+
+| Rota | O que faz | Dados |
+|---|---|---|
+| `/gerar` | DFD, ETP, TR e Mapa de Riscos com citação verificada | IA + base da Lei 14.133 (`data/lei14133.json`) |
+| `/precos` | Pesquisa de preços com saneamento estatístico (IN 65/2021) | API pública do Compras.gov.br (`/api/precos`) |
+| `/processos`, `/contratos`, `/auditoria` | Acompanhamento e trilha com hash SHA-256 | Salvo no navegador (localStorage) por enquanto |
+| `/proposta`, `/prototipo` | Proposta IOEPA e protótipo navegável originais do Bryan | Estático (`public/`) |
+
 ## Hospedagem
 
-Vercel (projeto `csis-contrata`, região gru1). A IA passa pelo Vercel AI Gateway, que autentica
-por OIDC dentro da Vercel; o modelo padrão fica em `CONTRATA_MODELO`.
+Vercel (projeto `csis-contratacoes`, região gru1, plano grátis). A IA usa a primeira chave encontrada:
+`AI_GATEWAY_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY` ou `GROQ_API_KEY` (veja `lib/provedor.ts`).
+Cada push no GitHub publica sozinho.
 
-## Estrutura
+## Commits
 
-| Caminho | O que é |
-|---|---|
-| `data/lei14133.json` | Dispositivos da Lei 14.133 com texto literal e link para o Planalto |
-| `lib/artefatos.ts` | Estrutura de DFD, ETP, TR e Mapa de Riscos, com a base legal de cada seção |
-| `lib/busca.ts` | Busca BM25 na base legal |
-| `lib/gerar.ts` | Montagem do prompt e chamada ao modelo |
-| `lib/citacoes.ts` | Verificação das citações devolvidas pelo modelo |
-| `app/gerar` | Tela de geração, revisão e exportação |
+A Vercel só publica commits cujo e-mail de autor está ligado a uma conta do GitHub. No Mac, configure
+uma vez: `git config --global user.email "<seu e-mail do GitHub>"`.
