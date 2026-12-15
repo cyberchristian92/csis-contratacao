@@ -33,3 +33,14 @@ describe("busca", () => {
     expect(ids[0]).toBe("L14133.art23-p1-I");
   });
 });
+
+describe("lei completa", () => {
+  it("tem todos os artigos de 1 a 194", () => {
+    const arts = new Set(DISPOSITIVOS.map((d) => d.id.match(/^L14133\.art(\d+)/)?.[1]).filter(Boolean).map(Number));
+    for (let i = 1; i <= 194; i++) expect(arts.has(i), `art. ${i}`).toBe(true);
+  });
+
+  it("marca valores em reais como sujeitos à atualização do art. 182", () => {
+    expect(buscarDispositivo("L14133.art75-II")?.observacao).toMatch(/art\. 182/);
+  });
+});

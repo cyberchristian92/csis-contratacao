@@ -15,12 +15,11 @@ type Props = {
   artefatos: Artefato[];
   campos: Campo[];
   modelos: Modelo[];
-  dispositivos: Record<string, Dispositivo>;
 };
 
 const CHAVE_RASCUNHO = "contrata:rascunho";
 
-export default function Gerador({ artefatos, campos, modelos, dispositivos }: Props) {
+export default function Gerador({ artefatos, campos, modelos }: Props) {
   const params = useSearchParams();
   const inicial = (params.get("tipo") as TipoArtefato) || "etp";
   const [tipo, setTipo] = useState<TipoArtefato>(artefatos.some((a) => a.tipo === inicial) ? inicial : "etp");
@@ -65,6 +64,7 @@ export default function Gerador({ artefatos, campos, modelos, dispositivos }: Pr
     }
   }
 
+  const dispositivos: Record<string, Dispositivo> = resultado?.citados ?? {};
   const todasRevisadas = resultado ? art.secoes.every((s) => revisadas[s.id]) : false;
   const orgao = dados.orgao ?? "";
 
@@ -237,6 +237,7 @@ function Paragrafo({
                     <>
                       <b className="block">{dispositivos[f]?.rotulo}</b>
                       <span className="mt-1 block">“{dispositivos[f]?.texto}”</span>
+                      {dispositivos[f]?.observacao && <span className="mt-1 block text-amber-700">{dispositivos[f]?.observacao}</span>}
                       <a className="mt-2 block text-rio underline" href={dispositivos[f]?.url} target="_blank" rel="noreferrer">Abrir no Planalto</a>
                     </>
                   ) : (

@@ -81,7 +81,12 @@ export async function gerarArtefato(entrada: Entrada) {
     tokens: usage?.totalTokens ?? null,
   };
   const hash = await sha256(JSON.stringify({ tipo: entrada.tipo, secoes, registro }));
-  return { tipo: entrada.tipo, secoes, pendencias: object.pendencias, relatorio, registro, hash, fatos };
+  const citados: Record<string, Dispositivo> = {};
+  for (const id of secoes.flatMap((s) => s.paragrafos.flatMap((p) => p.fontes))) {
+    const d = buscarDispositivo(id);
+    if (d) citados[id] = d;
+  }
+  return { tipo: entrada.tipo, secoes, pendencias: object.pendencias, relatorio, registro, hash, fatos, citados };
 }
 
 export type ResultadoGeracao = Awaited<ReturnType<typeof gerarArtefato>>;

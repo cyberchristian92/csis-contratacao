@@ -19,6 +19,7 @@ export default function BaseLegal() {
               <a href={d.url} target="_blank" rel="noreferrer" className="text-xs text-rio underline">Planalto</a>
             </div>
             <p className="mt-1 text-sm text-slate-700">{d.texto}</p>
+            {d.observacao && <p className="mt-1 text-xs text-amber-700">{d.observacao}</p>}
           </li>
         ))}
       </ul>

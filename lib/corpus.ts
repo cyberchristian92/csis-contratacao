@@ -5,6 +5,7 @@ export type Dispositivo = {
   rotulo: string;
   texto: string;
   url: string;
+  observacao?: string;
 };
 
 export const FONTE_LEI = { nome: lei.fonte, url: lei.url, coletadoEm: lei.coletadoEm };
