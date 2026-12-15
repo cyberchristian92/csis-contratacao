@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSIS Contrata+ | Protótipo</title><link rel="icon" href="/logo-csis.jpg"><style>.back{position:fixed;left:12px;bottom:12px;font-size:11px;color:#9fb3c8;text-decoration:none}</style>
+<style>
+  :root{
+    --ink:#0d1b2a; --ink2:#43526b; --mute:#7a879c; --line:#e3e8ef; --bg:#f5f7fa; --card:#fff;
+    --brand:#1d8fb8; --brand2:#0f6a8c; --brandBg:#e5f5fb;
+    --warn:#b45309; --warnBg:#fef3e2; --bad:#b42318; --badBg:#fdecea; --info:#1d4ed8; --infoBg:#e8efff;
+  }
+  *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+  aside{background:#0d1b2a;color:#cfd8e6;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:17px;padding:4px 10px 18px}
+  .logo .mk{width:40px;height:40px;border-radius:8px;object-fit:cover}
+  .logo small{display:block;font-weight:400;font-size:11px;color:#8fa0b8}
+  nav button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:8px;color:#cfd8e6}
+  nav button:hover{background:#1b2a42} nav button.on{background:var(--brand);color:#fff}
+  .navsec{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6f819c;padding:14px 12px 4px}
+  .who{margin-top:auto;border-top:1px solid #22324d;padding:12px 10px 0;font-size:12px}
+  .who b{color:#fff;display:block;font-size:13px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600}
+  .ok{background:var(--brandBg);color:var(--brand2)} .wa{background:var(--warnBg);color:var(--warn)} .bd{background:var(--badBg);color:var(--bad)} .in{background:var(--infoBg);color:var(--info)}
+  main{padding:22px 28px;overflow:auto}
+  header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  h1{font-size:21px;margin:0} .sub{color:var(--mute);font-size:13px}
+  .btn{all:unset;cursor:pointer;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .grid{display:grid;gap:14px} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:1.5fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card h3{margin:0 0 10px;font-size:14px}
+  .kpi .v{font-size:26px;font-weight:700} .kpi .l{color:var(--mute);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px} th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 8px;border-bottom:1px solid var(--line)} tr:last-child td{border-bottom:none}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden} .bar i{display:block;height:100%;background:var(--brand)}
+  .steps{display:flex;gap:6px;flex-wrap:wrap} .st{padding:5px 10px;border-radius:7px;font-size:12px;background:var(--line);color:var(--ink2)}
+  .st.done{background:var(--brandBg);color:var(--brand2)} .st.now{background:var(--brand);color:#fff}
+  .doc{font-family:Georgia,serif;font-size:14px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 28px;max-height:460px;overflow:auto}
+  .doc h4{font-family:"Segoe UI",sans-serif;margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+  .cite{font-family:"Segoe UI",sans-serif;font-size:11px;background:var(--infoBg);color:var(--info);padding:1px 6px;border-radius:5px;white-space:nowrap}
+  .unv{background:var(--warnBg);border-bottom:2px dashed var(--warn)}
+  .chk li{list-style:none;padding:5px 0;display:flex;gap:8px} .chk{padding:0;margin:0}
+  .mono{font-family:Consolas,monospace;font-size:12px;color:var(--ink2)}
+  .chain{display:flex;flex-direction:column;gap:0}
+  .ev{display:grid;grid-template-columns:20px 1fr;gap:12px}
+  .ev .dot{width:12px;height:12px;border-radius:50%;background:var(--brand);margin-top:5px;position:relative}
+  .ev .dot::after{content:"";position:absolute;left:5px;top:14px;width:2px;height:62px;background:var(--line)}
+  .ev:last-child .dot::after{display:none}
+  .ev .body{padding-bottom:16px}
+  .seal{display:flex;gap:10px;align-items:center;background:var(--brandBg);border:1px solid #b5e1f1;color:var(--brand2);padding:10px 14px;border-radius:10px;font-weight:600}
+  .ai{background:linear-gradient(180deg,#eef9fd,#fff);border:1px solid #c3e6f3}
+  .msg{background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px}
+  .msg.me{background:var(--brand);color:#fff;margin-left:40px}
+  input.s{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  .view{display:none} .view.on{display:block}
+  .tag{font-size:11px;color:var(--mute)}
+  .proto{position:fixed;right:12px;bottom:12px;background:var(--ink);color:#fff;font-size:11px;padding:5px 10px;border-radius:6px;opacity:.75}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><img src="/logo-csis.jpg" alt="CSIS" class="mk"><div>CSIS Contrata+<small>Contratações seguras com IA</small></div></div>
+    <nav>
+      <div class="navsec">Visão geral</div>
+      <button class="on" data-v="painel">▦ Painel</button>
+      <button data-v="processo">▤ Processos</button>
+      <div class="navsec">Planejamento</div>
+      <button data-v="editor">✎ Artefatos com IA</button>
+      <button data-v="precos">$ Pesquisa de preços</button>
+      <div class="navsec">Execução</div>
+      <button data-v="contratos">⧉ Contratos</button>
+      <div class="navsec">Segurança</div>
+      <button data-v="auditoria">⛨ Auditoria e versões</button>
+    </nav>
+    <div class="who"><b>Ana Ribeiro</b>Agente de Contratação · IOEPA<br><span class="pill ok" style="margin-top:6px">🔒 MFA ativo · ICP-Brasil</span></div>
+  </aside>
+
+  <main>
+    <!-- PAINEL -->
+    <section class="view on" id="painel">
+      <header class="top"><div><h1>Painel de contratações</h1><div class="sub">IOEPA · Exercício 2027 · atualizado há 2 min</div></div>
+        <button class="btn" data-go="editor">+ Nova contratação</button></header>
+      <div class="grid g4">
+        <div class="card kpi"><div class="l">Processos em andamento</div><div class="v">27</div><span class="pill in">6 na fase de ETP</span></div>
+        <div class="card kpi"><div class="l">Tempo médio DFD → Edital</div><div class="v">11 dias</div><span class="pill ok">▼ 64% vs. 2026</span></div>
+        <div class="card kpi"><div class="l">Contratos vigentes</div><div class="v">42</div><span class="pill wa">3 vencem em 60 dias</span></div>
+        <div class="card kpi"><div class="l">Integridade da trilha</div><div class="v">100%</div><span class="pill ok">✓ cadeia verificada hoje 03:00</span></div>
+      </div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h3>Processos por fase</h3>
+          <table><tr><th>Processo</th><th>Objeto</th><th>Fase</th><th>Prazo</th><th>Progresso</th></tr>
+            <tr><td class="mono">2027/014</td><td>Papel offset 75g</td><td><span class="pill in">ETP</span></td><td>3 dias</td><td style="width:110px"><div class="bar"><i style="width:35%"></i></div></td></tr>
+            <tr><td class="mono">2027/011</td><td>Manutenção de impressoras rotativas</td><td><span class="pill in">TR</span></td><td>5 dias</td><td><div class="bar"><i style="width:55%"></i></div></td></tr>
+            <tr><td class="mono">2027/009</td><td>Licença de software editorial</td><td><span class="pill wa">Parecer jurídico</span></td><td><b style="color:var(--bad)">atrasado 1d</b></td><td><div class="bar"><i style="width:70%"></i></div></td></tr>
+            <tr><td class="mono">2027/006</td><td>Serviço de vigilância</td><td><span class="pill ok">Edital publicado (PNCP)</span></td><td>–</td><td><div class="bar"><i style="width:90%"></i></div></td></tr>
+          </table></div>
+        <div class="card"><h3>Alertas</h3>
+          <ul class="chk">
+            <li><span class="pill bd">!</span> Contrato 031/2025 (limpeza) vence em 18 dias. Iniciar prorrogação (art. 107)</li>
+            <li><span class="pill wa">!</span> Garantia contratual do contrato 019/2026 expira em 30 dias</li>
+            <li><span class="pill wa">!</span> ETP 2027/014: 2 itens obrigatórios do art. 18, §1º, pendentes</li>
+            <li><span class="pill in">i</span> Nova orientação AGU incorporada à base normativa (ontem)</li>
+          </ul></div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="view" id="processo">
+      <header class="top"><div><h1>Processo 2027/014: Papel offset 75g</h1><div class="sub">Pregão eletrônico · Valor estimado R$ 386.400,00 · Requisitante: Gerência Gráfica</div></div>
+        <button class="btn ghost" data-go="auditoria">Ver trilha de auditoria</button></header>
+      <div class="card"><h3>Fluxo</h3>
+        <div class="steps"><span class="st done">✓ DFD</span><span class="st done">✓ Pesquisa de preços</span><span class="st now">ETP</span><span class="st">Mapa de riscos</span><span class="st">TR</span><span class="st">Parecer jurídico</span><span class="st">Edital</span><span class="st">PNCP</span><span class="st">Contrato</span></div></div>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="card"><h3>Artefatos</h3><table>
+          <tr><td>DFD</td><td><span class="pill ok">v3 · assinado</span></td></tr>
+          <tr><td>Relatório de preços</td><td><span class="pill ok">v2 · assinado</span></td></tr>
+          <tr><td>ETP</td><td><span class="pill wa">v5 · rascunho</span></td></tr></table></div>
+        <div class="card"><h3>Responsáveis</h3><table>
+          <tr><td>Requisitante</td><td>Carlos M.</td></tr><tr><td>Planejamento</td><td>Ana R.</td></tr><tr><td>Jurídico</td><td>Dra. Lúcia P.</td></tr><tr><td>Autoridade</td><td>Presidente</td></tr></table></div>
+        <div class="card"><h3>Segurança do processo</h3><ul class="chk">
+          <li>🔒 Acesso restrito a 6 pessoas</li><li>✓ 2 assinaturas ICP-Brasil válidas</li><li>✓ 48 eventos na trilha, cadeia íntegra</li><li>⏱ Último carimbo do tempo: hoje 03:00</li></ul></div>
+      </div>
+    </section>
+
+    <!-- EDITOR -->
+    <section class="view" id="editor">
+      <header class="top"><div><h1>ETP: Papel offset 75g <span class="pill wa">v5 · rascunho</span></h1><div class="sub">Gerado com IA · revisão humana obrigatória antes da assinatura</div></div>
+        <div style="display:flex;gap:8px"><button class="btn ghost" data-go="auditoria">Comparar v4 ↔ v5</button><button class="btn" id="sign">Assinar com ICP-Brasil</button></div></header>
+      <div class="grid g2">
+        <div class="doc">
+          <h4>1. Descrição da necessidade</h4>
+          A Imprensa Oficial do Estado do Pará necessita de papel offset 75g/m² para a impressão do Diário Oficial e de publicações institucionais, com consumo médio de 1.840 resmas/mês nos últimos 12 meses <span class="cite">DFD 2027/014 v3</span>.
+          <h4>2. Previsão no PCA</h4>
+          A demanda consta do item 37 do Plano de Contratações Anual 2027 <span class="cite">PCA 2027 · item 37</span>, conforme exigido pelo <span class="cite">Lei 14.133, art. 18, §1º, II</span>.
+          <h4>3. Estimativa de quantidades</h4>
+          Estima-se 22.080 resmas para 12 meses, com base na série histórica de consumo.
+          <h4>4. Levantamento de mercado</h4>
+          Foram analisadas 14 contratações similares no PNCP <span class="cite">Relatório de preços v2</span>. <span class="unv">Há tendência de alta de 8% no preço da celulose para o 1º semestre.</span>
+          <h4>5. Parcelamento</h4>
+          Recomenda-se adjudicação por item, sendo o objeto divisível <span class="cite">Súmula 247/TCU</span> <span class="cite">Lei 14.133, art. 40, V, b</span>.
+        </div>
+        <div>
+          <div class="card ai"><h3>✦ Assistente CSIS</h3>
+            <div class="msg me">Inclua a justificativa de parcelamento.</div>
+            <div class="msg">Incluí a seção 5 com fundamento na Súmula 247/TCU e no art. 40, V, b. <b>Atenção:</b> o trecho destacado em amarelo na seção 4 não tem fonte verificada. Quer que eu busque uma referência ou remova?</div>
+            <input class="s" placeholder="Pergunte ou peça uma alteração…">
+            <div class="tag" style="margin-top:8px">Modelo e fontes registrados na trilha · dados do órgão não são usados para treino</div></div>
+          <div class="card" style="margin-top:14px"><h3>Checklist art. 18, §1º</h3><ul class="chk">
+            <li>✅ I: Descrição da necessidade</li><li>✅ II: Previsão no PCA</li><li>✅ IV: Estimativa de quantidades</li><li>✅ V: Levantamento de mercado</li>
+            <li>⚠️ VI: Estimativa do valor <span class="tag">pendente</span></li><li>✅ VIII: Justificativa de parcelamento</li><li>⚠️ XIII: Posicionamento conclusivo <span class="tag">pendente</span></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREÇOS -->
+    <section class="view" id="precos">
+      <header class="top"><div><h1>Pesquisa de preços: Papel offset 75g (resma)</h1><div class="sub">Fontes oficiais · memória de cálculo automática</div></div><button class="btn">Gerar relatório (PDF/A)</button></header>
+      <div class="grid g4">
+        <div class="card kpi"><div class="l">Cotações válidas</div><div class="v">14</div><span class="pill bd">2 descartadas</span></div>
+        <div class="card kpi"><div class="l">Mediana</div><div class="v">R$ 17,50</div></div>
+        <div class="card kpi"><div class="l">Média saneada</div><div class="v">R$ 17,49</div></div>
+        <div class="card kpi"><div class="l">Valor estimado (22.080 un.)</div><div class="v">R$ 386,4 mil</div></div>
+      </div>
+      <div class="card" style="margin-top:14px"><table>
+        <tr><th>Fonte</th><th>Órgão / fornecedor</th><th>Data</th><th>Preço unit.</th><th>Situação</th></tr>
+        <tr><td>PNCP</td><td>Imprensa Oficial (outro estado)</td><td>08/2026</td><td>R$ 17,10</td><td><span class="pill ok">válida</span></td></tr>
+        <tr><td>PNCP</td><td>Assembleia Legislativa (outro estado)</td><td>10/2026</td><td>R$ 18,20</td><td><span class="pill ok">válida</span></td></tr>
+        <tr><td>Painel de Preços</td><td>Órgão federal</td><td>09/2026</td><td>R$ 16,90</td><td><span class="pill ok">válida</span></td></tr>
+        <tr><td>Fornecedor</td><td>Cotação direta (e-mail anexado, hash ✓)</td><td>11/2026</td><td>R$ 17,80</td><td><span class="pill ok">válida</span></td></tr>
+        <tr><td>PNCP</td><td>Prefeitura (outro estado)</td><td>03/2026</td><td>R$ 29,90</td><td><span class="pill bd">excessivo</span></td></tr>
+        <tr><td>Site</td><td>Varejo on-line</td><td>12/2026</td><td>R$ 9,40</td><td><span class="pill bd">inexequível</span></td></tr></table></div>
+    </section>
+
+    <!-- CONTRATOS -->
+    <section class="view" id="contratos">
+      <header class="top"><div><h1>Execução contratual</h1><div class="sub">Vigência, garantias, medições, fiscalização e aditivos</div></div><button class="btn">Gerar relatório de fiscalização</button></header>
+      <div class="card"><table>
+        <tr><th>Contrato</th><th>Objeto</th><th>Fiscal</th><th>Vigência</th><th>Saldo</th><th>Status</th></tr>
+        <tr><td class="mono">031/2025</td><td>Limpeza e conservação</td><td>João S.</td><td>até 02/01/2027</td><td>12%</td><td><span class="pill bd">vence em 18 dias</span></td></tr>
+        <tr><td class="mono">019/2026</td><td>Manutenção predial</td><td>Paula C.</td><td>até 05/2027</td><td>48%</td><td><span class="pill wa">garantia expira em 30d</span></td></tr>
+        <tr><td class="mono">024/2026</td><td>Tinta para impressão</td><td>Marcos T.</td><td>até 08/2027</td><td>61%</td><td><span class="pill ok">regular</span></td></tr>
+        <tr><td class="mono">027/2026</td><td>Link de internet</td><td>Rita L.</td><td>até 10/2027</td><td>74%</td><td><span class="pill wa">2 ocorrências abertas</span></td></tr></table></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h3>Diário do fiscal: Contrato 027/2026</h3><ul class="chk">
+          <li><span class="pill wa">ocorrência</span> 09/12: indisponibilidade de 6 h. Foto e log anexados <span class="mono">sha256:9f2c…a1</span></li>
+          <li><span class="pill wa">ocorrência</span> 02/12: atraso na abertura de chamado</li>
+          <li><span class="pill ok">ateste</span> 30/11: medição de novembro atestada · assinatura ICP ✓</li></ul></div>
+        <div class="card"><h3>Ações sugeridas pela IA</h3><ul class="chk">
+          <li>✦ Notificar a contratada (rito do art. 158) sobre as 2 ocorrências</li>
+          <li>✦ Aplicar glosa prevista na cláusula 9.2 (SLA)</li>
+          <li>✦ Iniciar prorrogação do 031/2025: requisitos do art. 107 verificados</li></ul></div>
+      </div>
+    </section>
+
+    <!-- AUDITORIA -->
+    <section class="view" id="auditoria">
+      <header class="top"><div><h1>Auditoria, versões e não repúdio</h1><div class="sub">Processo 2027/014 · trilha append-only com cadeia de hashes</div></div>
+        <button class="btn ghost">Exportar para TCE-PA (JSON + PDF/A)</button></header>
+      <div class="seal">⛨ Cadeia íntegra: 48 eventos verificados · raiz ancorada com carimbo do tempo ICP-Brasil em 15/12/2026 03:00:02</div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h3>Trilha de eventos</h3>
+          <div class="chain">
+            <div class="ev"><div class="dot"></div><div class="body"><b>ETP v5 editado</b> · Ana Ribeiro · 15/12 14:22<br><span class="tag">Seção 5 inserida pela IA (modelo registrado) e aceita pela usuária</span><br><span class="mono">hash 7c1e…f04b ← prev 3a9d…77c2</span></div></div>
+            <div class="ev"><div class="dot"></div><div class="body"><b>Prompt de IA registrado</b> · Ana Ribeiro · 15/12 14:21<br><span class="tag">"Inclua a justificativa de parcelamento" · 2 fontes citadas</span><br><span class="mono">hash 3a9d…77c2 ← prev e810…5b19</span></div></div>
+            <div class="ev"><div class="dot"></div><div class="body"><b>Relatório de preços v2 assinado</b> · Carlos M. · 14/12 10:05<br><span class="tag">ICP-Brasil A3 · carimbo do tempo · IP 10.0.4.18</span><br><span class="mono">hash e810…5b19 ← prev 52bb…0c3e</span></div></div>
+            <div class="ev"><div class="dot"></div><div class="body"><b>Acesso concedido</b> · Admin · 12/12 09:40<br><span class="tag">Dra. Lúcia P. adicionada como Jurídico</span><br><span class="mono">hash 52bb…0c3e ← prev 0d47…9e21</span></div></div>
+          </div></div>
+        <div class="card"><h3>Comparar versões do ETP</h3>
+          <table><tr><th>Versão</th><th>Autor</th><th>Data</th><th>Estado</th></tr>
+            <tr><td>v5</td><td>Ana R.</td><td>15/12</td><td><span class="pill wa">rascunho</span></td></tr>
+            <tr><td>v4</td><td>Ana R.</td><td>14/12</td><td><span class="pill in">revisado</span></td></tr>
+            <tr><td>v3</td><td>IA + Ana R.</td><td>13/12</td><td><span class="pill in">revisado</span></td></tr></table>
+          <div class="doc" style="margin-top:12px;padding:14px 16px;font-size:13px">
+            <div style="background:#fdecea;text-decoration:line-through">5. Não se aplica parcelamento.</div>
+            <div style="background:#e6f4f0">5. Recomenda-se adjudicação por item, sendo o objeto divisível (Súmula 247/TCU; art. 40, V, b).</div>
+          </div>
+          <div class="tag" style="margin-top:8px">Diferença v4 → v5 · nenhuma versão é sobrescrita · restauração possível</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="proto">Protótipo navegável · dados fictícios · <a href="/gerar" target="_top" style="color:#7fd3f0">usar o gerador real →</a></div><a class="back" href="/proposta">← Voltar à proposta</a>
+<script>
+  const show = v => {
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === v));
+    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  };
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+  if (location.hash && document.getElementById(location.hash.slice(1))) show(location.hash.slice(1));
+  document.getElementById('sign').onclick = () => alert('Protótipo: aqui abriria a assinatura ICP-Brasil/gov.br.\nA assinatura fica vinculada ao hash exato da v5 + carimbo do tempo.');
+</script>
+</body>
+</html>
