@@ -70,13 +70,16 @@ export default function Inicio() {
       <section className="bg-marinho text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 md:grid-cols-[1.15fr_1fr]">
           <div>
-            <span className="rounded-full border border-[#22324d] px-3 py-1 text-xs text-[#8fa0b8]">Lei 14.133/2021 · IA com cibersegurança</span>
-            <h1 className="mt-5 text-4xl font-bold leading-tight md:text-[44px]">
-              Seus artefatos de contratação em minutos, <span className="text-[#7fd3f0]">com a fonte de cada parágrafo</span>.
+            <span className="rounded-full border border-[#22324d] px-3 py-1 text-xs text-[#8fa0b8]">IA para contratações públicas · feita por especialistas em cibersegurança</span>
+            <h1 className="mt-5 text-4xl font-bold leading-tight md:text-[46px]">
+              Do DFD ao Termo de Referência <span className="text-[#7fd3f0]">em minutos, não em semanas</span>.
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] text-[#cfd8e6]">
-              DFD, ETP, Mapa de Riscos e Termo de Referência redigidos por IA e conferidos contra a lei, linha por linha.
-              O que não tem fundamento aparece destacado antes de chegar ao jurídico.
+            <p className="mt-4 text-lg font-semibold text-white">
+              Cada citação conferida na Lei 14.133. Cada documento com hash, revisão humana e dados no Brasil.
+            </p>
+            <p className="mt-3 max-w-xl text-[15px] text-[#cfd8e6]">
+              O copiloto da CSIS redige DFD, ETP com os 13 elementos legais, Mapa de Riscos e TR. Descarta citação inventada,
+              destaca o que não tem fonte e entrega ao jurídico um rascunho que se defende sozinho.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/gerar?tipo=etp" className="rounded-lg bg-rio px-5 py-2.5 font-semibold hover:bg-rio-escuro">Gerar um ETP agora</Link>
@@ -136,7 +139,7 @@ export default function Inicio() {
       {/* Diferencial */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <p className="text-xs font-semibold uppercase tracking-widest text-rio">Por que a CSIS</p>
-        <h2 className="mt-2 max-w-3xl text-3xl font-bold">IA genérica escreve bonito. Contratação pública precisa escrever certo.</h2>
+        <h2 className="mt-2 max-w-3xl text-3xl font-bold">IA genérica escreve bonito. Contratação pública precisa escrever certo, e provar de onde tirou.</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-linha p-5">
             <h3 className="font-semibold text-tinta-2">Assistente de IA comum</h3>
@@ -186,9 +189,9 @@ export default function Inicio() {
       <section id="seguranca" className="bg-marinho text-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#7fd3f0]">Cibersegurança de verdade</p>
-          <h2 className="mt-2 max-w-3xl text-3xl font-bold">Feito por uma empresa de segurança da informação, não só de software</h2>
+          <h2 className="mt-2 max-w-3xl text-3xl font-bold">Rapidez não pode custar a segurança do processo</h2>
           <p className="mt-3 max-w-2xl text-[15px] text-[#cfd8e6]">
-            A CSIS nasceu da cibersegurança. Por isso o produto trata documento público como evidência: íntegro, rastreável e protegido.
+            A CSIS é uma empresa de cibersegurança. Por isso o Contrata+ trata cada documento público como evidência: íntegro, rastreável e protegido contra adulteração e vazamento.
             Abaixo, o que já funciona hoje e o que está no roteiro de implantação.
           </p>
           <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -251,9 +254,9 @@ export default function Inicio() {
       {/* Chamada final */}
       <section className="bg-marinho text-white">
         <div className="mx-auto max-w-6xl px-4 py-14 text-center">
-          <h2 className="text-3xl font-bold">Teste com um processo real do seu órgão</h2>
+          <h2 className="text-3xl font-bold">Seu próximo ETP pode ficar pronto antes do café esfriar</h2>
           <p className="mx-auto mt-3 max-w-xl text-[15px] text-[#cfd8e6]">
-            Gere um ETP agora na demonstração, ou veja como fica o sistema completo com painel, contratos e auditoria.
+            Teste agora com dados fictícios ou públicos, sem cadastro. Ou veja o sistema completo, com painel, contratos e auditoria.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link href="/gerar?tipo=etp" className="rounded-lg bg-rio px-5 py-2.5 font-semibold hover:bg-rio-escuro">Gerar um ETP agora</Link>
