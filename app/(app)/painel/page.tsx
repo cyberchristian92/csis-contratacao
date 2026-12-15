@@ -1,69 +1,228 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { LISTA_ARTEFATOS } from "@/lib/artefatos";
-import { DISPOSITIVOS } from "@/lib/corpus";
-
-const FLUXO: [string, "real" | "demo" | "breve"][] = [
-  ["DFD", "real"],
-  ["Pesquisa de preços", "demo"],
-  ["ETP", "real"],
-  ["Mapa de riscos", "real"],
-  ["TR", "real"],
-  ["Parecer jurídico", "breve"],
-  ["Edital", "breve"],
-  ["PNCP", "breve"],
-  ["Contrato", "demo"],
-];
+import { ETAPAS_FLUXO } from "@/lib/armazenamento";
+import { moeda } from "@/lib/precos";
+import { verificarCadeia, type ResultadoVerificacaoCadeia } from "@/lib/trilha";
+import { useWorkspace } from "../workspace-provider";
 
 export default function Painel() {
+  const { ws, carregado, definirProcessoAtivo } = useWorkspace();
+  const [integridade, setIntegridade] = useState<ResultadoVerificacaoCadeia | null>(null);
+
+  useEffect(() => {
+    if (ws) verificarCadeia(ws.trilha).then(setIntegridade);
+  }, [ws]);
+
+  if (!carregado || !ws) {
+    return <div className="p-6 text-sm text-mudo">Carregando painel de contratações…</div>;
+  }
+
+  const hoje = new Date();
+  const contratosVencendo = ws.contratos.filter((c) => {
+    const dias = Math.ceil((new Date(c.vigenciaFim).getTime() - hoje.getTime()) / 86_400_000);
+    return dias <= 60;
+  });
+  const totalOcorrencias = ws.contratos.reduce(
+    (n, c) => n + c.diario.filter((d) => d.tipo === "ocorrencia").length,
+    0,
+  );
+  const processoAtivo = ws.processos.find((p) => p.id === ws.processoAtivoId) ?? ws.processos[0];
+
   return (
-    <div>
-      <header className="mb-4.5 flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-4">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-[21px] font-bold">Painel de contratações</h1>
-          <div className="text-[13px] text-mudo">Planejamento da Lei 14.133/2021 com IA que cita a fonte de cada trecho</div>
+          <div className="text-[13px] text-mudo">
+            Ciclo completo da Lei nº 14.133/2021 · dados iniciais marcados como exemplo editável
+          </div>
         </div>
-        <Link href="/gerar" className="rounded-lg bg-rio px-3.5 py-2 font-semibold text-white hover:bg-rio-escuro">+ Nova contratação</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/precos" className="rounded-lg border border-linha bg-white px-3.5 py-2 text-sm font-semibold hover:border-rio">
+            $ Pesquisar preços
+          </Link>
+          <Link href="/gerar" className="rounded-lg bg-rio px-3.5 py-2 text-sm font-semibold text-white hover:bg-rio-escuro">
+            + Gerar artefato com IA
+          </Link>
+        </div>
       </header>
 
+      {/* KPIs reais do workspace */}
       <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        {LISTA_ARTEFATOS.map((a) => (
-          <Link key={a.tipo} href={`/gerar?tipo=${a.tipo}`} className="rounded-xl border border-linha bg-white p-4 hover:border-rio">
-            <div className="text-xs text-mudo">{a.sigla}</div>
-            <div className="mt-0.5 text-[17px] font-bold">{a.nome}</div>
-            <p className="mt-1.5 text-[13px] text-tinta-2">{a.descricao}</p>
-            <span className="mt-2 inline-flex rounded-full bg-rio-claro px-2 py-0.5 text-[11px] font-semibold text-rio-escuro">Gerar com IA →</span>
-          </Link>
-        ))}
+        <div className="rounded-xl border border-linha bg-white p-4">
+          <div className="text-xs text-mudo">Processos cadastrados</div>
+          <div className="mt-1 text-2xl font-bold">{ws.processos.length}</div>
+          <span className="mt-1.5 inline-flex rounded-full bg-[#e8efff] px-2 py-0.5 text-[11px] font-semibold text-[#1d4ed8]">
+            {ws.versoes.length} versões registradas
+          </span>
+        </div>
+        <div className="rounded-xl border border-linha bg-white p-4">
+          <div className="text-xs text-mudo">Valor em planejamento</div>
+          <div className="mt-1 text-2xl font-bold">
+            {moeda(ws.processos.reduce((s, p) => s + (p.valorEstimado || 0), 0))}
+          </div>
+          <span className="mt-1.5 inline-flex rounded-full bg-rio-claro px-2 py-0.5 text-[11px] font-semibold text-rio-escuro">
+            Base Compras.gov.br / PNCP
+          </span>
+        </div>
+        <div className="rounded-xl border border-linha bg-white p-4">
+          <div className="text-xs text-mudo">Contratos vigentes</div>
+          <div className="mt-1 text-2xl font-bold">{ws.contratos.length}</div>
+          <span className={`mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${contratosVencendo.length ? "bg-alerta text-alerta-borda" : "bg-rio-claro text-rio-escuro"}`}>
+            {contratosVencendo.length} vencem em até 60d · {totalOcorrencias} ocorrência(s)
+          </span>
+        </div>
+        <Link href="/auditoria" className="rounded-xl border border-linha bg-white p-4 hover:border-rio">
+          <div className="text-xs text-mudo">Integridade da trilha</div>
+          <div className="mt-1 text-2xl font-bold">
+            {integridade ? (integridade.integra ? "100%" : "ALERTA") : "…"}
+          </div>
+          <span className={`mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${integridade?.integra !== false ? "bg-rio-claro text-rio-escuro" : "bg-red-100 text-red-700"}`}>
+            {integridade ? `${integridade.eventosVerificados} eventos SHA-256 verificados` : "Calculando…"}
+          </span>
+        </Link>
       </div>
 
-      <div className="mt-3.5 rounded-xl border border-linha bg-white p-4">
-        <h3 className="mb-2.5 text-sm font-semibold">Fluxo da contratação</h3>
-        <div className="flex flex-wrap gap-1.5">
-          {FLUXO.map(([etapa, estado]) => (
-            <span
-              key={etapa}
-              className={`rounded-md px-2.5 py-1 text-xs ${estado === "real" ? "bg-rio text-white" : estado === "demo" ? "bg-rio-claro text-rio-escuro" : "bg-linha text-tinta-2"}`}
-            >
-              {estado === "real" ? "✓ " : ""}{etapa}{estado === "demo" ? " (demo)" : estado === "breve" ? " (em breve)" : ""}
-            </span>
+      {/* Fluxo do processo ativo */}
+      {processoAtivo && (
+        <div className="rounded-xl border border-linha bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-semibold">
+                Fluxo em andamento: <span className="text-rio-escuro">{processoAtivo.numero}</span> — {processoAtivo.objeto}
+              </h3>
+              <p className="text-xs text-mudo">{processoAtivo.orgao} · {processoAtivo.modalidade}</p>
+            </div>
+            <Link href="/processos" className="text-xs font-semibold text-rio hover:underline">
+              Gerenciar processos →
+            </Link>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {ETAPAS_FLUXO.map((etapa, idx) => {
+              const num = idx + 1;
+              const concluida = num < processoAtivo.etapaAtual;
+              const atual = num === processoAtivo.etapaAtual;
+              return (
+                <span
+                  key={etapa}
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+                    atual
+                      ? "bg-rio text-white"
+                      : concluida
+                        ? "bg-rio-claro text-rio-escuro"
+                        : "bg-linha text-tinta-2"
+                  }`}
+                >
+                  {concluida ? "✓ " : ""}{num}. {etapa}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Tabela de processos + Alertas */}
+      <div className="grid gap-3.5 lg:grid-cols-[1.45fr_1fr]">
+        <div className="rounded-xl border border-linha bg-white p-4">
+          <div className="mb-2.5 flex items-center justify-between">
+            <h3 className="text-sm font-semibold">Processos por etapa</h3>
+            <Link href="/processos" className="text-xs text-rio hover:underline">Ver todos</Link>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-[13px]">
+              <thead>
+                <tr className="border-b border-linha text-left text-xs text-mudo">
+                  <th className="py-2 pr-2">Processo</th>
+                  <th className="py-2 pr-2">Objeto</th>
+                  <th className="py-2 pr-2">Etapa</th>
+                  <th className="py-2">Progresso</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ws.processos.map((p) => {
+                  const pct = Math.round((p.etapaAtual / ETAPAS_FLUXO.length) * 100);
+                  const ativo = p.id === ws.processoAtivoId;
+                  return (
+                    <tr
+                      key={p.id}
+                      onClick={() => definirProcessoAtivo(p.id)}
+                      className={`cursor-pointer border-b border-linha last:border-none ${ativo ? "bg-rio-claro/40" : "hover:bg-fundo"}`}
+                    >
+                      <td className="py-2.5 pr-2 font-mono text-xs whitespace-nowrap">{p.numero}</td>
+                      <td className="py-2.5 pr-2">{p.objeto}</td>
+                      <td className="py-2.5 pr-2 whitespace-nowrap">
+                        <span className="rounded-full bg-[#e8efff] px-2 py-0.5 text-[11px] font-semibold text-[#1d4ed8]">
+                          {ETAPAS_FLUXO[p.etapaAtual - 1] ?? "Início"}
+                        </span>
+                      </td>
+                      <td className="py-2.5 w-28">
+                        <div className="h-2 overflow-hidden rounded-full bg-linha">
+                          <div className="h-full bg-rio" style={{ width: `${pct}%` }} />
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-linha bg-white p-4">
+          <h3 className="mb-2.5 text-sm font-semibold">Alertas operacionais e prazos</h3>
+          <ul className="space-y-2.5 text-[13px]">
+            {contratosVencendo.map((c) => {
+              const dias = Math.ceil((new Date(c.vigenciaFim).getTime() - hoje.getTime()) / 86_400_000);
+              return (
+                <li key={c.id} className="flex items-start gap-2">
+                  <span className="mt-0.5 rounded-full bg-red-100 px-1.5 text-[11px] font-bold text-red-700">!</span>
+                  <span>
+                    Contrato <b>{c.numero}</b> ({c.objeto}) vence em <b>{dias} dias</b>. Avaliar prorrogação (art. 107).
+                  </span>
+                </li>
+              );
+            })}
+            {ws.processos
+              .filter((p) => p.prazoDias < 0)
+              .map((p) => (
+                <li key={p.id} className="flex items-start gap-2">
+                  <span className="mt-0.5 rounded-full bg-alerta px-1.5 text-[11px] font-bold text-alerta-borda">!</span>
+                  <span>
+                    Processo <b>{p.numero}</b> com etapa atrasada ({Math.abs(p.prazoDias)}d).
+                  </span>
+                </li>
+              ))}
+            <li className="flex items-start gap-2">
+              <span className="mt-0.5 rounded-full bg-rio-claro px-1.5 text-[11px] font-bold text-rio-escuro">✓</span>
+              <span>
+                Base oficial da Lei 14.133/2021 carregada (1.435 dispositivos) e API de preços do Compras.gov.br integrada.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Catálogo completo dos 8 artefatos */}
+      <div>
+        <h3 className="mb-2.5 text-sm font-semibold text-tinta-2">Gerar artefatos da Lei nº 14.133/2021</h3>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {LISTA_ARTEFATOS.map((a) => (
+            <Link key={a.tipo} href={`/gerar?tipo=${a.tipo}`} className="rounded-xl border border-linha bg-white p-4 hover:border-rio">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-mudo">{a.sigla}</span>
+                <span className="rounded bg-fundo px-1.5 py-0.5 text-[10px] uppercase text-tinta-2">{a.fase}</span>
+              </div>
+              <div className="mt-1 text-[15.5px] font-bold">{a.nome}</div>
+              <p className="mt-1.5 text-[12.5px] text-tinta-2">{a.descricao}</p>
+              <span className="mt-2 inline-flex rounded-full bg-rio-claro px-2 py-0.5 text-[11px] font-semibold text-rio-escuro">
+                Gerar com IA →
+              </span>
+            </Link>
           ))}
         </div>
-        <p className="mt-2.5 text-xs text-mudo">
-          Em azul, o que já funciona com IA. "Demo" abre o <a href="/prototipo" className="text-rio underline">protótipo navegável</a>, com dados fictícios.
-        </p>
-      </div>
-
-      <div className="mt-3.5 grid gap-3.5 md:grid-cols-3">
-        {[
-          ["Citação verificável", `A IA só pode citar os ${DISPOSITIVOS.length.toLocaleString("pt-BR")} dispositivos da Lei 14.133 que estão na base, com o texto literal do Planalto. Citação inventada é descartada.`],
-          ["Revisão humana registrada", "Cada seção precisa ser marcada como revisada antes de exportar. O documento sai com hash SHA-256, modelo e horário."],
-          ["Feito para o Norte", "Considera logística fluvial, sazonalidade e as peculiaridades do local de execução, quando os dados do processo indicam."],
-        ].map(([t, d]) => (
-          <div key={t} className="rounded-xl border border-[#c3e6f3] bg-gradient-to-b from-[#eef9fd] to-white p-4">
-            <h3 className="text-sm font-semibold">{t}</h3>
-            <p className="mt-1.5 text-[13px] text-tinta-2">{d}</p>
-          </div>
-        ))}
       </div>
     </div>
   );

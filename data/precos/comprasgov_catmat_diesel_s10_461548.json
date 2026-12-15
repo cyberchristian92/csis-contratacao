@@ -1,0 +1,23 @@
+{
+  "resultado": [
+    {
+      "codigoItem": 461548,
+      "codigoGrupo": 91,
+      "nomeGrupo": "COMBUSTÍVEIS, LUBRIFICANTES, ÓLEOS E CERAS",
+      "codigoClasse": 9140,
+      "nomeClasse": "ÓLEOS COMBUSTÍVEIS",
+      "codigoPdm": 19740,
+      "nomePdm": "ÓLEO DIESEL",
+      "descricaoItem": "ÓLEO DIESEL, USO: AUTOMOTIVO , APRESENTAÇÃO: COM BIODIESEL , COMPOSIÇÃO: CONCENTRAÇÃO DE ENXOFRE 10 MG/KG",
+      "statusItem": true,
+      "itemSustentavel": false,
+      "codigo_ncm": null,
+      "descricao_ncm": null,
+      "aplica_margem_preferencia": null,
+      "dataHoraAtualizacao": "2021-10-16T09:43:08.030221"
+    }
+  ],
+  "totalRegistros": 1,
+  "totalPaginas": 1,
+  "paginasRestantes": 0
+}

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Identidade visual herdada do protótipo do Bryan (CSIS Contrata+). */
+/* Identidade visual CSIS Contrata+. */
 @theme {
   --color-marinho: #0d1b2a;
   --color-marinho-2: #1b2a42;
@@ -21,4 +21,17 @@ body {
   @apply bg-fundo text-marinho antialiased;
   font-size: 14px;
   line-height: 1.45;
+}
+
+@media print {
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  main {
+    padding: 0 !important;
+  }
 }

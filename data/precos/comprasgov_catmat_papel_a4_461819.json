@@ -1,0 +1,23 @@
+{
+  "resultado": [
+    {
+      "codigoItem": 461819,
+      "codigoGrupo": 93,
+      "nomeGrupo": "MATERIAIS MANUFATURADOS, NÃO METÁLICOS",
+      "codigoClasse": 9310,
+      "nomeClasse": "PAPÉIS E PAPELÕES",
+      "codigoPdm": 19746,
+      "nomePdm": "PAPEL PARA IMPRESSÃO FORMATADO",
+      "descricaoItem": "PAPEL PARA IMPRESSÃO FORMATADO, TIPO: SULFITE/APERGAMINHADO/OFÍCIO , TAMANHO (C X L): 297 X 210 MM, GRAMATURA: 75 G/M2, COR: BRANCO ",
+      "statusItem": true,
+      "itemSustentavel": false,
+      "codigo_ncm": null,
+      "descricao_ncm": null,
+      "aplica_margem_preferencia": null,
+      "dataHoraAtualizacao": "2021-10-16T09:43:08.030221"
+    }
+  ],
+  "totalRegistros": 1,
+  "totalPaginas": 1,
+  "paginasRestantes": 0
+}
