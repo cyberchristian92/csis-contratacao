@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 type Item = { href: string; rotulo: string; icone: string; demo?: boolean };
 const SECOES: { titulo: string; itens: Item[] }[] = [
-  { titulo: "Visão geral", itens: [{ href: "/", rotulo: "Painel", icone: "▦" }] },
+  { titulo: "Visão geral", itens: [{ href: "/painel", rotulo: "Painel", icone: "▦" }] },
   {
     titulo: "Planejamento",
     itens: [
@@ -30,7 +30,7 @@ export default function Menu() {
         <div key={s.titulo}>
           <div className="px-3 pt-3.5 pb-1 text-[11px] uppercase tracking-wider text-[#6f819c]">{s.titulo}</div>
           {s.itens.map((i) => {
-            const ativo = !i.demo && (i.href === "/" ? atual === "/" : atual.startsWith(i.href));
+            const ativo = !i.demo && atual.startsWith(i.href);
             const classe = `flex items-center gap-2.5 rounded-lg px-3 py-2 ${ativo ? "bg-rio text-white" : "text-[#cfd8e6] hover:bg-marinho-2"}`;
             const conteudo = (
               <>
