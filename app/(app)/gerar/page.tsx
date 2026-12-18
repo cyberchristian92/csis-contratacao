@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Gerador from "./gerador";
-import { LISTA_ARTEFATOS } from "@/lib/artefatos";
+import { ARTEFATOS_TR_POR_TIPO_CONTRATACAO, LISTA_ARTEFATOS } from "@/lib/artefatos";
 import { CAMPOS } from "@/lib/entrada";
 import { MODELOS } from "@/lib/config";
 import { provedorAtivo, resolverModelo } from "@/lib/provedor";
@@ -16,6 +16,7 @@ export default function Pagina() {
     <Suspense>
       <Gerador
         artefatos={LISTA_ARTEFATOS}
+        trPorTipo={ARTEFATOS_TR_POR_TIPO_CONTRATACAO}
         campos={[...CAMPOS]}
         modelos={modelos}
       />

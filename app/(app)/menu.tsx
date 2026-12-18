@@ -5,28 +5,25 @@ import { usePathname } from "next/navigation";
 type Item = { href: string; rotulo: string; icone: string };
 const SECOES: { titulo: string; itens: Item[] }[] = [
   {
-    titulo: "Visão geral",
+    titulo: "Início",
     itens: [
       { href: "/painel", rotulo: "Painel", icone: "▦" },
-      { href: "/processos", rotulo: "Processos", icone: "▤" },
+      { href: "/gerar", rotulo: "Criar Modelos PGE", icone: "✎" },
     ],
   },
   {
-    titulo: "Planejamento",
+    titulo: "Operação",
     itens: [
-      { href: "/gerar", rotulo: "Artefatos com IA", icone: "✎" },
       { href: "/precos", rotulo: "Pesquisa de preços", icone: "$" },
+      { href: "/processos", rotulo: "Processos", icone: "▤" },
+      { href: "/contratos", rotulo: "Contratos", icone: "⧉" },
     ],
   },
   {
-    titulo: "Execução",
-    itens: [{ href: "/contratos", rotulo: "Contratos", icone: "⧉" }],
-  },
-  {
-    titulo: "Segurança e Lei",
+    titulo: "Conferência",
     itens: [
       { href: "/auditoria", rotulo: "Auditoria e versões", icone: "⛨" },
-      { href: "/lei", rotulo: "Base legal", icone: "§" },
+      { href: "/lei", rotulo: "Lei 14.133/2021", icone: "§" },
     ],
   },
 ];

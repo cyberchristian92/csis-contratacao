@@ -1,12 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Páginas estáticas do Bryan (proposta IOEPA e protótipo navegável) servidas sem build.
+  // Proposta técnica estática servida sem build adicional.
   async rewrites() {
-    return [
-      { source: "/proposta", destination: "/proposta/index.html" },
-      { source: "/prototipo", destination: "/prototipo/index.html" },
-    ];
+    return [{ source: "/proposta", destination: "/proposta/index.html" }];
   },
 };
 
