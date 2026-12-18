@@ -1,6 +1,15 @@
-import type { Artefato } from "@/lib/artefatos";
+import type { Artefato, TipoArtefato } from "@/lib/artefatos";
 import type { Dispositivo } from "@/lib/corpus";
 import type { ResultadoGeracao } from "@/lib/gerar";
+
+export const MIME_DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+export const MODELO_PGE_POR_ARTEFATO: Partial<Record<TipoArtefato, string>> = {
+  dfd: "documento-de-formalizacao-da-demanda",
+  etp: "estudo-tecnico-preliminar",
+  riscos: "analise-de-riscos",
+  tr: "termo-de-referencia-bens",
+};
 
 function rotuloFonte(id: string, dispositivos: Record<string, Dispositivo>, fatos: ResultadoGeracao["fatos"]) {
   if (id.startsWith("L14133.")) return dispositivos[id]?.rotulo ?? id;
@@ -22,29 +31,51 @@ export function paraMarkdown(art: Artefato, r: ResultadoGeracao, orgao: string, 
   return linhas.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
 }
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export async function exportarParaDocx(params: {
+  modelo: string;
+  submodelo?: "bens" | "servicos";
+  resultado: ResultadoGeracao;
+  dados?: Record<string, string>;
+  orgao?: string;
+}): Promise<Blob> {
+  const resposta = await fetch("/api/exportar", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      modelo: params.modelo,
+      submodelo: params.submodelo,
+      metadados: params.orgao ? { orgao: params.orgao, unidadeCompras: params.orgao } : undefined,
+      dados: params.dados,
+      resultado: {
+        tipo: params.resultado.tipo,
+        secoes: params.resultado.secoes.map((s) => ({
+          id: s.id,
+          paragrafos: s.paragrafos.map((p) => ({
+            texto: p.texto,
+            fontes: p.fontes,
+          })),
+        })),
+        pendencias: params.resultado.pendencias,
+        hash: params.resultado.hash,
+        registro: {
+          modelo: params.resultado.registro.modelo,
+          geradoEm: params.resultado.registro.geradoEm,
+        },
+      },
+    }),
+  });
 
-// HTML simples que o Word abre como documento (.doc).
-export function paraWord(art: Artefato, r: ResultadoGeracao, orgao: string, dispositivos: Record<string, Dispositivo>) {
-  const corpo = art.secoes
-    .map((s) => {
-      const sec = r.secoes.find((x) => x.id === s.id);
-      const ps = (sec?.paragrafos ?? [])
-        .map((p) => {
-          const refs = p.fontes.map((f) => rotuloFonte(f, dispositivos, r.fatos)).join("; ");
-          return `<p>${esc(p.texto)}${refs ? ` <span style="color:#555;font-size:9pt">(Fonte: ${esc(refs)})</span>` : ""}</p>`;
-        })
-        .join("");
-      return `<h2>${esc(s.titulo)}</h2>${ps}`;
-    })
-    .join("");
-  return `<html><head><meta charset="utf-8"><title>${esc(art.nome)}</title></head><body style="font-family:Arial;font-size:11pt">
-<h1>${esc(art.nome)}</h1>${orgao ? `<p><b>Órgão:</b> ${esc(orgao)}</p>` : ""}${corpo}
-<hr><p style="font-size:8pt;color:#555">Gerado com IA (${esc(r.registro.modelo)}) em ${new Date(r.registro.geradoEm).toLocaleString("pt-BR")} e revisado pelo agente responsável. SHA-256: ${r.hash}</p></body></html>`;
+  if (!resposta.ok) {
+    const corpo = await resposta.json().catch(() => null);
+    throw new Error(corpo?.erro ?? "Falha ao exportar arquivo .docx.");
+  }
+
+  return await resposta.blob();
 }
 
-export function baixar(nome: string, conteudo: string, tipo: string) {
-  const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+export function baixar(nome: string, conteudo: BlobPart | Blob, tipo?: string) {
+  const blob = conteudo instanceof Blob ? conteudo : new Blob([conteudo], tipo ? { type: tipo } : undefined);
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = nome;

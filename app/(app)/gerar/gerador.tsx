@@ -10,7 +10,7 @@ import type { ParagrafoVerificado } from "@/lib/citacoes";
 import { sha256 } from "@/lib/integridade";
 import { serializarResultadoParaTexto } from "@/lib/armazenamento";
 import { useWorkspace } from "../workspace-provider";
-import { baixar, paraMarkdown, paraWord } from "./exportar";
+import { baixar, exportarParaDocx, MIME_DOCX, MODELO_PGE_POR_ARTEFATO, paraMarkdown } from "./exportar";
 
 type Campo = { id: string; rotulo: string; exemplo: string };
 type Modelo = { id: string; nome: string };
@@ -32,6 +32,7 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
   const [modelo, setModelo] = useState(modelos[0].id);
   const [dados, setDados] = useState<Record<string, string>>({});
   const [carregando, setCarregando] = useState(false);
+  const [exportando, setExportando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [avisoSalvo, setAvisoSalvo] = useState<string | null>(null);
   const [resultado, setResultado] = useState<ResultadoGeracao | null>(null);
@@ -202,6 +203,21 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
   const dispositivos: Record<string, Dispositivo> = resultado?.citados ?? {};
   const todasRevisadas = resultado ? art.secoes.every((s) => revisadas[s.id]) : false;
   const orgao = dados.orgao ?? "";
+  const modeloPge = MODELO_PGE_POR_ARTEFATO[tipo];
+
+  async function baixarWordPge() {
+    if (!resultado || !modeloPge) return;
+    setExportando(true);
+    setErro(null);
+    try {
+      const blob = await exportarParaDocx({ modelo: modeloPge, resultado, dados, orgao });
+      baixar(`${art.sigla}.docx`, blob, MIME_DOCX);
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : String(e));
+    } finally {
+      setExportando(false);
+    }
+  }
 
   return (
     <div>
@@ -481,11 +497,11 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
               <div className="no-print flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  disabled={!todasRevisadas}
-                  onClick={() => baixar(`${art.sigla}.doc`, paraWord(art, resultado, orgao, dispositivos), "application/msword")}
+                  disabled={!todasRevisadas || !modeloPge || exportando}
+                  onClick={baixarWordPge}
                   className="rounded-lg bg-rio px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
                 >
-                  Exportar para Word
+                  {exportando ? "Exportando .docx…" : "Exportar para Word (.docx)"}
                 </button>
                 <button
                   type="button"
@@ -512,6 +528,9 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
                   Registrar aprovação (SHA-256)
                 </button>
                 {!todasRevisadas && <span className="text-xs text-mudo">Marque todas as seções como revisadas para exportar ou aprovar.</span>}
+                {todasRevisadas && !modeloPge && (
+                  <span className="text-xs text-mudo">Modelo .docx da PGE disponível para DFD, ETP, Riscos e TR.</span>
+                )}
               </div>
             </div>
           )}
