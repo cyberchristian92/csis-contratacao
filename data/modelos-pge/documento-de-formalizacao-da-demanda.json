@@ -1,0 +1,90 @@
+{
+  "modelo": "documento-de-formalizacao-da-demanda",
+  "arquivoOriginal": "documento-de-formalizacao-da-demanda.docx",
+  "blocos": [
+    {
+      "tipo": "titulo",
+      "nivel": 1,
+      "texto": "DOCUMENTO DE FORMALIZAÇÃO DA DEMANDA",
+      "caminho_xml": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Memorando n° xxx/2024",
+      "caminho_xml": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "À ... (unidade de compras do órgão),",
+      "caminho_xml": "/w:document/w:body/w:p[3]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Solicito que seja providenciada a solução para ... (expor o problema a ser solucionado).",
+      "caminho_xml": "/w:document/w:body/w:p[4]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Estimo que o quantitativo necessário é de ... (indicar a quantidade x periodicidade).",
+      "caminho_xml": "/w:document/w:body/w:p[5]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Informo que a aquisição deve ser feita até ... (indicar prazo para o término do processo de compra), considerando que ... (justificar o prazo indicado).",
+      "caminho_xml": "/w:document/w:body/w:p[6]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 1,
+      "texto": "Por fim, ressalto que:",
+      "caminho_xml": "/w:document/w:body/w:p[7]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "☐ a contratação pretendida está prevista no Plano de Contratações Anual deste exercício.",
+      "caminho_xml": "/w:document/w:body/w:p[8]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "☐ a contratação pretendida não está prevista no Plano de Contratações Anual deste exercício.",
+      "caminho_xml": "/w:document/w:body/w:p[9]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "☐ ainda não há Plano de Contratações Anual aprovado para este exercício.",
+      "caminho_xml": "/w:document/w:body/w:p[10]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cidade (PA), 29 de julho de 2024.",
+      "caminho_xml": "/w:document/w:body/w:p[12]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "(Assinatura)",
+      "caminho_xml": "/w:document/w:body/w:p[13]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Nome do Servidor",
+      "caminho_xml": "/w:document/w:body/w:p[14]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cargo e matrícula",
+      "caminho_xml": "/w:document/w:body/w:p[15]"
+    }
+  ]
+}

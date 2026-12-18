@@ -1,0 +1,1536 @@
+{
+  "modelo": "estudo-tecnico-preliminar",
+  "arquivoOriginal": "estudo-tecnico-preliminar.docx",
+  "blocos": [
+    {
+      "tipo": "titulo",
+      "nivel": 1,
+      "texto": "ESTUDO TÉCNICO PRELIMINAR Nº XX/2023",
+      "caminho_xml": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "PAE nº aaaa/nnnn",
+      "caminho_xml": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "tipo": "tabela",
+      "nivel": 1,
+      "texto": "1 – DESCRIÇÃO DA NECESSIDADE (art. 18, §1º, I, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "1 – DESCRIÇÃO DA NECESSIDADE (art. 18, §1º, I, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: descrever a necessidade da contratação do bem ou serviço, a partir da identificação do que o órgão realmente precisa, considerando o problema exposto no documento de formalização de demanda.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "1.1 - Qual a necessidade a ser atendida?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "2 – LEVANTAMENTO DE MERCADO (arts. 18, §1º, V, e 44 da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: registrar os meios utilizados na pesquisa para levantar as soluções possíveis para o problema.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Na justificativa técnica e econômica para a escolha da solução, deve-se informar o levantamento de mercado realizado com a análise das soluções possíveis, concluindo com a indicação daquela considerada mais viável para atender a necessidade da administração pública. Além disso, caso seja possível adquirir ou alugar o bem, deve-se traçar comparativo de custos e benefícios de cada opção, com indicação da alternativa mais vantajosa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Após o levantamento, caso se verifique que a quantidade de fornecedores é restrita, deve-se refletir se os requisitos que limitaram a competição são indispensáveis para a boa execução do contrato ou segurança da administração pública. Se não forem, devem ser flexibilizados.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "2.1 - Onde foram pesquisadas as possíveis soluções?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Consulta a fornecedores.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Contratações similares.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Internet.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Audiência pública.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[8]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar: (Indicar o meio).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[8]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "2.2 - Justificativa técnica e econômica para a escolha da melhor solução",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[9]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[9]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "2.3 - Há restrição de fornecedores?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[10]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[10]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[11]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "3 – DESCRIÇÃO DOS REQUISITOS DE CONTRATAÇÃO (art. 18, §1º, III, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[12]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: indicar os requisitos que o objeto ou serviço a ser contratado deverá atender. No padrão mínimo de qualidade, devem ser descritos os elementos, definições e configurações aptos a suprir a demanda da Administração.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[13]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Deve-se dar prioridade à contratação de produtos, bens, serviços e obras sustentáveis, conforme Lei nº 12.305/2010, e adotar os critérios de sustentabilidade previstos no Decreto Estadual nº 4.193/2024.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[13]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Atenção: a impossibilidade de adoção de critérios de sustentabilidade deve ser comprovada e justificada pelo gestor, mediante fundamentação técnica e mercadológica.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[13]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.1 - Qual o tipo de objeto?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[14]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Bem.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[14]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Serviço.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[15]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Locação de imóvel.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[15]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Obra ou serviço de engenharia.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[15]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.2 - Qual a natureza?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[16]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Continuada.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[16]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não continuada.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[16]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.3 - Há monopólio?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[17]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐Sim, apenas um único fornecedor é capaz de atender a demanda.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[17]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐Não, há mais de um fornecedor capaz de atender a demanda.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[17]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.4 - Qual a vigência?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[18]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ 30 dias (pronta entrega).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[18]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ 180 dias.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[19]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ 12 meses.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[20]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Indeterminado.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[21]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro: nnn",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[22]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐dias.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[22]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐meses.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[23]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐anos.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[24]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.5 - Poderá haver prorrogação?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[25]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[25]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[26]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não se aplica porque o prazo é indeterminado.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[27]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.6 - Há transição com contrato anterior?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[28]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[28]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Contrato nº:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[28]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "nnnn/aaaa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[28]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Prazo final:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[29]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "dd/mm/aaaa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[29]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[30]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.7 - Padrão mínimo de qualidade",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[31]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Item",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[31]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Descrição detalhada",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[31]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "1",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[32]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Descrever item).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[32]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "2",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[33]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Descrever item).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[33]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "3",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[34]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Descrever item).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[34]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "4",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[35]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Descrever item).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[35]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "5",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[36]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Descrever item).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[36]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.8 - Quais critérios de sustentabilidade?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[37]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Utilização de bens constituídos, no todo ou em parte, por material reciclado, atóxico e biodegradável, conforme as normas técnicas aplicáveis.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[37]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não utilização de bens e produtos com substâncias perigosas em concentração acima da recomendada na diretiva RoHS (RestrictionofCertainHazardousSubstances) e outras diretivas similares, tais como mercúrio (Hg), chumbo (Pb), cromo hexavalente [Cr(VI)], cádmio (Cd), bifenil-polibromados (PBB’s) e éteres difenil-polibromados (PBDE’s).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[37]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Atendimento aos requisitos ambientais para a obtenção de certificação pelos órgãos competentes como produtos sustentáveis e/ou de menor impacto ambiental em relação aos seus similares.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[38]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Maior ciclo de vida e menor custo de manutenção do bem.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[38]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Utilização, preferencial, de embalagem adequada, com o menor volume possível, que utilize materiais recicláveis, de forma a garantir a máxima proteção durante o transporte e o armazenamento.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[39]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro. Especificar:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[39]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não foram adotados critérios de sustentabilidade, conforme fundamentação técnica e mercadológica em anexo.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[40]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.9 - Há prioridade para aquisição ou contratação, conforme Lei nº 12.035/2010?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[41]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim, para produtos reciclados e recicláveis.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[41]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim, para bens, serviços e obras que considerem critérios compatíveis com padrões de consumo social e ambientalmente sustentáveis.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[41]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não. Justificativa:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[41]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.10 - Há necessidade de treinamento?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[42]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[42]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[43]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "4 – DESCRIÇÃO DA SOLUÇÃO (art. 18, §1º, VII, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[44]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: indicar o conjunto de todos os elementos (bens, serviços e outros) necessários para, de forma integrada, gerar os resultados que atendam à necessidade que gerou a contratação, bem como informar necessidades relacionadas à manutenção, assistência técnica e garantia, quando for o caso.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[45]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "4.1 - O que será contratado?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[46]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Aquisição, fornecimento ou prestação) de (descrever o objeto de forma ampla sem repetir a descrição detalhada do item).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[46]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "4.2 - Qual o prazo da garantia contratual?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não há.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ 90 dias.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[48]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ 12 meses.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[49]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro: nnn",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[50]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐dias.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[50]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐meses.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[51]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐anos.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[52]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "4.3 - Há necessidade de assistência técnica?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[53]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[53]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Indicar o motivo da necessidade de assistência técnica para a contratação).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[53]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[54]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "4.4 - Há necessidade de manutenção?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[55]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[55]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Descrever solução: (Contrato de manutenção).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[55]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "5 – DIMENSIONAMENTO DO OBJETO (art. 18, §1º, IV, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[57]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: o quantitativo deve ser justificado a partir de uma estimativa, que pode levar em conta a série histórica, levantamento atual ou o planejamento para evento futuro, com especificação da metodologia adotada.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[58]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Na descrição do quantitativo, deve constar a memória de cálculo para estimativacom base na metodologia utilizada, indicando eventuais inconsistências no dimensionamento, como objeto insuficiente ou excessivo.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[58]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.1 - Como se obteve o quantitativo estimado?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[59]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Análise de contratações anteriores.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[59]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Levantamento atual.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[59]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Análise de contratações similares.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[59]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[60]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[60]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.2 - Descrição do quantitativo",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[61]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[61]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.3 - Especificação",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[62]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Item",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[62]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Descrição",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[62]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Und",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[62]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Qtd",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[62]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "1",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[63]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[63]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[63]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[63]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "2",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "3",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[65]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[65]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[65]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[65]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "4",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[66]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[66]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[66]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[66]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "5",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[67]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[67]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[67]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[67]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.4 - Em caso de bem imóvel, quais critérios adotados para dimensionar o tamanho necessário?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[68]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐Especificar:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[68]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Item prejudicado, não se trata de imóvel.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[68]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.5 - Em caso de bem imóvel, há algum de propriedade do estado para atender a demanda?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[69]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[69]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não, conforme certidão no processo (seq. XX).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[69]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Item prejudicado, não se trata de aquisição ou locação de imóvel.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[69]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "6 – ESTIMATIVA DO VALOR DA CONTRATAÇÃO (art. 18, §1º, VI, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[70]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: não se trata de uma pesquisa mercadológica propriamente dita, mas sim uma simples estimativa do valor da contratação, a partir de uma pesquisa com os dados disponíveis ao público.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[71]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "A tabela de estimativa de preço está com fórmulas: basta preencher o valor unitário em reais e quantidade, clicar com o botão direito sobre o valor total e atualizar campo. Ao final, atualizar também o campo do valor total.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[71]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "6.1 - Meios usados na pesquisa",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[72]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Painel de preços.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[72]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Contratações similares.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[72]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐Simas.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[73]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Fornecedores.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[73]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Internet.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[74]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[74]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar: (Indicar o meio).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[74]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "6.2 - Estimativa de preço",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Item",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Descrição",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Valor Unitário",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Qtd",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Valor Total",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "1",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[76]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[76]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[76]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[76]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[76]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "2",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "3",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[78]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[78]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[78]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[78]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[78]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "4",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[79]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[79]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[79]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[79]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[79]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "5",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[80]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[80]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[80]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[80]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[80]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "TOTAL",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[81]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[81]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "7 – JUSTIFICATIVA PARA O PARCELAMENTO DA SOLUÇÃO (art. 18, §1º, VIII, art. 40, V, b, 47, II, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[82]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: o parcelamento é a regra. Dessa forma, quando não for adotado o parcelamento, deve-se justificar por não ser tecnicamente viável, economicamente vantajoso ou outro motivo que o impossibilite.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[83]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "7.1 - A solução será dividida em itens?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[84]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[84]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[85]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Por quê?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[85]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Objeto indivisível.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[85]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Perda de escala.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[85]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Tecnicamente inviável.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[86]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Economicamente inviável.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[86]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Aproveitamento da competitividade.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[87]/w:tc[4]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[87]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar: (Indicar o motivo).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[87]/w:tc[5]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "8 – CONTRATAÇÕES CORRELATAS OU INTERDEPENDENTES (art. 18, §1º, XI, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[88]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: indicar se existe no órgão contratações com objetos semelhantes ou relacionados ao que se está querendo contratar, indicando o número do PAE e do contrato administrativo, com especificação do objeto correlato/interdependente.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[89]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "8.1 - Há contratações correlatas ou interdependentes?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[90]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[90]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[90]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[91]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "9 – ALINHAMENTO DA CONTRATAÇÃO COM O PLANEJAMENTO (art. 18, §1º, II, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[92]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: caso não haja previsão noplano de contratações anual(PCA), deve-sejustificar a ausência; pode-se indicar, por exemplo, a previsão da contratação em outro documento de planejamento ou programa. É possível, ainda, sugerir a inclusão no próximo plano de contratações anuais, se cabível. Para tanto, deve-se dar ciência ao setor responsável pelo plano de contratações anual.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[93]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "9.1 - Há previsão no plano de contratações anual?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[94]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[94]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar item do PCA: nn.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[94]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[95]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa e providências:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[95]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "10 – RESULTADOS PRETENDIDOS (art. 18, §1º, IX, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[96]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento:indicar ao menos um benefício como resultado da contratação.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[97]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "10.1 - Quais os benefícios pretendidos na contratação?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[98]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Manutenção do Funcionamento Administrativo",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[98]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Redução de Custos",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[98]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Aproveitamento de Recursos Humanos",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[99]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Redução dos Riscos do Trabalho",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[100]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Ganho de Eficiência",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[100]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Serviço/Bem de Consumo",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[101]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Realização de Política Pública",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[101]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[102]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[102]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "11 – PENDÊNCIAS RELATIVAS À CONTRATAÇÃO (art. 18, §1º, X, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[103]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento:caso a contratação dependa de outras ações ou programas, deve-se apresentar cronograma de providências a serem adotadas antes e durante o contrato para assegurar o êxito de seu resultado, como capacitação de servidores, adequação do espaço físico etc.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[104]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "11.1 - Há providências pendentes para o sucesso da contratação?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[105]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[105]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[105]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[106]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "11.2 - Quais são os setores responsáveis pelas providências pendentes?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[107]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[107]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "12 – IMPACTOS AMBIENTAIS E MEDIDAS DE MITIGAÇÃO (art. 18, §1º, XII, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[108]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Instrução de preenchimento: se a execução do contrato gerar impactos ambientais, eles devem ser indicados no quadro vermelho. Nessa hipótese, também devem ser especificadas, no quadro azul, as medidas que eliminem ou reduzam esses impactos.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[109]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "12.1 - Há previsão de impacto ambiental na contratação?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[110]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[110]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Impactos:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[110]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Medidas de mitigação:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[110]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[111]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[111]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[112]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "13.1 - A contratação possui viabilidade técnica, socioeconômica e ambiental?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[114]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[114]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[115]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cidade (PA), 17 de dezembro de 2026.",
+      "caminho_xml": "/w:document/w:body/w:p[3]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "(Assinatura)",
+      "caminho_xml": "/w:document/w:body/w:p[4]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Nome do Servidor",
+      "caminho_xml": "/w:document/w:body/w:p[5]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cargo e matrícula",
+      "caminho_xml": "/w:document/w:body/w:p[6]"
+    }
+  ]
+}
