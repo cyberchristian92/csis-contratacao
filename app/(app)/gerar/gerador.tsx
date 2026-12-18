@@ -9,29 +9,149 @@ import type { ResultadoGeracao } from "@/lib/gerar";
 import type { ParagrafoVerificado } from "@/lib/citacoes";
 import { sha256 } from "@/lib/integridade";
 import { serializarResultadoParaTexto } from "@/lib/armazenamento";
+import {
+  TIPOS_CONTRATACAO,
+  obterInfoTipoContratacao,
+  sugerirTipoContratacao,
+  type TipoContratacao,
+} from "@/lib/tr-escolha";
 import { useWorkspace } from "../workspace-provider";
-import { baixar, paraMarkdown, paraWord } from "./exportar";
+import {
+  baixar,
+  exportarParaDocx,
+  MIME_DOCX,
+  obterModeloPge,
+  paraMarkdown,
+  type MetadadosExportacaoDocx,
+} from "./exportar";
 
 type Campo = { id: string; rotulo: string; exemplo: string };
 type Modelo = { id: string; nome: string };
 
 type Props = {
   artefatos: Artefato[];
+  trPorTipo: Record<TipoContratacao, Artefato>;
   campos: Campo[];
   modelos: Modelo[];
 };
 
 const CHAVE_RASCUNHO = "contrata:rascunho";
 
-export default function Gerador({ artefatos, campos, modelos }: Props) {
+const MODELOS_PGE_ATALHO: { tipo: TipoArtefato; sigla: string; nome: string; resumo: string }[] = [
+  { tipo: "dfd", sigla: "DFD", nome: "Formalização da Demanda", resumo: "Início do processo e PCA" },
+  { tipo: "etp", sigla: "ETP", nome: "Estudo Técnico Preliminar", resumo: "Viabilidade (art. 18, § 1º)" },
+  { tipo: "riscos", sigla: "Riscos", nome: "Análise de Riscos", resumo: "Probabilidade, impacto e mitigação" },
+  { tipo: "tr", sigla: "TR", nome: "Termo de Referência", resumo: "5 modelos oficiais da PGE" },
+];
+
+const OUTROS_ARTEFATOS: TipoArtefato[] = ["pca", "edital", "parecer", "fiscalizacao"];
+
+const EXEMPLOS_RAPIDOS: {
+  id: string;
+  rotulo: string;
+  contratacao: TipoContratacao;
+  dados: Record<string, string>;
+}[] = [
+  {
+    id: "bens",
+    rotulo: "Papel A4 (Bens)",
+    contratacao: "bens_comuns",
+    dados: {
+      orgao: "Imprensa Oficial do Estado do Pará (IOEPA)",
+      objeto: "Aquisição de papel offset 75 g/m², formato A4",
+      necessidade: "Impressão do Diário Oficial e publicações institucionais contínuas.",
+      quantidade: "22.080 resmas em 12 meses (média de 1.840/mês)",
+      valor: "R$ 28,40 por resma (mediana no Compras.gov.br / PA)",
+      pca: "PCA 2027, item 37",
+      prazo: "Entregas mensais a partir de março de 2027",
+      local: "Belém/PA, almoxarifado central",
+      contexto: "Contrato vigente encerra em fevereiro de 2027.",
+    },
+  },
+  {
+    id: "servicos",
+    rotulo: "Manutenção (Serviços)",
+    contratacao: "servicos_comuns",
+    dados: {
+      orgao: "Secretaria de Administração",
+      objeto: "Serviço de manutenção preventiva e corretiva de climatizadores",
+      necessidade: "Manter condições adequadas de funcionamento nas unidades administrativas.",
+      quantidade: "48 atendimentos anuais programados e chamados sob demanda",
+      valor: "R$ 84.000,00 anuais estimados em pesquisa de preços",
+      pca: "PCA 2027, item 19",
+      prazo: "Início em até 10 dias após assinatura",
+      local: "Belém/PA e região metropolitana",
+      contexto: "Serviço sem dedicação exclusiva de mão de obra.",
+    },
+  },
+  {
+    id: "engenharia",
+    rotulo: "Reforma (Engenharia)",
+    contratacao: "engenharia",
+    dados: {
+      orgao: "Secretaria Estadual de Educação",
+      objeto: "Obra de reforma da cobertura e adequação da rede elétrica do prédio sede",
+      necessidade: "Corrigir infiltrações e modernizar instalações fora da norma vigente.",
+      quantidade: "1.420 m² de cobertura e quadro geral completo",
+      valor: "R$ 490.000,00 com base em planilha SINAPI/SEDOP",
+      pca: "PCA 2027, item 52",
+      prazo: "Execução em 120 dias corridos",
+      local: "Santarém/PA",
+      contexto: "Projeto básico e ART emitidos pela equipe de engenharia.",
+    },
+  },
+  {
+    id: "locacao",
+    rotulo: "Locação de Sede",
+    contratacao: "locacao_imovel",
+    dados: {
+      orgao: "Agência Regional de Regulação",
+      objeto: "Locação de imóvel comercial para funcionamento da sede administrativa regional",
+      necessidade: "Imóvel próprio indisponível no município para atendimento ao público.",
+      quantidade: "1 imóvel com mínimo de 350 m² pelo período de 24 meses",
+      valor: "R$ 9.500,00 mensais conforme laudo de avaliação",
+      pca: "PCA 2027, item 8",
+      prazo: "Ocupação imediata após assinatura",
+      local: "Marabá/PA",
+      contexto: "Inexigibilidade com fundamento no art. 74, V, da Lei 14.133/2021.",
+    },
+  },
+  {
+    id: "vigilancia",
+    rotulo: "Vigilância (Mão de Obra)",
+    contratacao: "dedicacao_exclusiva",
+    dados: {
+      orgao: "Fundação Cultural",
+      objeto: "Contratação de serviços terceirizados de vigilância patrimonial com dedicação exclusiva de mão de obra",
+      necessidade: "Garantir segurança contínua 24h do acervo e dos servidores.",
+      quantidade: "4 postos 12x36 diurnos e noturnos",
+      valor: "R$ 312.000,00 anuais conforme convenção coletiva vigente",
+      pca: "PCA 2027, item 14",
+      prazo: "Vigência inicial de 12 meses prorrogáveis",
+      local: "Belém/PA",
+      contexto: "Exige planilha de custos e formação de preços por posto.",
+    },
+  },
+];
+
+export default function Gerador({ artefatos, trPorTipo, campos, modelos }: Props) {
   const params = useSearchParams();
   const { ws, podeEditar, podeAssinar, definirProcessoAtivo, salvarVersaoArtefato, assinarVersao } = useWorkspace();
 
   const inicial = (params.get("tipo") as TipoArtefato) || "etp";
+  const contratacaoUrl = params.get("contratacao") as TipoContratacao | null;
+  const contratacaoUrlValida = contratacaoUrl && TIPOS_CONTRATACAO.some((t) => t.id === contratacaoUrl);
+
   const [tipo, setTipo] = useState<TipoArtefato>(artefatos.some((a) => a.tipo === inicial) ? inicial : "etp");
+  const [tipoContratacao, setTipoContratacao] = useState<TipoContratacao>(
+    contratacaoUrlValida ? contratacaoUrl : "bens_comuns",
+  );
+  const [contratacaoConfirmada, setContratacaoConfirmada] = useState(Boolean(contratacaoUrlValida));
   const [modelo, setModelo] = useState(modelos[0].id);
   const [dados, setDados] = useState<Record<string, string>>({});
+  const [metadados, setMetadados] = useState<MetadadosExportacaoDocx>({ cidadeData: "Belém/PA" });
   const [carregando, setCarregando] = useState(false);
+  const [exportando, setExportando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [avisoSalvo, setAvisoSalvo] = useState<string | null>(null);
   const [resultado, setResultado] = useState<ResultadoGeracao | null>(null);
@@ -41,12 +161,28 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
   const [editandoSecao, setEditandoSecao] = useState<string | null>(null);
   const [textoEdicao, setTextoEdicao] = useState("");
 
-  const art = useMemo(() => artefatos.find((a) => a.tipo === tipo)!, [artefatos, tipo]);
+  const sugestaoTr = useMemo(
+    () => sugerirTipoContratacao(dados.objeto ?? "", dados.contexto ?? ""),
+    [dados.objeto, dados.contexto],
+  );
+
+  const tipoContratacaoEfetivo = tipo === "tr" && !contratacaoConfirmada ? sugestaoTr.tipo : tipoContratacao;
+
+  const art = useMemo(() => {
+    if (tipo === "tr") return trPorTipo[tipoContratacaoEfetivo] ?? artefatos.find((a) => a.tipo === "tr")!;
+    return artefatos.find((a) => a.tipo === tipo)!;
+  }, [artefatos, trPorTipo, tipo, tipoContratacaoEfetivo]);
+
   const processoAtivoId = ws?.processoAtivoId ?? "";
 
   useEffect(() => {
     const t = params.get("tipo") as TipoArtefato | null;
     if (t && artefatos.some((a) => a.tipo === t)) setTipo(t);
+    const c = params.get("contratacao") as TipoContratacao | null;
+    if (c && TIPOS_CONTRATACAO.some((item) => item.id === c)) {
+      setTipoContratacao(c);
+      setContratacaoConfirmada(true);
+    }
   }, [params, artefatos]);
 
   useEffect(() => {
@@ -72,6 +208,23 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
     return ws.versoes.filter((v) => v.processoId === processoAtivoId && v.tipo === tipo);
   }, [ws, processoAtivoId, tipo]);
 
+  function trocarTipo(novoTipo: TipoArtefato) {
+    setTipo(novoTipo);
+    setResultado(null);
+    setVersaoSalvaId(null);
+    setErro(null);
+    setAvisoSalvo(null);
+  }
+
+  function aplicarExemplo(ex: (typeof EXEMPLOS_RAPIDOS)[number]) {
+    setDados(ex.dados);
+    if (tipo === "tr") {
+      setTipoContratacao(ex.contratacao);
+      setContratacaoConfirmada(true);
+    }
+    setErro(null);
+  }
+
   async function gerar() {
     if (!podeEditar) return;
     setCarregando(true);
@@ -84,7 +237,12 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
       const r = await fetch("/api/gerar", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ tipo, modelo, dados }),
+        body: JSON.stringify({
+          tipo,
+          ...(tipo === "tr" ? { tipoContratacao: tipoContratacaoEfetivo } : {}),
+          modelo,
+          dados,
+        }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.erro ?? "Falha ao gerar.");
@@ -98,7 +256,7 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
           detalhe: `${art.sigla} gerado com ${j.relatorio.coberturaPercentual}% de cobertura verificada.`,
         });
         setVersaoSalvaId(salva.id);
-        setAvisoSalvo(`Salvo automaticamente como ${art.sigla} v${salva.versao} na trilha do processo.`);
+        setAvisoSalvo(`Salvo como ${art.sigla} v${salva.versao} no histórico do processo.`);
       }
     } catch (e) {
       setErro(e instanceof Error ? e.message : String(e));
@@ -175,7 +333,7 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
         detalhe: `Seção ${secaoId} atualizada por ${ws?.ator ?? "usuário"}.`,
       });
       setVersaoSalvaId(salva.id);
-      setAvisoSalvo(`Nova versão ${art.sigla} v${salva.versao} gravada na trilha com novo SHA-256.`);
+      setAvisoSalvo(`Nova versão ${art.sigla} v${salva.versao} gravada na trilha.`);
     }
   }
 
@@ -195,82 +353,298 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
     }
     if (alvoId) {
       await assinarVersao(alvoId);
-      setAvisoSalvo("Aprovação vinculada ao hash SHA-256 da versão na trilha de auditoria.");
+      setAvisoSalvo("Aprovação registrada com hash SHA-256 na trilha de auditoria.");
     }
   }
 
   const dispositivos: Record<string, Dispositivo> = resultado?.citados ?? {};
-  const todasRevisadas = resultado ? art.secoes.every((s) => revisadas[s.id]) : false;
+  const totalSecoes = art.secoes.length;
+  const qtdRevisadas = art.secoes.filter((s) => revisadas[s.id]).length;
+  const todasRevisadas = resultado ? qtdRevisadas === totalSecoes : false;
   const orgao = dados.orgao ?? "";
+  const modeloPge = obterModeloPge(tipo, tipoContratacaoEfetivo);
+  const infoContratacao = obterInfoTipoContratacao(tipoContratacaoEfetivo);
+  const camposExtras = campos.filter((c) => !["objeto", "orgao", "necessidade", "quantidade", "valor"].includes(c.id));
+
+  async function baixarWordPge(comResultado: boolean) {
+    if (!modeloPge) return;
+    if (comResultado && !resultado) return;
+    setExportando(true);
+    setErro(null);
+    try {
+      const blob = await exportarParaDocx({
+        modelo: modeloPge,
+        ...(comResultado && resultado ? { resultado } : {}),
+        dados,
+        orgao,
+        metadados,
+      });
+      baixar(comResultado ? `${modeloPge}.docx` : `${modeloPge}-modelo.docx`, blob, MIME_DOCX);
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : String(e));
+    } finally {
+      setExportando(false);
+    }
+  }
 
   return (
-    <div>
-      <header className="mb-4.5 flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto max-w-5xl space-y-6">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[21px] font-bold">
-            {art.sigla}: {art.nome}{" "}
-            {resultado && (
-              <span className="ml-1 align-middle rounded-full bg-alerta px-2 py-0.5 text-[11px] font-semibold text-alerta-borda">
-                {todasRevisadas ? "revisado" : "rascunho"}
-              </span>
-            )}
-          </h1>
-          <div className="text-[13px] text-mudo">
-            Gerado com IA e citação conferida · edição por seção, versionamento SHA-256 e revisão humana obrigatória
-          </div>
+          <h1 className="text-2xl font-bold text-marinho">Criar documento de licitação</h1>
+          <p className="mt-0.5 text-sm text-tinta-2">
+            Escolha o modelo oficial da PGE, informe o objeto e gere o texto com IA ou baixe o Word preenchido.
+          </p>
         </div>
         {versoesExistentes.length > 0 && (
           <button
             type="button"
             onClick={carregarUltimaVersao}
-            className="no-print rounded-lg border border-linha bg-white px-3.5 py-2 text-xs font-semibold hover:border-rio"
+            className="no-print rounded-md border border-linha bg-white px-3.5 py-2 text-xs font-semibold text-marinho hover:border-rio"
           >
-            Carregar {art.sigla} v{versoesExistentes[0].versao} do processo
+            Abrir {art.sigla} v{versoesExistentes[0].versao} salvo
           </button>
         )}
       </header>
 
-      <div className="grid gap-3.5 lg:grid-cols-[360px_1fr]">
-        <aside className="no-print space-y-3.5">
-          <div className="rounded-xl border border-linha bg-white p-4 space-y-3">
+      {/* Passo 1: Escolha simples do modelo */}
+      <section className="no-print rounded-xl border border-linha bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-marinho text-xs font-bold text-white">
+              1
+            </span>
+            <h2 className="text-[15px] font-bold text-marinho">Escolha o modelo oficial da PGE</h2>
+          </div>
+
+          <label className="flex items-center gap-2 text-xs text-tinta-2">
+            <span>Outros documentos:</span>
+            <select
+              aria-label="Outros artefatos da Lei 14.133"
+              value={OUTROS_ARTEFATOS.includes(tipo) ? tipo : ""}
+              onChange={(e) => {
+                if (e.target.value) trocarTipo(e.target.value as TipoArtefato);
+              }}
+              className="rounded-md border border-linha bg-fundo px-2.5 py-1 text-xs font-medium text-marinho"
+            >
+              <option value="">Selecionar…</option>
+              {artefatos
+                .filter((a) => OUTROS_ARTEFATOS.includes(a.tipo))
+                .map((a) => (
+                  <option key={a.tipo} value={a.tipo}>
+                    {a.sigla} — {a.nome}
+                  </option>
+                ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {MODELOS_PGE_ATALHO.map((m) => {
+            const ativo = tipo === m.tipo;
+            return (
+              <button
+                key={m.tipo}
+                type="button"
+                onClick={() => trocarTipo(m.tipo)}
+                className={`rounded-lg border p-3.5 text-left transition-colors ${
+                  ativo
+                    ? "border-rio bg-rio-claro/60 text-marinho ring-1 ring-rio"
+                    : "border-linha bg-fundo/50 text-tinta-2 hover:border-rio hover:bg-white"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-marinho">{m.sigla}</span>
+                  <span className="text-[11px] font-medium text-rio-escuro">Word PGE</span>
+                </div>
+                <div className="mt-1 text-[13px] font-semibold text-marinho">{m.nome}</div>
+                <div className="mt-0.5 text-xs text-tinta-2">{m.resumo}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        {tipo === "tr" && (
+          <div className="mt-4 border-t border-linha pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-marinho">
+                Qual tipo de Termo de Referência?{" "}
+                <span className="font-normal text-tinta-2">({sugestaoTr.justificativa})</span>
+              </span>
+              {contratacaoConfirmada && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setContratacaoConfirmada(false);
+                    setResultado(null);
+                  }}
+                  className="text-xs font-medium text-rio-escuro hover:underline"
+                >
+                  Voltar à escolha automática
+                </button>
+              )}
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {TIPOS_CONTRATACAO.map((t) => {
+                const ativo = tipoContratacaoEfetivo === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => {
+                      setTipoContratacao(t.id);
+                      setContratacaoConfirmada(true);
+                      setResultado(null);
+                      setVersaoSalvaId(null);
+                    }}
+                    className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      ativo
+                        ? "border-rio bg-marinho text-white"
+                        : "border-linha bg-white text-marinho hover:border-rio"
+                    }`}
+                  >
+                    {t.rotulo}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-[11.5px] text-mudo">Modelo selecionado: {infoContratacao.arquivoModelo}</p>
+          </div>
+        )}
+      </section>
+
+      {/* Passo 2: Formulário enxuto + presets */}
+      <section className="no-print rounded-xl border border-linha bg-white p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-marinho text-xs font-bold text-white">
+              2
+            </span>
+            <h2 className="text-[15px] font-bold text-marinho">Informe os dados essenciais</h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-mudo">Exemplos:</span>
+            {EXEMPLOS_RAPIDOS.map((ex) => (
+              <button
+                key={ex.id}
+                type="button"
+                onClick={() => aplicarExemplo(ex)}
+                className="rounded-md border border-linha bg-fundo px-2.5 py-1 text-[11.5px] font-medium text-marinho hover:border-rio hover:bg-white"
+              >
+                {ex.rotulo}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <label className="block text-xs font-semibold text-marinho md:col-span-2">
+            O que será contratado? (Objeto)
+            <input
+              type="text"
+              value={dados.objeto ?? ""}
+              placeholder="Ex.: Aquisição de papel A4 75g, reforma da cobertura, vigilância patrimonial..."
+              onChange={(e) => setDados({ ...dados, objeto: e.target.value })}
+              className="mt-1.5 w-full rounded-md border border-linha px-3 py-2 text-sm font-normal focus:border-rio focus:outline-none"
+            />
+          </label>
+
+          <label className="block text-xs font-semibold text-marinho">
+            Órgão ou unidade demandante
+            <input
+              type="text"
+              value={dados.orgao ?? ""}
+              placeholder="Ex.: Imprensa Oficial do Estado do Pará (IOEPA)"
+              onChange={(e) => setDados({ ...dados, orgao: e.target.value })}
+              className="mt-1.5 w-full rounded-md border border-linha px-3 py-2 text-sm font-normal focus:border-rio focus:outline-none"
+            />
+          </label>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block text-xs font-semibold text-marinho">
+              Quantidade / escopo
+              <input
+                type="text"
+                value={dados.quantidade ?? ""}
+                placeholder="Ex.: 22.080 resmas (12 meses)"
+                onChange={(e) => setDados({ ...dados, quantidade: e.target.value })}
+                className="mt-1.5 w-full rounded-md border border-linha px-3 py-2 text-sm font-normal focus:border-rio focus:outline-none"
+              />
+            </label>
+            <label className="block text-xs font-semibold text-marinho">
+              <span className="flex items-center justify-between">
+                <span>Valor estimado</span>
+                <Link href="/precos" className="font-medium text-rio-escuro hover:underline">
+                  Buscar preço
+                </Link>
+              </span>
+              <input
+                type="text"
+                value={dados.valor ?? ""}
+                placeholder="Ex.: R$ 28,40 por unidade"
+                onChange={(e) => setDados({ ...dados, valor: e.target.value })}
+                className="mt-1.5 w-full rounded-md border border-linha px-3 py-2 text-sm font-normal focus:border-rio focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <label className="block text-xs font-semibold text-marinho md:col-span-2">
+            Por que o órgão precisa contratar? (Necessidade e contexto principal)
+            <textarea
+              rows={2}
+              value={dados.necessidade ?? ""}
+              placeholder="Explique em poucas linhas o problema a resolver e o objetivo da compra..."
+              onChange={(e) => setDados({ ...dados, necessidade: e.target.value })}
+              className="mt-1.5 w-full rounded-md border border-linha px-3 py-2 text-sm font-normal focus:border-rio focus:outline-none"
+            />
+          </label>
+        </div>
+
+        <details className="rounded-lg border border-linha bg-fundo/60 p-3 text-xs">
+          <summary className="cursor-pointer font-semibold text-marinho">
+            Mais detalhes opcionais (prazo, local, PCA, processo, cabeçalho e assinatura do Word)
+          </summary>
+
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {camposExtras.map((c) => (
+              <label key={c.id} className="block font-medium text-tinta-2">
+                {c.rotulo}
+                <input
+                  type="text"
+                  value={dados[c.id] ?? ""}
+                  placeholder={c.exemplo}
+                  onChange={(e) => setDados({ ...dados, [c.id]: e.target.value })}
+                  className="mt-1 w-full rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs text-marinho"
+                />
+              </label>
+            ))}
+
             {ws && (
-              <label className="block text-sm font-medium">
+              <label className="block font-medium text-tinta-2">
                 Processo vinculado
                 <select
                   value={processoAtivoId}
                   onChange={(e) => definirProcessoAtivo(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-linha px-2 py-1.5 text-xs"
+                  className="mt-1 w-full rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs text-marinho"
                 >
                   {ws.processos.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.numero} — {p.objeto.slice(0, 34)}
+                      {p.numero} — {p.objeto.slice(0, 40)}
                     </option>
                   ))}
                 </select>
               </label>
             )}
-            <label className="block text-sm font-medium">
-              Artefato
+
+            <label className="block font-medium text-tinta-2">
+              Motor de IA
               <select
-                value={tipo}
-                onChange={(e) => {
-                  setTipo(e.target.value as TipoArtefato);
-                  setResultado(null);
-                  setVersaoSalvaId(null);
-                }}
-                className="mt-1 w-full rounded-md border border-linha px-2 py-1.5"
+                value={modelo}
+                onChange={(e) => setModelo(e.target.value)}
+                className="mt-1 w-full rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs text-marinho"
               >
-                {artefatos.map((a) => (
-                  <option key={a.tipo} value={a.tipo}>
-                    {a.sigla}: {a.nome}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <p className="text-xs text-mudo">{art.descricao}</p>
-            <label className="block text-sm font-medium">
-              Modelo de IA
-              <select value={modelo} onChange={(e) => setModelo(e.target.value)} className="mt-1 w-full rounded-md border border-linha px-2 py-1.5">
                 {modelos.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.nome}
@@ -278,245 +652,282 @@ export default function Gerador({ artefatos, campos, modelos }: Props) {
                 ))}
               </select>
             </label>
-          </div>
 
-          <div className="rounded-xl border border-linha bg-white p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Dados do processo</span>
+            {modeloPge && (
+              <div className="grid gap-2 sm:grid-cols-3 md:col-span-2 border-t border-linha pt-3">
+                <input
+                  type="text"
+                  placeholder="Nº do PAE"
+                  value={metadados.pae ?? ""}
+                  onChange={(e) => setMetadados({ ...metadados, pae: e.target.value })}
+                  className="rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Nº do Memorando / ETP"
+                  value={metadados.memorando ?? ""}
+                  onChange={(e) =>
+                    setMetadados({ ...metadados, memorando: e.target.value, numeroDocumento: e.target.value })
+                  }
+                  className="rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Cidade e data"
+                  value={metadados.cidadeData ?? ""}
+                  onChange={(e) => setMetadados({ ...metadados, cidadeData: e.target.value })}
+                  className="rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Servidor responsável"
+                  value={metadados.servidor ?? ""}
+                  onChange={(e) => setMetadados({ ...metadados, servidor: e.target.value })}
+                  className="rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Cargo e matrícula"
+                  value={metadados.cargoMatricula ?? ""}
+                  onChange={(e) => setMetadados({ ...metadados, cargoMatricula: e.target.value })}
+                  className="rounded-md border border-linha bg-white px-2.5 py-1.5 text-xs sm:col-span-2"
+                />
+              </div>
+            )}
+          </div>
+        </details>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-linha pt-4">
+          <p className="text-xs text-mudo">
+            {!podeEditar
+              ? `Perfil atual (${ws?.perfil}) está em modo somente leitura.`
+              : "Evite dados pessoais. Tudo o que preencher entra como fonte verificada."}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {modeloPge && (
               <button
                 type="button"
-                className="text-xs text-rio underline"
-                onClick={() => setDados(Object.fromEntries(campos.map((c) => [c.id, c.exemplo])))}
+                disabled={exportando}
+                onClick={() => baixarWordPge(false)}
+                className="rounded-md border border-linha bg-white px-4 py-2.5 text-sm font-semibold text-marinho hover:border-rio disabled:opacity-40"
               >
-                Preencher exemplo
+                {exportando ? "Gerando .docx…" : "Baixar Word PGE (.docx) direto"}
               </button>
-            </div>
-            {campos.map((c) => (
-              <label key={c.id} className="block text-xs font-medium text-tinta-2">
-                {c.rotulo}
-                <textarea
-                  rows={c.id === "necessidade" || c.id === "contexto" ? 3 : 2}
-                  value={dados[c.id] ?? ""}
-                  placeholder={c.exemplo}
-                  onChange={(e) => setDados({ ...dados, [c.id]: e.target.value })}
-                  className="mt-1 w-full rounded-md border border-linha px-2 py-1.5 text-sm font-normal"
-                />
-              </label>
-            ))}
-            <p className="text-xs text-mudo">Não informe dados pessoais. Tudo o que você preencher pode ser citado como fonte no documento.</p>
+            )}
             <button
               type="button"
               disabled={!podeEditar || carregando || !(dados.objeto ?? "").trim()}
               onClick={gerar}
-              className="w-full rounded-md bg-rio py-2.5 font-semibold text-white hover:bg-rio-escuro disabled:opacity-40"
+              className="rounded-md bg-rio px-5 py-2.5 text-sm font-semibold text-white hover:bg-rio-escuro disabled:opacity-40"
             >
-              {carregando ? "Gerando… (até 1 minuto)" : `Gerar ${art.sigla} com IA`}
+              {carregando ? "Gerando minuta com IA…" : `Gerar ${art.sigla} completo com IA`}
             </button>
-            {!podeEditar && <p className="text-xs text-alerta-borda">Seu perfil atual ({ws?.perfil}) é somente leitura.</p>}
-            {!(dados.objeto ?? "").trim() && <p className="text-xs text-mudo">Informe pelo menos o objeto.</p>}
           </div>
+        </div>
+      </section>
 
-          {resultado && (
-            <div className="rounded-xl border border-linha bg-white p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-sm font-semibold">Checklist{tipo === "etp" ? " do art. 18, § 1º" : ""}</h3>
+      {erro && (
+        <div className="no-print rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+          <p className="font-medium">{erro}</p>
+          <div className="mt-2.5 flex flex-wrap gap-3">
+            {modeloPge && (
+              <button
+                type="button"
+                disabled={exportando}
+                onClick={() => baixarWordPge(false)}
+                className="rounded-md bg-marinho px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-marinho-2"
+              >
+                Baixar modelo PGE (.docx) preenchido sem IA
+              </button>
+            )}
+            {versoesExistentes.length > 0 && (
+              <button type="button" onClick={carregarUltimaVersao} className="text-xs font-semibold underline">
+                Abrir versão salva no processo
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {avisoSalvo && (
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rio/30 bg-rio-claro px-4 py-2.5 text-xs font-medium text-rio-escuro">
+          <span>{avisoSalvo}</span>
+          <Link href="/auditoria" className="font-semibold underline">
+            Ver histórico e versões
+          </Link>
+        </div>
+      )}
+
+      {carregando && !resultado && (
+        <div className="rounded-xl border border-linha bg-white p-10 text-center text-sm text-tinta-2">
+          Estruturando as seções de {art.nome} e conferindo citações na Lei 14.133/2021…
+        </div>
+      )}
+
+      {/* Passo 3: Documento gerado + exportação imediata */}
+      {resultado && (
+        <section className="space-y-4">
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-linha bg-white p-4">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-tinta-2">
+              <span className="font-bold text-marinho">
+                {qtdRevisadas} de {totalSecoes} seções conferidas
+              </span>
+              <span>
+                <strong className="text-marinho">{resultado.relatorio.coberturaPercentual}%</strong> dos parágrafos com
+                fonte
+              </span>
+              {resultado.relatorio.semFonte > 0 && (
+                <span className="font-semibold text-alerta-borda">{resultado.relatorio.semFonte} sem fonte</span>
+              )}
+              {!todasRevisadas && (
                 <button
                   type="button"
                   onClick={() => setRevisadas(Object.fromEntries(art.secoes.map((s) => [s.id, true])))}
-                  className="text-[11px] text-rio underline"
+                  className="font-semibold text-rio-escuro underline"
                 >
-                  Marcar todas
-                </button>
-              </div>
-              <ul className="space-y-1 text-[13px]">
-                {art.secoes.map((s) => {
-                  const sec = resultado.secoes.find((x) => x.id === s.id);
-                  const vazia = (sec?.paragrafos.length ?? 0) === 0;
-                  const semFonte = sec?.paragrafos.some((p) => p.status === "sem_fonte");
-                  return (
-                    <li key={s.id} className="flex gap-2">
-                      <span>{revisadas[s.id] ? "✅" : vazia || semFonte ? "⚠️" : "○"}</span>
-                      <span className="flex-1">{s.titulo}</span>
-                      {vazia && <span className="text-[11px] text-mudo">vazia</span>}
-                      {!vazia && semFonte && <span className="text-[11px] text-mudo">sem fonte</span>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-        </aside>
-
-        <section className="min-w-0">
-          {erro && (
-            <div className="mb-3 rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
-              {erro}
-              {versoesExistentes.length > 0 && (
-                <button type="button" onClick={carregarUltimaVersao} className="ml-2 font-semibold underline">
-                  Carregar versão salva do processo
+                  Confirmar revisão de todas
                 </button>
               )}
             </div>
-          )}
-          {avisoSalvo && (
-            <div className="no-print mb-3 flex items-center justify-between rounded-md border border-[#b5e1f1] bg-rio-claro px-4 py-2.5 text-xs font-medium text-rio-escuro">
-              <span>{avisoSalvo}</span>
-              <Link href="/auditoria" className="underline">Ver na trilha / diff →</Link>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={!modeloPge || exportando}
+                onClick={() => baixarWordPge(true)}
+                className="rounded-md bg-rio px-4 py-2 text-xs font-semibold text-white hover:bg-rio-escuro disabled:opacity-40"
+              >
+                {exportando ? "Exportando .docx…" : "Exportar Word (modelo PGE)"}
+              </button>
+              <button
+                type="button"
+                onClick={() => baixar(`${art.sigla}.md`, paraMarkdown(art, resultado, orgao, dispositivos), "text/markdown")}
+                className="rounded-md border border-linha bg-white px-3 py-2 text-xs font-medium text-marinho hover:border-rio"
+              >
+                Markdown
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="rounded-md border border-linha bg-white px-3 py-2 text-xs font-medium text-marinho hover:border-rio"
+              >
+                Imprimir / PDF
+              </button>
+              <button
+                type="button"
+                disabled={!todasRevisadas || !podeAssinar}
+                onClick={registrarAssinatura}
+                className="rounded-md bg-marinho px-3.5 py-2 text-xs font-semibold text-white disabled:opacity-40"
+              >
+                Registrar aprovação
+              </button>
             </div>
-          )}
-          {!resultado && !erro && (
-            <div className="rounded-xl border border-dashed border-linha bg-white p-10 text-center text-mudo space-y-2">
-              <div>{carregando ? "A IA está redigindo e verificando as citações…" : `Preencha os dados e gere o ${art.nome}.`}</div>
-              {versoesExistentes.length > 0 && !carregando && (
-                <button type="button" onClick={carregarUltimaVersao} className="text-xs font-semibold text-rio underline">
-                  Ou abra {art.sigla} v{versoesExistentes[0].versao} já salvo neste processo
-                </button>
-              )}
-            </div>
-          )}
-          {resultado && (
-            <div className="space-y-4">
-              <div className="rounded-xl border border-linha bg-white p-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <span><b>{resultado.relatorio.coberturaPercentual}%</b> dos parágrafos com fonte</span>
-                <span className={resultado.relatorio.semFonte ? "text-alerta-borda" : ""}><b>{resultado.relatorio.semFonte}</b> sem fonte</span>
-                <span><b>{resultado.relatorio.citacoesDescartadas}</b> citações inválidas descartadas</span>
-                <span className="text-mudo">Modelo: {resultado.registro.modelo}</span>
-                <span className="text-mudo font-mono text-xs break-all">SHA-256 {resultado.hash.slice(0, 16)}…</span>
+          </div>
+
+          <article className="rounded-xl border border-linha bg-white px-7 py-6 space-y-6 font-serif text-[15px] leading-relaxed">
+            <header className="font-sans">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-bold text-marinho">{art.nome}</h2>
+                <span className="rounded-full bg-alerta px-2.5 py-0.5 text-[11px] font-semibold text-alerta-borda">
+                  {todasRevisadas ? "conferido" : "em revisão"}
+                </span>
               </div>
+              {orgao && <p className="text-sm text-tinta-2">{orgao}</p>}
+            </header>
 
-              <article className="rounded-xl border border-linha bg-white px-7 py-6 space-y-6 font-serif text-[15px] leading-relaxed">
-                <header className="font-sans">
-                  <h2 className="text-lg font-bold">{art.nome}</h2>
-                  {orgao && <p className="text-sm text-tinta-2">{orgao}</p>}
-                  <p className="mt-1 text-xs text-mudo">Gerado com IA. Revise e edite cada seção antes de exportar ou aprovar.</p>
-                </header>
-                {art.secoes.map((s) => {
-                  const sec = resultado.secoes.find((x) => x.id === s.id);
-                  const emEdicao = editandoSecao === s.id;
-                  return (
-                    <div key={s.id} className="border-t border-linha pt-4">
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-sans text-[13px] font-semibold uppercase tracking-wide text-tinta-2">
-                          {s.titulo}
-                          {s.obrigatoria && tipo === "etp" && (
-                            <span className="ml-2 align-middle rounded bg-rio-claro px-1.5 py-0.5 text-[10px] font-medium text-rio-escuro">
-                              obrigatório (§ 2º)
-                            </span>
-                          )}
-                        </h3>
-                        <div className="no-print flex shrink-0 items-center gap-3 font-sans text-xs text-tinta-2">
-                          {podeEditar && !emEdicao && (
-                            <button type="button" onClick={() => iniciarEdicao(s.id)} className="text-rio hover:underline">
-                              Editar
-                            </button>
-                          )}
-                          <label className="flex items-center gap-1.5">
-                            <input
-                              type="checkbox"
-                              checked={!!revisadas[s.id]}
-                              onChange={(e) => setRevisadas({ ...revisadas, [s.id]: e.target.checked })}
-                            />
-                            Revisado
-                          </label>
-                        </div>
-                      </div>
-
-                      {emEdicao ? (
-                        <div className="no-print mt-2 space-y-2 font-sans">
-                          <textarea
-                            rows={5}
-                            value={textoEdicao}
-                            onChange={(e) => setTextoEdicao(e.target.value)}
-                            className="w-full rounded-md border border-rio px-3 py-2 text-sm"
-                          />
-                          <div className="flex gap-2">
-                            <button
-                              type="button"
-                              onClick={() => salvarEdicaoSecao(s.id)}
-                              className="rounded bg-rio px-3 py-1.5 text-xs font-semibold text-white"
-                            >
-                              Salvar seção e gerar nova versão
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setEditandoSecao(null)}
-                              className="rounded border border-linha px-3 py-1.5 text-xs"
-                            >
-                              Cancelar
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          {(sec?.paragrafos.length ?? 0) === 0 && (
-                            <p className="mt-2 text-sm text-alerta-borda">A IA não redigiu esta seção. Clique em Editar para preencher.</p>
-                          )}
-                          {sec?.paragrafos.map((p, i) => (
-                            <Paragrafo
-                              key={i}
-                              p={p}
-                              dispositivos={dispositivos}
-                              fatos={resultado.fatos}
-                              aberta={fonteAberta}
-                              abrir={setFonteAberta}
-                            />
-                          ))}
-                        </>
+            {art.secoes.map((s) => {
+              const sec = resultado.secoes.find((x) => x.id === s.id);
+              const emEdicao = editandoSecao === s.id;
+              return (
+                <div key={s.id} className="border-t border-linha pt-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-sans text-[13.5px] font-bold text-marinho">
+                      {s.titulo}
+                      {s.obrigatoria && tipo === "etp" && (
+                        <span className="ml-2 align-middle rounded bg-rio-claro px-1.5 py-0.5 text-[10.5px] font-medium text-rio-escuro">
+                          obrigatório
+                        </span>
                       )}
+                    </h3>
+                    <div className="no-print flex shrink-0 items-center gap-3 font-sans text-xs text-tinta-2">
+                      {podeEditar && !emEdicao && (
+                        <button type="button" onClick={() => iniciarEdicao(s.id)} className="text-rio-escuro hover:underline">
+                          Editar
+                        </button>
+                      )}
+                      <label className="flex cursor-pointer items-center gap-1.5">
+                        <input
+                          type="checkbox"
+                          checked={!!revisadas[s.id]}
+                          onChange={(e) => setRevisadas({ ...revisadas, [s.id]: e.target.checked })}
+                        />
+                        Conferido
+                      </label>
                     </div>
-                  );
-                })}
-                {resultado.pendencias.length > 0 && (
-                  <div className="rounded-md bg-alerta border border-alerta-borda p-4 text-sm">
-                    <div className="font-medium">Pendências para o servidor completar</div>
-                    <ul className="mt-2 list-disc pl-5 space-y-1">
-                      {resultado.pendencias.map((p, i) => (
-                        <li key={i}>{p}</li>
-                      ))}
-                    </ul>
                   </div>
-                )}
-              </article>
 
-              <div className="no-print flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  disabled={!todasRevisadas}
-                  onClick={() => baixar(`${art.sigla}.doc`, paraWord(art, resultado, orgao, dispositivos), "application/msword")}
-                  className="rounded-lg bg-rio px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
-                >
-                  Exportar para Word
-                </button>
-                <button
-                  type="button"
-                  disabled={!todasRevisadas}
-                  onClick={() => baixar(`${art.sigla}.md`, paraMarkdown(art, resultado, orgao, dispositivos), "text/markdown")}
-                  className="rounded-md border border-linha bg-white px-4 py-2 text-sm disabled:opacity-40"
-                >
-                  Exportar Markdown
-                </button>
-                <button
-                  type="button"
-                  disabled={!todasRevisadas}
-                  onClick={() => window.print()}
-                  className="rounded-md border border-linha bg-white px-4 py-2 text-sm disabled:opacity-40"
-                >
-                  Imprimir / Salvar PDF
-                </button>
-                <button
-                  type="button"
-                  disabled={!todasRevisadas || !podeAssinar}
-                  onClick={registrarAssinatura}
-                  className="rounded-lg bg-marinho px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
-                >
-                  Registrar aprovação (SHA-256)
-                </button>
-                {!todasRevisadas && <span className="text-xs text-mudo">Marque todas as seções como revisadas para exportar ou aprovar.</span>}
+                  {emEdicao ? (
+                    <div className="no-print mt-2 space-y-2 font-sans">
+                      <textarea
+                        rows={5}
+                        value={textoEdicao}
+                        onChange={(e) => setTextoEdicao(e.target.value)}
+                        className="w-full rounded-md border border-rio px-3 py-2 text-sm"
+                      />
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => salvarEdicaoSecao(s.id)}
+                          className="rounded bg-rio px-3 py-1.5 text-xs font-semibold text-white"
+                        >
+                          Salvar alteração
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditandoSecao(null)}
+                          className="rounded border border-linha px-3 py-1.5 text-xs"
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {(sec?.paragrafos.length ?? 0) === 0 && (
+                        <p className="mt-2 text-sm text-alerta-borda">
+                          Seção ainda sem texto. Clique em Editar para preencher ou complemente direto no Word.
+                        </p>
+                      )}
+                      {sec?.paragrafos.map((p, i) => (
+                        <Paragrafo
+                          key={i}
+                          p={p}
+                          dispositivos={dispositivos}
+                          fatos={resultado.fatos}
+                          aberta={fonteAberta}
+                          abrir={setFonteAberta}
+                        />
+                      ))}
+                    </>
+                  )}
+                </div>
+              );
+            })}
+
+            {resultado.pendencias.length > 0 && (
+              <div className="rounded-md border border-alerta-borda bg-alerta p-4 text-sm font-sans">
+                <div className="font-semibold text-marinho">Pendências para completar</div>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-tinta-2">
+                  {resultado.pendencias.map((p, i) => (
+                    <li key={i}>{p}</li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          )}
+            )}
+          </article>
         </section>
-      </div>
+      )}
     </div>
   );
 }
@@ -536,10 +947,12 @@ function Paragrafo({
 }) {
   const semFonte = p.status === "sem_fonte";
   return (
-    <div className={`mt-2 rounded-md ${semFonte ? "bg-alerta border-b-2 border-dashed border-alerta-borda px-3 py-2" : ""}`}>
+    <div className={`mt-2 rounded-md ${semFonte ? "border-b-2 border-dashed border-alerta-borda bg-alerta px-3 py-2" : ""}`}>
       <p>{p.texto}</p>
       <div className="mt-1 flex flex-wrap gap-1.5 font-sans">
-        {semFonte && <span className="text-[11px] font-medium text-alerta-borda">Sem fonte verificada: revisar ou remover</span>}
+        {semFonte && (
+          <span className="text-[11px] font-medium text-alerta-borda">Sem fonte verificada: revisar ou editar</span>
+        )}
         {p.fontes.map((f) => {
           const lei = f.startsWith("L14133.");
           const rotulo = lei ? dispositivos[f]?.rotulo.replace("Lei 14.133/2021, ", "") : fatos.find((x) => x.id === f)?.rotulo;
@@ -549,7 +962,9 @@ function Paragrafo({
               <button
                 type="button"
                 onClick={() => abrir(aberta === chave ? null : chave)}
-                className={`rounded-[5px] px-1.5 py-px text-[11px] ${lei ? "bg-rio-claro text-rio-escuro" : "bg-[#e8efff] text-[#1d4ed8]"}`}
+                className={`rounded-[5px] px-1.5 py-px text-[11px] ${
+                  lei ? "bg-rio-claro text-rio-escuro" : "bg-[#e8efff] text-[#1d4ed8]"
+                }`}
               >
                 {lei ? `Lei 14.133, ${rotulo ?? f.replace("L14133.", "")}` : `Informado: ${rotulo}`}
               </button>
@@ -557,18 +972,20 @@ function Paragrafo({
                 <span className="absolute left-0 top-6 z-10 block w-80 rounded-md border border-linha bg-white p-3 text-xs text-tinta-2 shadow-lg">
                   {lei ? (
                     <>
-                      <b className="block">{dispositivos[f]?.rotulo ?? f}</b>
+                      <b className="block text-marinho">{dispositivos[f]?.rotulo ?? f}</b>
                       <span className="mt-1 block">{dispositivos[f]?.texto ? `“${dispositivos[f]?.texto}”` : "Consulte a aba Base legal."}</span>
-                      {dispositivos[f]?.observacao && <span className="mt-1 block text-alerta-borda">{dispositivos[f]?.observacao}</span>}
+                      {dispositivos[f]?.observacao && (
+                        <span className="mt-1 block text-alerta-borda">{dispositivos[f]?.observacao}</span>
+                      )}
                       {dispositivos[f]?.url && (
-                        <a className="mt-2 block text-rio underline" href={dispositivos[f]?.url} target="_blank" rel="noreferrer">
+                        <a className="mt-2 block text-rio-escuro underline" href={dispositivos[f]?.url} target="_blank" rel="noreferrer">
                           Abrir no Planalto
                         </a>
                       )}
                     </>
                   ) : (
                     <>
-                      <b className="block">Dado informado: {rotulo}</b>
+                      <b className="block text-marinho">Dado informado: {rotulo}</b>
                       <span className="mt-1 block">{fatos.find((x) => x.id === f)?.valor}</span>
                     </>
                   )}
@@ -577,7 +994,9 @@ function Paragrafo({
             </span>
           );
         })}
-        {p.descartadas.length > 0 && <span className="text-[11px] text-red-700">Citação descartada: {p.descartadas.join(", ")}</span>}
+        {p.descartadas.length > 0 && (
+          <span className="text-[11px] text-red-700">Citação descartada: {p.descartadas.join(", ")}</span>
+        )}
       </div>
     </div>
   );

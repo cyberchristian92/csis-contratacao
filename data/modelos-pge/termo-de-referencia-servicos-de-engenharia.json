@@ -1,0 +1,1350 @@
+{
+  "modelo": "termo-de-referencia-servicos-de-engenharia",
+  "arquivoOriginal": "termo-de-referencia-servicos-de-engenharia.docx",
+  "blocos": [
+    {
+      "tipo": "titulo",
+      "nivel": 1,
+      "texto": "TERMO DE REFERÊNCIA DE OBRAS OU SERVIÇOS DE ENGENHARIA",
+      "caminho_xml": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "PAE nº aaaa/nnnn",
+      "caminho_xml": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "tipo": "tabela",
+      "nivel": 1,
+      "texto": "1 - O QUE SERÁ CONTRATADO? (art. 6°, XXIII, a e i)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "1 - O QUE SERÁ CONTRATADO? (art. 6°, XXIII, a e i)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: nas colunas abaixo deve ser incluída a descrição detalhada das obra(s) e/ou serviço(s) de engenharia a serem contratados, evitando que os licitantes ofereçam propostas que não atendam às necessidades da administração pública.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Todas as características do objeto que sejam importantes para a formulação das propostas devem estar descritas, observando a solução prevista no estudo técnico preliminar, com seus quantitativos e unidades de medida.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "O valor estimado a ser indicado no TR é o mesmo informado no estudo técnico preliminar. Em etapa posterior, a administração pública elaborará o orçamento estimado.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Lote",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Item",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Descrição",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Código SIMAS",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Und",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Qtd",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Valor Unitário Estimado",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[7]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Total",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[8]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "1",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "1",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[7]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[8]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "2",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[7]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[8]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "2",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "1",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[7]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[8]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "2",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[5]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[6]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[7]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[8]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "VALOR GLOBAL ESTIMADO",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[8]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "R$ 0,00",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[8]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "2 - JUSTIFICATIVA DA NÃO DIVISÃO DO OBJETO EM LOTES E/OU DO AGRUPAMENTO EM GRUPOS (art. 40, §§ 2° e 3°, da Lei Federal nº 14.133/21)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[9]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: Entende-se como “lote” a divisão de um único item em diversos objetos licitatórios (lotes) e como “grupo” a aglutinação de diversos itens (que poderiam, em tese, ser licitados autonomamente) para a formação de um único objeto licitatório (grupo).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[10]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Em razão do princípio do parcelamento, o loteamento é sempre a regra, podendo não ser aplicável somente quando: i) a economia de escala, a redução de custos de gestão de contratos ou a maior vantagem na contratação recomendar a compra do item do mesmo fornecedor; ii) o objeto a ser contratado configurar sistema único e integrado e houver a possibilidade de risco ao conjunto do objeto pretendido; iii) o processo de padronização ou de escolha de marca levar a fornecedor exclusivo.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[10]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Pela mesmo princípio, o agrupamento é medida excepcional, devendo sua vantagem técnica e econômica ser justificada nos autos.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[10]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "3 - DESCRIÇÃO DA SOLUÇÃO (art. 6°, XXIII, c)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[11]/w:tc[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "3.1 - Qual o motivo da contratação?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[12]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[12]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: A solução foi prevista, em regra, no estudo técnico preliminar e consiste na descrição de todas as obra(s) e/ou serviço(s) de engenharia necessárias para a administração pública resolver o problema (demanda) que gerou a contratação.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[13]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nesse campo, deve haver a descrição do motivo da solução e o resumo da solução escolhida.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[13]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "4 - NATUREZA E GARANTIA DO SERVIÇO (art. 6°, XXIII, a; art. 18, III)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[14]/w:tc[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "4.1 - Natureza",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[15]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Serviço comum de engenharia",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[15]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Serviço especial de engenharia",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[15]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Obra",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[15]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "4.2 - Haverá garantia do serviço?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[16]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim. De acordo com o estudo técnico preliminar, o contratado deverá prestar garantia pelos serviços prestados de, no mínimo, N meses, após a sua conclusão.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[16]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[17]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "5 - CRITÉRIOS DE SELEÇÃO (art. 6°, XXIII, h)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[18]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: O TR deve prever os critérios e regras da fase competitiva da licitação, as quais servirão de base para a elaboração do edital e do contrato.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[19]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Por isso, ele indicará a modalidade licitatória escolhida para a contratação (pregão, por exemplo) ou informar se será contratação direta por dispensa ou inexigibilidade.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[19]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Se a dispensa for em razão do valor, utiliza-se a dispensa eletrônica.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[19]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.1 - forma de contratação",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[20]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Inexigibilidade de licitação, com fundamento no art. 74, Y, da Lei Federal nº 14.133/21.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[20]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Dispensa de licitação em razão do valor*, com fundamento no art. 75, II, da Lei Federal nº 14.133/21.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[21]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "* Nesta hipótese, deve-se utilizar preferencialmente a dispensa eletrônica.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[21]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Dispensa de licitação, com fundamento no art. 75, Y, da Lei Federal nº 14.133/21.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[22]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Pregão eletrônico.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[23]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Concorrência.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[23]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.2 - critério de julgamento",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[24]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Menor preço, conforme justificado no ETP.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[24]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Melhor técnica, conforme justificado no ETP e no documento do seq. X.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[24]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Técnica e preço, conforme justificado no ETP e no documento do seq. X.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[25]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Maior desconto, conforme justificado no ETP.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[25]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Maior retorno econômico, conforme justificado no ETP.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[25]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: Critério de julgamento é aquele utilizado para selecionar a proposta mais vantajosa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[26]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Quando o critério escolhido for o de melhor técnica ou técnica e preço, o art. 18º, IX, exige a motivação circunstanciada dos critérios de pontuação e julgamento das propostas técnicas.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[26]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.3 - O orçamento estimado é sigiloso?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[27]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[27]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Caso se assinale “sim”)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[27]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[28]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.4 - Critério para a proposta ser aceita",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[29]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "A proposta deve observar os valores unitários e global máximos aceitáveis conforme planilha de composição de preços do orçamento estimado.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[29]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: Critério de aceitabilidade dos preços é o valor máximo para a contratação, seja em valor global ou valor unitário de cada item. Caso o licitante apresente proposta em desconformidade com o valor máximo aceitável, ele será desclassificado.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[30]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "O critério de aceitabilidade pode ser sigiloso, se a administração pública justificar que essa medida será favorável à obtenção de proposta mais vantajosa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[30]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Se o orçamento estimado for sigiloso, o licitante não saberá os valores unitários e global máximos, razão pela qual o critério de aceitabilidade do preço também será considerado “sigiloso” para todos os fins.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[30]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "5.5 - Há itens com preferência para microempresas e empresas de pequeno porte?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[31]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[31]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Indicar os itens: (Caso se assinale “sim”)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[31]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[32]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: O tratamento diferenciado para microempresas (ME) e empresa de pequeno porte (EPP) deve ser realizado a partir da: i) licitação exclusiva quando um item ou lote não ultrapassar R$ 80.000,00; ii) estabelecimento, em certames para aquisição de bens de natureza divisível, de cota de até 25% (vinte e cinco por cento) do objeto (Lei Complementar nº 123, de 14 de dezembro de 2006, art. 48, I e III).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[33]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "6 - REQUISITOS DA CONTRATADA (art. 6°, XXIII, d)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[34]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: Os requisitos da contratação também estão no estudo técnico preliminar e se referem ao atendimento das necessidades; critérios e práticas de sustentabilidade que podem constar das especificações técnicas dos produtos e serviços ou das obrigações da contratada e requisitos específicos de habilitação técnica; identificação das soluções existentes no mercado, como produtos, fornecedores, fabricantes, etc.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[35]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "O Termo de Referência estabelecerá os seguintes critérios:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[35]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Habilitação Jurídica e Regularidade Fiscal: O TR indicará os requisitos legais que as empresas devem atender para participar do processo licitatório. Em regra, a habilitação jurídica é comprovada pela inscrição no SICAF sem pendências para a participação em licitação ou contratação. Caso o objeto a ser contrato demande outros documentos ou informações, estes precisam estar descritos no TR, com a correspondente justificativa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[35]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Qualificação Econômico-Financeira: O TR definirá os critérios para avaliar a capacidade financeira das empresas concorrentes. Essa análise considera aspectos como patrimônio líquido, capital social, capacidade de pagamento e saúde financeira da empresa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[35]/w:tc[1]/w:p[4]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Qualificação Técnica: O TR também estabelecerá os requisitos técnicos que as empresas devem atender. Esses critérios devem ser previstos no próprio termo de referência.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[35]/w:tc[1]/w:p[5]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "6.1 - Será exigida habilitação técnica?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[36]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[36]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Qual?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[36]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Especificar a exigência, Caso se assinale “sim”)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[36]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Por que?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[37]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "(Caso se assinale “sim”)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[37]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[38]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "6.2 - Qualificações técnicas exigidas",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[39]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Declaração de ciência das informações necessárias para o cumprimento da futura obrigação contratual.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[39]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Justificar o motivo da exigência, indicando a legislação aplicável, se for o caso).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[39]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Registro na entidade profissional competente.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[40]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Justificar o motivo de cada exigência, indicando a legislação aplicável, se for o caso).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[40]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Indicação de pessoal técnico, instalações e aparelhamento para o cumprimento da futura obrigação contratual com a comprovação de qualificação técnica de cada membro da equipe técnica responsável pela execução dos trabalhos.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[41]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Justificar o motivo da exigência, indicando a legislação aplicável, se for o caso).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[41]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Atestado de responsabilidade técnica relativos à qualificação técnico-profissional com comprovação de registro em conselho profissional competente, quando for o caso.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[42]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Justificar o motivo da exigência, indicando a legislação aplicável, se for o caso, e indicar o que o atestado deve conter ou comprovar).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[42]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Atestado de capacidade, relativo à qualificação técnico operacional.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[43]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Justificar o motivo da exigência, indicando a legislação aplicável, se for o caso, e indicar o que o atestado deve conter ou comprovar).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[43]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro previsto em lei especial.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[44]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar: (Indicar o requisito e o seu fundamento legal).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[44]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (Justificar o motivo da exigência, indicando a legislação aplicável, se for o caso).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[44]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não será exigida prova de qualificação técnica em razão da baixa complexidade da contratação.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[45]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: Os critérios de qualificação técnica estão no art. 67 da Lei Federal nº 14.133/21, cabendo ao TR traduzir as exigências de forma clara e concisa, com as especificações quantitativas e qualitativas dos critérios a observados pelo licitante.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[46]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Ex: Se o objeto do contrato for a organização de eventos, a administração pública deve exigir que o licitante comprove ter experiência na organização de um número mínimo de eventos similares, especificando o que deve constar no certificado comprobatório.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[46]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "6.3 - Há critério de sustentabilidade?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar: (Caso se assinale “sim”)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ uso de equipamentos de climatização mecânica ou de novas tecnologias de resfriamento do ar, que utilizem energia elétrica apenas nos ambientes onde for indispensável;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ automação da iluminação do prédio, projeto de iluminação, interruptores, iluminação ambiental, iluminação-tarefa e uso de sensores de presença;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[3]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ uso de materiais de iluminação de alto rendimento e eficientes;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[4]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ uso de energia limpa para aquecimento de água;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[5]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ sistema de medição individualizado de consumo de água e energia;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[6]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ sistema de reuso de água e de tratamento de efluentes gerados;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[7]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ diversificação da matriz de abastecimento de água por meio da utilização de fontes alternativas de água não potável, com o possível aproveitamento de águas pluviais e de rebaixamento de lençol freático, agregando ao sistema hidráulico elementos que possibilitem a captação, o transporte, o armazenamento e seu aproveitamento, quando possível e conforme a característica do insumo captado;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[8]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ utilização de materiais reciclados, recicláveis, reutilizáveis, reaproveitáveis, biodegradáveis e compostáveis, e que reduzam a necessidade de manutenção; e",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[9]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ utilização de materiais reciclados oriundos dos resíduos sólidos da construção civil e de demolição, ampliando-se, sempre que possível, o número de itens reciclados de insumos e/ou materiais nas tabelas de custos administrativos.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[10]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Outro: (...)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[47]/w:tc[3]/w:p[11]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não. Justificar: (Caso se assinale “não”)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[48]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: As diretrizes e critérios de sustentabilidade a serem observados nas licitações e contratações realizadas pela Administração Pública Estadual estão previstas no Decreto Estadual nº 4.193, de 18 de setembro de 2024. No caso de obras e serviços de engenharia, há critérios específicos previstos no art. 7º do normativo.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[49]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "6.4 - Há riscos a serem assumidos pela contratada?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[50]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[50]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Especificar: (Caso se assinale “sim”)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[50]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[51]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: Somente é possível definir os riscos se a análise de risco tiver sido realizada. Nessa hipótese, os riscos devem ser especificados neste campo, sem prejuízo de complemento em eventual matriz de risco contratual.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[52]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "6.5 - Há previsão de vistoria?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[53]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[53]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "O licitante deverá realizar vistoria nas instalações do local de execução dos serviços no período de dd/mm/aaaa a dd/mm/aaaa, no horário de XXhYYm às XXhYYm, mediante agendamento para acompanhamento de servidor do órgão.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[53]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Caso o licitante não tenha interesse na vistoria, deverá firmar declaração nesse sentido, concordando com as condições do local de trabalho, renunciando à possibilidade de alegar desconhecimento das instalações posteriormente.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[53]/w:tc[3]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[54]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "7 – MODELO DE EXECUÇÃO DO OBJETO (art. 6°, XXIII, e)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[55]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: O campo relativo à forma de prestação do serviço deve conter a descrição da dinâmica de execução do contrato com seus métodos e rotinas, tais como:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "1. Quando e onde os serviços serão prestados ou a obra será executada?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "2. Qual será o regime de execução (a. Empreitada por preço unitário; b. Empreitada por preço global; c. Empreitada integral; d. Contratação por tarefa; e. Contratação semi-integrada; f. Contratação integrada; g. Fornecimento e prestação de serviço associado.)?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[1]/w:p[4]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "3. Como ocorrerá a medição da execução dos serviços?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[1]/w:p[5]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "4. Como ocorrerá o recebimento do objeto contratual?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[1]/w:p[6]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "5. É possível a subcontratação do objeto contratual?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[1]/w:p[7]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Os tópicos acima são exemplificativos, devendo o setor demandante tratar de todos os outros tópicos essenciais para adequada dinâmica de execução do contrato",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[56]/w:tc[1]/w:p[9]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "7.1 - Qual local e data de execução do serviço/obra?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[57]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[57]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "7.2 - Qual será o regime de execução?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[58]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[58]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "7.3 Como ocorrerá a medicação de execução dos serviços?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[59]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[59]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "7.4. Como ocorrerá o recebimento do objeto?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[60]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[60]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "7.5 É possível a subcontratação do objeto?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[61]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[61]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "8 - PRAZO, FORMA DE PAGAMENTO E GARANTIA DO CONTRATO (art. 6°, XXIII, a e g)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[62]/w:tc[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "8.1 - Prazo do contrato",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[63]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "X meses.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[63]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: O prazo do contrato deve ser o suficiente para sua execução. Como regra, ele não deve ter duração superior a 1 exercício financeiro, porém, caso o ultrapasse, o prazo deve observar as leis orçamentárias, especialmente o plano plurianual.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "A Lei de Licitações prevê os seguintes prazos de vigência para contratos de serviços:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nos contratos de fornecimento e prestação de serviço associado, a vigência deve ser a do prazo do fornecimento inicial até cinco anos;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Os contratos de serviços contínuos, fornecimentos contínuos e de aluguel de equipamentos e programas de informática podem ter duração inicial de 5 anos, prorrogáveis por até 10 anos;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[4]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Os decorrentes de dispensa de licitação para alta complexidade tecnológica e defesa nacional, forças armadas e segurança nacional, ciência e inovação, transferência de tecnologia para o SUS e insumos estratégicos para a saúde podem ter duração de até 10 anos;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[5]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Os contratos de serviços em regime de monopólio podem ter vigência indeterminada;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[6]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Os contratos de operação continuada de sistemas estruturantes podem ter duração de até 15 anos;",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[7]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Os contratos de eficiência sem investimento podem ter duração de até 10 anos, enquanto os com investimento podem ter duração de até 35 anos.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[64]/w:tc[1]/w:p[8]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "8.2 - Haverá possibilidade de prorrogação?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[65]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim, na forma do art. 107 da Lei 14.133/2011.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[65]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Sim, na forma do art. 111 da Lei 14.133/2011.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[65]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[66]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: O art. 107 trata da prorrogação sucessiva de contratos de serviços e fornecimento contínuo, enquanto o art. 111 versa sobre os contratos de escopo predefinido.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[67]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "8.3 - Forma de pagamento",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[68]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Meio",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[68]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Ordem bancária.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[68]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Onde?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[69]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Conta corrente da contratada no Banco do Estado do Pará.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[69]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Qual o prazo?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[70]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Até X dias corridos, a contar do recebimento da nota fiscal (ou fatura) com o comprovante de regularidade fiscal da contratada.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[70]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Prova da regularidade fiscal",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[71]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "A regularidade fiscal pode ser provada:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[71]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "1. por consulta ao SICAF ou Cadastramento Unificado de Licitante; ou",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[71]/w:tc[3]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "2. pela apresentação dos documentos constantes no art. 68 da Lei Federal nº 14.133/21, quando não for possível consultar aos sistemas oficiais.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[71]/w:tc[3]/w:p[3]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "8.4 - Qual a garantia do contrato?",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[72]/w:tc[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ X% do valor inicial do contrato.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[72]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (caso tenha garantia)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[72]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Seguro-garantia com obrigação de conclusão do objeto do contrato",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[73]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (caso tenha garantia)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[73]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "☐ Não há.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[74]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "Justificativa: (caso não tenha garantia)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[74]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: Não se confunde com a garantia de produto.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Trata-se de um percentual do valor do contrato que servirá de “caução” para assegurar a prestação do serviço ou fornecimento do produto.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Se o contrato for executado corretamente, a garantia é devolvida ao contratado.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[1]/w:p[3]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Se o contrato não for cumprido pelo particular, o Estado pode ficar com a garantia como ressarcimento pelos eventuais prejuízos causados pela inexecução contratual ou como pagamento de eventual multa contratual.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[1]/w:p[4]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "O percentual somente pode ser superior a 5% mediante justificativa na complexidade técnica ou nos riscos envolvidos, não podendo ser superior a 10%. Tanto a exigência quanto a dispensa de garantia devem ser justificadas.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[1]/w:p[5]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "A garantia pode ser prestada, de acordo com opção do contratado, por uma das seguintes modalidades: caução em dinheiro ou em títulos da dívida pública; seguro-garantia; ou fiança bancária.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[75]/w:tc[1]/w:p[6]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 2,
+      "texto": "9 - PREVISÃO ORÇAMENTÁRIA (art. 6°, XXIII, j)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[76]/w:tc[1]"
+    },
+    {
+      "tipo": "titulo",
+      "nivel": 3,
+      "texto": "9.1 - Dados orçamentários da contratação",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Funcional Programática:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "xxx.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[77]/w:tc[3]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Elemento de Despesa:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[78]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "xxx.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[78]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Fonte do Recurso:",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[79]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 3,
+      "texto": "xxx.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[79]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Nota explicativa: É a indicação do elemento de despesa, fonte de recurso e funcional programática, que aponte a existência de recursos orçamentários suficientes para a contratação.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[81]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 3,
+      "texto": "Esses dados estão sujeitos à revisão por ocasião da emissão do atestado de disponibilidade orçamentária.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[81]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cidade (PA), 30 de julho de 2024.",
+      "caminho_xml": "/w:document/w:body/w:p[4]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "(Assinatura)",
+      "caminho_xml": "/w:document/w:body/w:p[6]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Nome do Servidor",
+      "caminho_xml": "/w:document/w:body/w:p[7]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cargo e matrícula",
+      "caminho_xml": "/w:document/w:body/w:p[8]"
+    }
+  ]
+}

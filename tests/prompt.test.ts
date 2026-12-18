@@ -9,4 +9,15 @@ describe("prompt", () => {
     expect(prompt).toContain("etp-XIII");
     expect(system).toMatch(/Nunca invente ids/);
   });
+
+  it("deriva o prompt do modelo específico de TR quando tipoContratacao é informado", () => {
+    const { prompt, art } = montarPrompt({
+      tipo: "tr",
+      tipoContratacao: "locacao_imovel",
+      dados: { objeto: "Locação de imóvel para sede regional" },
+    });
+    expect(art.modeloPge).toBe("termo-de-referencia-locacao-de-imoveis");
+    expect(prompt).toContain("termo-de-referencia-locacao-de-imoveis");
+    expect(prompt).toContain("[L14133.art74-V]");
+  });
 });

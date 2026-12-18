@@ -1,0 +1,210 @@
+{
+  "modelo": "analise-de-riscos",
+  "arquivoOriginal": "analise-de-riscos.docx",
+  "blocos": [
+    {
+      "tipo": "titulo",
+      "nivel": 1,
+      "texto": "ANÁLISE DE RISCO",
+      "caminho_xml": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "PAE nº aaaa/nnnn",
+      "caminho_xml": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "tipo": "tabela",
+      "nivel": 1,
+      "texto": "RISCO | PROBABILIDADE | IMPACTO | DANO",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "RISCO",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "PROBABILIDADE",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "IMPACTO",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "DANO",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: espaço para descrever o risco.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "(preencher aqui)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "☐ Baixa.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "☐ Média.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "☐ Alta.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[3]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "☐ Baixo.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: espaço para identificar o dano decorrente da ocorrência do evento futuro.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "(preencher aqui)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "☐ Médio.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "☐ Alto.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "AÇÃO",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "DESCRIÇÃO",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "RESPONSÁVEL",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "PREVENTIVA",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: Identificar a ação a ser adotada para diminuir a probabilidade de acontecer o evento indesejado (dano).",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "(preencher aqui)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nome do Responsável",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "(preencher aqui)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[6]/w:tc[3]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "CONTINGENCIAL",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[1]/w:p[1]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nota explicativa: Identificar a ação a ser adotada para diminuir os efeitos do evento indesejado (dano), caso ele ocorra.",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[2]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "(preencher aqui)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[2]/w:p[2]"
+    },
+    {
+      "tipo": "texto_fixo",
+      "nivel": 2,
+      "texto": "Nome do Responsável",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[3]/w:p[1]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 2,
+      "texto": "(preencher aqui)",
+      "caminho_xml": "/w:document/w:body/w:tbl[1]/w:tr[7]/w:tc[3]/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cidade (UF), 17 de dezembro de 2026.",
+      "caminho_xml": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "(Assinatura)",
+      "caminho_xml": "/w:document/w:body/w:p[3]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Nome do Servidor",
+      "caminho_xml": "/w:document/w:body/w:p[4]"
+    },
+    {
+      "tipo": "campo",
+      "nivel": 1,
+      "texto": "Cargo e matrícula",
+      "caminho_xml": "/w:document/w:body/w:p[5]"
+    }
+  ]
+}

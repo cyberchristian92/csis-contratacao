@@ -17,6 +17,9 @@ export type CampoId = (typeof CAMPOS)[number]["id"];
 
 export const EntradaSchema = z.object({
   tipo: z.enum(["dfd", "pca", "etp", "riscos", "tr", "edital", "parecer", "fiscalizacao"]),
+  tipoContratacao: z
+    .enum(["bens_comuns", "servicos_comuns", "locacao_imovel", "engenharia", "dedicacao_exclusiva"])
+    .optional(),
   modelo: z.string().max(100).optional(),
   dados: z.record(z.string(), z.string().max(4000)),
 });

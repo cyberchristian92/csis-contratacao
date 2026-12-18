@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LISTA_ARTEFATOS } from "@/lib/artefatos";
 import { ETAPAS_FLUXO } from "@/lib/armazenamento";
 import { moeda } from "@/lib/precos";
+import { TIPOS_CONTRATACAO } from "@/lib/tr-escolha";
 import { verificarCadeia, type ResultadoVerificacaoCadeia } from "@/lib/trilha";
 import { useWorkspace } from "../workspace-provider";
 
@@ -37,18 +38,46 @@ export default function Painel() {
         <div>
           <h1 className="text-[21px] font-bold">Painel de contratações</h1>
           <div className="text-[13px] text-mudo">
-            Ciclo completo da Lei nº 14.133/2021 · dados iniciais marcados como exemplo editável
+            Ciclo completo da Lei nº 14.133/2021 com modelos oficiais da PGE e trilha SHA-256
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/precos" className="rounded-lg border border-linha bg-white px-3.5 py-2 text-sm font-semibold hover:border-rio">
-            $ Pesquisar preços
+            Pesquisar preços
           </Link>
           <Link href="/gerar" className="rounded-lg bg-rio px-3.5 py-2 text-sm font-semibold text-white hover:bg-rio-escuro">
-            + Gerar artefato com IA
+            Gerar artefato com IA
           </Link>
         </div>
       </header>
+
+      {/* Ações rápidas principais: fazer o documento sem atrito */}
+      <section className="rounded-xl border border-linha bg-white p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-marinho">Começar pelos modelos oficiais da PGE</h2>
+          <Link href="/gerar" className="text-xs font-semibold text-rio-escuro hover:underline">
+            Ver todos os artefatos
+          </Link>
+        </div>
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            { href: "/gerar?tipo=dfd", titulo: "Criar DFD", sub: "Demanda inicial" },
+            { href: "/gerar?tipo=etp", titulo: "Criar ETP", sub: "Estudo preliminar" },
+            { href: "/gerar?tipo=riscos", titulo: "Mapa de Riscos", sub: "Riscos e mitigação" },
+            { href: "/gerar?tipo=tr", titulo: "Criar TR", sub: "5 modelos da PGE" },
+            { href: "/precos", titulo: "Pesquisar Preços", sub: "Compras.gov.br" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-lg border border-linha bg-fundo/70 p-3 transition-colors hover:border-rio hover:bg-white"
+            >
+              <div className="text-sm font-bold text-marinho">{item.titulo}</div>
+              <div className="mt-0.5 text-xs text-tinta-2">{item.sub}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* KPIs reais do workspace */}
       <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -205,20 +234,41 @@ export default function Painel() {
         </div>
       </div>
 
-      {/* Catálogo completo dos 8 artefatos */}
-      <div>
-        <h3 className="mb-2.5 text-sm font-semibold text-tinta-2">Gerar artefatos da Lei nº 14.133/2021</h3>
+      {/* Modelos oficiais da PGE e demais artefatos */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-semibold text-tinta-2">Gerar artefatos da Lei nº 14.133/2021</h3>
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-mudo">Atalhos TR (PGE):</span>
+            {TIPOS_CONTRATACAO.map((t) => (
+              <Link
+                key={t.id}
+                href={`/gerar?tipo=tr&contratacao=${t.id}`}
+                className="rounded-md border border-linha bg-white px-2.5 py-1 font-medium text-marinho hover:border-rio hover:text-rio-escuro"
+              >
+                {t.rotulo.split(" (")[0]}
+              </Link>
+            ))}
+          </div>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {LISTA_ARTEFATOS.map((a) => (
             <Link key={a.tipo} href={`/gerar?tipo=${a.tipo}`} className="rounded-xl border border-linha bg-white p-4 hover:border-rio">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-mudo">{a.sigla}</span>
-                <span className="rounded bg-fundo px-1.5 py-0.5 text-[10px] uppercase text-tinta-2">{a.fase}</span>
+                <div className="flex items-center gap-1.5">
+                  {a.modeloPge && (
+                    <span className="rounded bg-rio-claro px-1.5 py-0.5 text-[10px] font-medium text-rio-escuro">
+                      PGE .docx
+                    </span>
+                  )}
+                  <span className="rounded bg-fundo px-1.5 py-0.5 text-[10px] capitalize text-tinta-2">{a.fase}</span>
+                </div>
               </div>
-              <div className="mt-1 text-[15.5px] font-bold">{a.nome}</div>
-              <p className="mt-1.5 text-[12.5px] text-tinta-2">{a.descricao}</p>
-              <span className="mt-2 inline-flex rounded-full bg-rio-claro px-2 py-0.5 text-[11px] font-semibold text-rio-escuro">
-                Gerar com IA →
+              <div className="mt-1.5 text-[15px] font-bold">{a.nome}</div>
+              <p className="mt-1 text-[12.5px] text-tinta-2">{a.descricao}</p>
+              <span className="mt-2.5 inline-block text-xs font-semibold text-rio-escuro">
+                Abrir no gerador
               </span>
             </Link>
           ))}

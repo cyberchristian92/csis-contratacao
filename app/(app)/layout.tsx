@@ -20,10 +20,10 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
           <div className="mt-auto space-y-3 border-t border-[#22324d] px-2 pt-3 text-xs">
             <SidebarPerfil />
             <div className="flex items-center justify-between text-[11px] text-[#8fa0b8]">
-              <Link href="/" className="hover:text-white">← Início</Link>
-              <a href="/proposta" className="hover:text-white">Proposta IOEPA</a>
+              <Link href="/" className="hover:text-white">Página inicial</Link>
+              <a href="/proposta" className="hover:text-white">Proposta técnica</a>
             </div>
-            <span className="block text-[10.5px] text-[#6f819c]">{PRODUTO.empresa} · {PRODUTO.cidade}</span>
+            <span className="block text-[10.5px] text-[#6f819c]">{PRODUTO.empresa} — {PRODUTO.cidade}</span>
           </div>
         </aside>
         <div className="flex min-w-0 flex-col">

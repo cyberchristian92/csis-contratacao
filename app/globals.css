@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-/* Identidade visual CSIS Contrata+. */
+/* Sistema de tokens CSIS Contrata+. */
 @theme {
-  --color-marinho: #0d1b2a;
-  --color-marinho-2: #1b2a42;
-  --color-rio: #1d8fb8;
-  --color-rio-escuro: #0f6a8c;
-  --color-rio-claro: #e5f5fb;
-  --color-linha: #e3e8ef;
-  --color-fundo: #f5f7fa;
-  --color-tinta-2: #43526b;
-  --color-mudo: #7a879c;
+  --color-marinho: #0f1e2e;
+  --color-marinho-2: #182b40;
+  --color-rio: #0e7490;
+  --color-rio-escuro: #0a5870;
+  --color-rio-claro: #e6f4f8;
+  --color-linha: #dde4ed;
+  --color-fundo: #f8fafc;
+  --color-tinta-2: #475569;
+  --color-mudo: #64748b;
   --color-alerta: #fef3e2;
   --color-alerta-borda: #b45309;
-  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
 }
 
 body {
-  @apply bg-fundo text-marinho antialiased;
+  @apply bg-fundo font-sans text-marinho antialiased;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 @media print {
