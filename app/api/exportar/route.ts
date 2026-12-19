@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { ExportarDocxSchema, gerarDocxPge, resolverModeloPge } from "@/lib/docx-pge";
+import { exigirSessaoApi } from "@/lib/sessao";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  const authRes = await exigirSessaoApi();
+  if (!authRes.ok) return authRes.resposta;
+
   const corpo = await req.json().catch(() => null);
   const parsed = ExportarDocxSchema.safeParse(corpo);
   if (!parsed.success) {

@@ -1,10 +1,20 @@
 import { NextResponse } from "next/server";
 import { EntradaSchema } from "@/lib/entrada";
 import { gerarArtefato } from "@/lib/gerar";
+import { exigirSessaoApi } from "@/lib/sessao";
 
 export const maxDuration = 120;
 
 export async function POST(req: Request) {
+  const authRes = await exigirSessaoApi();
+  if (!authRes.ok) return authRes.resposta;
+  if (!authRes.usuario.podeEditar) {
+    return NextResponse.json(
+      { erro: "Seu perfil possui acesso somente leitura e não pode gerar artefatos." },
+      { status: 403 },
+    );
+  }
+
   const corpo = await req.json().catch(() => null);
   const entrada = EntradaSchema.safeParse(corpo);
   if (!entrada.success) {

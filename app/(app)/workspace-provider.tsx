@@ -17,6 +17,7 @@ import {
   type Workspace,
 } from "@/lib/armazenamento";
 import { criarEventoTrilha, PERFIS, type PerfilAcesso } from "@/lib/trilha";
+import type { UsuarioSessao } from "@/lib/permissoes";
 
 type Ctx = {
   ws: Workspace | null;
@@ -44,19 +45,33 @@ type Ctx = {
 
 const WorkspaceContext = createContext<Ctx | null>(null);
 
-export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
+export function WorkspaceProvider({
+  children,
+  usuario,
+}: {
+  children: React.ReactNode;
+  usuario?: UsuarioSessao;
+}) {
   const [ws, setWs] = useState<Workspace | null>(null);
 
   useEffect(() => {
-    carregarWorkspace().then(setWs);
-  }, []);
+    carregarWorkspace().then((carregado) => {
+      if (usuario) {
+        setWs({ ...carregado, ator: usuario.nome, perfil: usuario.perfil });
+      } else {
+        setWs(carregado);
+      }
+    });
+  }, [usuario]);
 
   const persistir = useCallback((proximo: Workspace) => {
     setWs(proximo);
     salvarWorkspace(proximo);
   }, []);
 
-  const perfilInfo = PERFIS.find((p) => p.nome === ws?.perfil) ?? PERFIS[0];
+  const perfilInfo = PERFIS.find((p) => p.nome === (usuario?.perfil ?? ws?.perfil)) ?? PERFIS[0];
+  const podeEditar = usuario ? usuario.podeEditar : perfilInfo.podeEditar;
+  const podeAssinar = usuario ? usuario.podeAssinar : perfilInfo.podeAssinar;
 
   const definirPerfil = useCallback(
     (perfil: PerfilAcesso, ator?: string) => {
@@ -306,8 +321,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       value={{
         ws,
         carregado: !!ws,
-        podeEditar: perfilInfo.podeEditar,
-        podeAssinar: perfilInfo.podeAssinar,
+        podeEditar,
+        podeAssinar,
         definirPerfil,
         definirProcessoAtivo,
         criarProcesso,

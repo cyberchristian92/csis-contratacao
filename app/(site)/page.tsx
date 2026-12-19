@@ -87,10 +87,10 @@ export default function Inicio() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/gerar"
-              className="hidden text-[13.5px] font-semibold text-tinta-2 hover:text-marinho sm:inline-block"
+              href="/login"
+              className="text-[13.5px] font-semibold text-tinta-2 hover:text-marinho"
             >
-              Criar documento
+              Entrar
             </Link>
             <Link
               href="/painel"
@@ -130,7 +130,9 @@ export default function Inicio() {
                   Explorar o sistema
                 </Link>
               </div>
-              <p className="mt-3.5 text-xs text-mudo">Teste gratuito e aberto, sem necessidade de cadastro.</p>
+              <p className="mt-3.5 text-xs text-mudo">
+                Acesso exclusivo para servidores e equipes autorizadas pelo órgão.
+              </p>
             </div>
 
             {/* Acesso imediato aos 4 modelos principais sem poluição */}

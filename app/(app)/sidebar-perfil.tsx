@@ -1,41 +1,57 @@
 "use client";
 
-import { PERFIS, type PerfilAcesso } from "@/lib/trilha";
-import { useWorkspace } from "./workspace-provider";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRightStartOnRectangleIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import { authClient } from "@/lib/auth-client";
+import type { UsuarioSessao } from "@/lib/permissoes";
+import { useToast } from "@/components/ui/Toast";
 
-export default function SidebarPerfil() {
-  const { ws, definirPerfil, podeEditar } = useWorkspace();
+export default function SidebarPerfil({ usuario }: { usuario: UsuarioSessao }) {
+  const router = useRouter();
+  const toast = useToast();
+  const [saindo, setSaindo] = useState(false);
 
-  if (!ws) {
-    return (
-      <div className="rounded-lg bg-marinho-2 p-2.5 text-[11px] text-[#8fa0b8]">
-        Carregando perfil…
-      </div>
-    );
+  async function sair() {
+    setSaindo(true);
+    try {
+      await authClient.signOut();
+      toast.info("Sessão encerrada.");
+      router.push("/login");
+      router.refresh();
+    } catch {
+      toast.erro("Não foi possível encerrar a sessão.");
+      setSaindo(false);
+    }
   }
 
   return (
-    <div className="rounded-lg border border-[#22324d] bg-marinho-2/70 p-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <b className="text-[12.5px] text-white">{ws.ator}</b>
-        <span className="rounded-full bg-rio/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#7fd3f0]">
-          {podeEditar ? "RBAC ativo" : "Leitura"}
-        </span>
+    <div className="rounded-lg border border-[#22324d] bg-marinho-2/70 p-3 space-y-2">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <b className="block truncate text-[12.5px] text-white">{usuario.nome}</b>
+          <span className="block truncate text-[11px] text-[#94a3b8]">{usuario.email}</span>
+        </div>
+        {usuario.ehAdmin && (
+          <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-rio/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#7dd3fc]">
+            <ShieldCheckIcon className="h-3 w-3" />
+            Admin
+          </span>
+        )}
       </div>
-      <label className="mt-1.5 block text-[10.5px] text-[#8fa0b8]">
-        Perfil (segregação de funções)
-        <select
-          value={ws.perfil}
-          onChange={(e) => definirPerfil(e.target.value as PerfilAcesso)}
-          className="mt-1 w-full rounded border border-[#2d4263] bg-marinho px-2 py-1 text-[11.5px] text-white"
+
+      <div className="flex items-center justify-between gap-2 border-t border-[#22324d] pt-2 text-[11px]">
+        <span className="truncate text-[#cbd5e1]">{usuario.perfil}</span>
+        <button
+          type="button"
+          onClick={sair}
+          disabled={saindo}
+          className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 font-semibold text-[#cbd5e1] hover:bg-marinho hover:text-white disabled:opacity-50"
         >
-          {PERFIS.map((p) => (
-            <option key={p.nome} value={p.nome}>
-              {p.nome}
-            </option>
-          ))}
-        </select>
-      </label>
+          <ArrowRightStartOnRectangleIcon className="h-3.5 w-3.5" />
+          {saindo ? "Saindo..." : "Sair"}
+        </button>
+      </div>
     </div>
   );
 }

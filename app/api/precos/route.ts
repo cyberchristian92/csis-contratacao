@@ -6,6 +6,7 @@ import papelPa from "@/data/precos/comprasgov_pesquisa_preco_papel_pdm19746_pa_5
 import dieselPa from "@/data/precos/comprasgov_pesquisa_preco_diesel_s10_461548_pa.json";
 import dieselBr from "@/data/precos/comprasgov_pesquisa_preco_diesel_s10_461548_br_50.json";
 import { normalizarCotacoes, type CotacaoBruta } from "@/lib/precos";
+import { exigirSessaoApi } from "@/lib/sessao";
 
 export const maxDuration = 20;
 
@@ -58,6 +59,9 @@ async function fetchJson(url: string) {
 }
 
 export async function GET(req: Request) {
+  const authRes = await exigirSessaoApi();
+  if (!authRes.ok) return authRes.resposta;
+
   const { searchParams } = new URL(req.url);
   const codigoStr = (searchParams.get("codigo") || "461819").replace(/\D/g, "");
   const codigo = Number(codigoStr);

@@ -28,11 +28,21 @@ const SECOES: { titulo: string; itens: Item[] }[] = [
   },
 ];
 
-export default function Menu() {
+export default function Menu({ ehAdmin = false }: { ehAdmin?: boolean }) {
   const atual = usePathname();
+  const secoes = ehAdmin
+    ? [
+        ...SECOES,
+        {
+          titulo: "Administração",
+          itens: [{ href: "/usuarios", rotulo: "Usuários e acessos", icone: "⚙" }],
+        },
+      ]
+    : SECOES;
+
   return (
     <nav className="flex flex-col gap-1">
-      {SECOES.map((s) => (
+      {secoes.map((s) => (
         <div key={s.titulo}>
           <div className="px-3 pt-3.5 pb-1 text-[11px] uppercase tracking-wider text-[#6f819c]">{s.titulo}</div>
           {s.itens.map((i) => {

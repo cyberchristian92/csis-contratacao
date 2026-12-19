@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import JSZip from "jszip";
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import * as sessaoMod from "@/lib/sessao";
 import {
   gerarDocxPge,
   MODELOS_PGE,
@@ -406,27 +407,55 @@ describe("gerador .docx a partir dos modelos da PGE (Tarefa B)", () => {
     expect(texto).toContain("R$ 180.000,00");
   });
 
-  it("rota POST /api/exportar retorna .docx válido (200) e rejeita modelo inválido (400)", async () => {
-    const reqOk = new Request("http://localhost/api/exportar", {
+  it("rota POST /api/exportar exige autenticação (401), retorna .docx válido (200) e rejeita modelo inválido (400)", async () => {
+    const reqUnauth = new Request("http://localhost/api/exportar", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(ENTRADAS_EXEMPLO["documento-de-formalizacao-da-demanda"]),
     });
-    const resOk = await postExportar(reqOk);
-    expect(resOk.status).toBe(200);
-    expect(resOk.headers.get("content-type")).toBe(
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    );
-    const bytes = Buffer.from(await resOk.arrayBuffer());
-    const zip = await JSZip.loadAsync(bytes);
-    expect(zip.file("word/document.xml")).not.toBeNull();
+    const resUnauth = await postExportar(reqUnauth);
+    expect(resUnauth.status).toBe(401);
 
-    const reqBad = new Request("http://localhost/api/exportar", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ modelo: "modelo-inexistente" }),
+    const spy = vi.spyOn(sessaoMod, "exigirSessaoApi").mockResolvedValue({
+      ok: true,
+      sessao: {} as never,
+      usuario: {
+        id: "u-teste",
+        nome: "Servidor Teste",
+        email: "teste@csis.local",
+        role: "user",
+        perfil: "Planejamento",
+        orgao: "CSIS",
+        ehAdmin: false,
+        podeEditar: true,
+        podeAssinar: true,
+      },
     });
-    const resBad = await postExportar(reqBad);
-    expect(resBad.status).toBe(400);
+
+    try {
+      const reqOk = new Request("http://localhost/api/exportar", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(ENTRADAS_EXEMPLO["documento-de-formalizacao-da-demanda"]),
+      });
+      const resOk = await postExportar(reqOk);
+      expect(resOk.status).toBe(200);
+      expect(resOk.headers.get("content-type")).toBe(
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      );
+      const bytes = Buffer.from(await resOk.arrayBuffer());
+      const zip = await JSZip.loadAsync(bytes);
+      expect(zip.file("word/document.xml")).not.toBeNull();
+
+      const reqBad = new Request("http://localhost/api/exportar", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ modelo: "modelo-inexistente" }),
+      });
+      const resBad = await postExportar(reqBad);
+      expect(resBad.status).toBe(400);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
