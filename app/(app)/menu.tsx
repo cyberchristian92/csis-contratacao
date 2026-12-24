@@ -8,6 +8,8 @@ const SECOES: { titulo: string; itens: Item[] }[] = [
     titulo: "Início",
     itens: [
       { href: "/painel", rotulo: "Painel", icone: "▦" },
+      { href: "/nova", rotulo: "Nova contratação", icone: "+" },
+      { href: "/cadastro", rotulo: "Cadastro do órgão", icone: "⌂" },
       { href: "/gerar", rotulo: "Criar Modelos PGE", icone: "✎" },
     ],
   },

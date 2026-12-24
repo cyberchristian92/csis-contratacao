@@ -45,7 +45,10 @@ export default function Painel() {
           <Link href="/precos" className="rounded-lg border border-linha bg-white px-3.5 py-2 text-sm font-semibold hover:border-rio">
             Pesquisar preços
           </Link>
-          <Link href="/gerar" className="rounded-lg bg-rio px-3.5 py-2 text-sm font-semibold text-white hover:bg-rio-escuro">
+          <Link href="/nova" className="rounded-lg bg-rio px-3.5 py-2 text-sm font-semibold text-white hover:bg-rio-escuro">
+            + Nova contratação
+          </Link>
+          <Link href="/gerar" className="rounded-lg border border-linha bg-white px-3.5 py-2 text-sm font-semibold hover:border-rio">
             Gerar artefato com IA
           </Link>
         </div>
